@@ -1,0 +1,33 @@
+table fato_orcamento
+	lineageTag: ecddf495-5be9-4721-a533-ebc01da6f78e
+
+	column mes_referencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c7cdd90a-88cc-40a9-b793-ec5277147497
+		summarizeBy: none
+		sourceColumn: mes_referencia
+
+	column id_categoria
+		dataType: int64
+		formatString: 0
+		lineageTag: 8af3ae81-51da-4045-9b5b-99bbcdacc3b3
+		summarizeBy: none
+		sourceColumn: id_categoria
+
+	column valor_orcado
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 68abbd84-417e-454f-b4c1-c8729d0a3a60
+		summarizeBy: none
+		sourceColumn: valor_orcado
+
+	partition fato_orcamento = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("fato_orcamento.csv"),
+				    Tipado = Table.TransformColumnTypes(Fonte, {{"mes_referencia", type date}, {"id_categoria", Int64.Type}, {"valor_orcado", Currency.Type}}, "en-US")
+				in
+				    Tipado
+

@@ -1,0 +1,51 @@
+table dim_conta
+	lineageTag: d10cb10c-2b84-4ea8-8d59-691f71f1c067
+
+	column id_conta
+		dataType: int64
+		formatString: 0
+		lineageTag: b0b5c315-a7ec-442d-9c84-6ef726b3c156
+		summarizeBy: none
+		sourceColumn: id_conta
+
+	column nome_conta
+		dataType: string
+		lineageTag: aeff00c4-6ebb-4171-a830-408374c77e39
+		summarizeBy: none
+		sourceColumn: nome_conta
+
+	column tipo_conta
+		dataType: string
+		lineageTag: c8979bde-b1cb-4838-8d23-a61b02e8dc8d
+		summarizeBy: none
+		sourceColumn: tipo_conta
+
+	column instituicao
+		dataType: string
+		lineageTag: 305afa7b-95bc-455f-ade5-07a5f1ca1426
+		summarizeBy: none
+		sourceColumn: instituicao
+
+	column saldo_inicial
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 0371a8f0-f251-48fd-9a74-bd50228d53c6
+		summarizeBy: none
+		sourceColumn: saldo_inicial
+
+	column limite_credito
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 630ac28f-6abb-4532-871d-bad8880c598c
+		summarizeBy: none
+		sourceColumn: limite_credito
+
+	partition dim_conta = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("dim_conta.csv"),
+				    Tipado = Table.TransformColumnTypes(Fonte, {{"id_conta", Int64.Type}, {"nome_conta", type text}, {"tipo_conta", type text}, {"instituicao", type text}, {"saldo_inicial", Currency.Type}, {"limite_credito", Currency.Type}}, "en-US")
+				in
+				    Tipado
+

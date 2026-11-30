@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Filtros aberto - Orçamento",
+  "name": "b83b524138137bbdca88",
+  "options": {
+    "targetVisualNames": [
+      "0ad0b35482ffe1b73a16",
+      "03030519e9b19f60fefe",
+      "5acfdcb6a331cf120954",
+      "71728b536784858ffadd",
+      "17d4f249f900f1b3b3a8",
+      "a45ae18975868f7d48a5"
+    ],
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "105743ecfb1460ef9cab",
+    "sections": {
+      "105743ecfb1460ef9cab": {
+        "visualContainers": {
+          "0ad0b35482ffe1b73a16": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          },
+          "03030519e9b19f60fefe": {
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855"
+            }
+          },
+          "5acfdcb6a331cf120954": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "71728b536784858ffadd": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "17d4f249f900f1b3b3a8": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          },
+          "a45ae18975868f7d48a5": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          }
+        }
+      }
+    }
+  }
+}

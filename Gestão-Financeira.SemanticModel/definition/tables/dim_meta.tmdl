@@ -1,0 +1,67 @@
+table dim_meta
+	lineageTag: 7c8141ff-4057-4677-b7f1-d01bc90f5d58
+
+	column id_meta
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a67910c-4844-4fb5-a153-736cd2048099
+		summarizeBy: none
+		sourceColumn: id_meta
+
+	column nome_meta
+		dataType: string
+		lineageTag: 32cf47ac-1e43-4ef6-bd5e-707633150d0c
+		summarizeBy: none
+		sourceColumn: nome_meta
+
+	column valor_inicial
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: a3d74e0d-0672-4848-8c9e-54f2f8861681
+		summarizeBy: none
+		sourceColumn: valor_inicial
+
+	column valor_alvo
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: a23e3628-7cc1-469b-9b43-276d93502919
+		summarizeBy: none
+		sourceColumn: valor_alvo
+
+	column data_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3f04fac6-dafd-421a-ba8b-74ec7049fccf
+		summarizeBy: none
+		sourceColumn: data_inicio
+
+	column data_alvo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3a1c5c3a-9af5-49b3-987b-5bd9980f53d4
+		summarizeBy: none
+		sourceColumn: data_alvo
+
+	column id_conta_destino
+		dataType: int64
+		formatString: 0
+		lineageTag: 7582a8a5-1e96-47aa-a514-85d0854874cd
+		summarizeBy: none
+		sourceColumn: id_conta_destino
+
+	column aporte_mensal_planejado
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 394bbfc7-86de-43d7-95a1-faea6a1270d5
+		summarizeBy: none
+		sourceColumn: aporte_mensal_planejado
+
+	partition dim_meta = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("dim_meta.csv"),
+				    Tipado = Table.TransformColumnTypes(Fonte, {{"id_meta", Int64.Type}, {"nome_meta", type text}, {"valor_inicial", Currency.Type}, {"valor_alvo", Currency.Type}, {"data_inicio", type date}, {"data_alvo", type date}, {"id_conta_destino", Int64.Type}, {"aporte_mensal_planejado", Currency.Type}}, "en-US")
+				in
+				    Tipado
+

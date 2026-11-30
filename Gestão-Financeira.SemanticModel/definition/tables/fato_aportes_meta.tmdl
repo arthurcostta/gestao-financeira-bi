@@ -1,0 +1,46 @@
+table fato_aportes_meta
+	lineageTag: 5c136138-ed58-4857-87d4-cc2a79edb1e6
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4fb47222-a1fa-465e-8f22-50f346e9ce6a
+		summarizeBy: none
+		sourceColumn: data
+
+	column id_meta
+		dataType: int64
+		formatString: 0
+		lineageTag: 99cb45db-208f-4c29-8db3-64a0cead4eb4
+		summarizeBy: none
+		sourceColumn: id_meta
+
+	column valor
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: c73a2ba4-076f-4ddc-adac-99af21310e63
+		summarizeBy: none
+		sourceColumn: valor
+
+	column status
+		dataType: string
+		lineageTag: 96dfed97-7545-474d-9814-5ccd2f646e44
+		summarizeBy: none
+		sourceColumn: status
+
+	column id_transferencia
+		dataType: string
+		lineageTag: 04db40c8-e275-4e79-9d38-c7d00ac11351
+		summarizeBy: none
+		sourceColumn: id_transferencia
+
+	partition fato_aportes_meta = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("fato_aportes_meta.csv"),
+				    SemVazios = Table.ReplaceValue(Fonte, "", null, Replacer.ReplaceValue, {"id_transferencia"}),
+				    Tipado = Table.TransformColumnTypes(SemVazios, {{"data", type date}, {"id_meta", Int64.Type}, {"valor", Currency.Type}, {"status", type text}, {"id_transferencia", type text}}, "en-US")
+				in
+				    Tipado
+

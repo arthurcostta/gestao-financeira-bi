@@ -1,0 +1,49 @@
+table dim_categoria
+	lineageTag: 6ac95cc7-0ebe-4807-becc-09287ee78296
+
+	column id_categoria
+		dataType: int64
+		formatString: 0
+		lineageTag: 99b085cc-df6e-406b-8a23-77e7d4452791
+		summarizeBy: none
+		sourceColumn: id_categoria
+
+	column categoria
+		dataType: string
+		lineageTag: a9d970c0-ac62-47a5-85bb-4ca7db53d470
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column subcategoria
+		dataType: string
+		lineageTag: 6ee0879a-c95c-4457-b038-e4883611246a
+		summarizeBy: none
+		sourceColumn: subcategoria
+
+	column tipo
+		dataType: string
+		lineageTag: dc5d7d5d-b2c0-47e1-a4a7-667fd7d7db62
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column grupo
+		dataType: string
+		lineageTag: 632c7ee0-47a9-40ff-abe3-eed2242a2ecb
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column natureza
+		dataType: string
+		lineageTag: b3c2fa40-4bf1-49e4-a70a-32fcb396d0ca
+		summarizeBy: none
+		sourceColumn: natureza
+
+	partition dim_categoria = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("dim_categoria.csv"),
+				    Tipado = Table.TransformColumnTypes(Fonte, {{"id_categoria", Int64.Type}, {"categoria", type text}, {"subcategoria", type text}, {"tipo", type text}, {"grupo", type text}, {"natureza", type text}}, "en-US")
+				in
+				    Tipado
+

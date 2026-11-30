@@ -1,0 +1,8 @@
+id_conta,nome_conta,tipo_conta,instituicao,saldo_inicial,limite_credito
+1,Conta Corrente A,Conta Corrente,Banco A,650.00,0.00
+2,Poupança A,Poupança,Banco A,1200.00,0.00
+3,Cartão de Crédito A,Cartão de Crédito,Banco A,0.00,2500.00
+4,Cartão de Crédito B,Cartão de Crédito,Banco B,0.00,1200.00
+5,Carteira,Dinheiro,Dinheiro em espécie,100.00,0.00
+6,Investimentos - Renda Fixa,Investimento,Corretora C,1500.00,0.00
+7,Investimentos - Renda Variável,Investimento,Corretora C,300.00,0.00

@@ -1,0 +1,17 @@
+expression PastaDados = "C:\GestaoFinanceira\dados\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b70acc32-a391-4056-a4a8-bf8661c0d32d
+
+	annotation PBI_ResultType = Text
+
+expression fnLerCsv =
+		(arquivo as text) as table =>
+		let
+		    Pasta = Text.TrimEnd(PastaDados, "\") & "\",
+		    Bruto = Csv.Document(File.Contents(Pasta & arquivo), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    ComCabecalho = Table.PromoteHeaders(Bruto, [PromoteAllScalars = true])
+		in
+		    ComCabecalho
+	lineageTag: e5b479a7-9e93-42d2-916e-72c678fc8825
+
+	annotation PBI_ResultType = Function
+

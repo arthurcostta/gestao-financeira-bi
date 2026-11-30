@@ -1,0 +1,846 @@
+table Medidas
+	lineageTag: 31ea047e-edd0-432e-9029-381616672c3d
+
+	/// Status escolhido no filtro Realizado/Previsto. Sem escolha, usa Realizado.
+	measure 'Status em uso' = SELECTEDVALUE(dim_status[status], "Realizado")
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: c81637b9-4588-4412-b4ba-c6fe2a096df0
+
+	/// Último dia com dados realizados (periodo_status = Realizado no calendário).
+	measure 'Data de corte' = CALCULATE(MAX(dim_calendario[data]), REMOVEFILTERS(dim_calendario), dim_calendario[periodo_status] = "Realizado")
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: 8fb8c48f-9e39-44c8-916c-99d821ab1a9a
+
+	measure 'Fim do período' = MAX(dim_calendario[data])
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: 102fc02c-be7d-4825-9ce1-9c79982f9deb
+
+	/// Data usada nas posições (fatura, metas, guardado): fim do período, limitado à data de corte.
+	measure 'Data de referência' = MIN([Fim do período], [Data de corte])
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: 8974d6dd-3b6a-4ed3-9df4-c2b1c09ccfcb
+
+	/// Taxa conservadora estimada usada nas metas. Padrão 0,5% ao mês.
+	measure 'Taxa de rendimento mensal' = SELECTEDVALUE(param_taxa_rendimento[Taxa], 0.005)
+		formatString: 0.0%
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: bb906c14-3658-40a3-b772-05948387af3c
+
+	/// Aparece quando o período escolhido inclui dias depois da data de corte.
+	measure 'Aviso de período parcial' = IF([Fim do período] > [Data de corte] && MIN(dim_calendario[data]) <= [Data de corte], "Dados até " & FORMAT([Data de corte], "dd/mm"), BLANK())
+		displayFolder: 0 Apoio
+		lineageTag: af9ad61c-dc22-4792-9e62-5b4add44be20
+
+	/// Soma das entradas (salário, 13º, renda extra) no período, para o status escolhido. Não inclui transferências.
+	measure 'Quanto entrou' =
+			VAR s = [Status em uso]
+			RETURN CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = s, dim_categoria[tipo] = "Receita")
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 1 Dinheiro do mês
+		lineageTag: de0599db-af70-4964-9b3d-bc38a2a5d6af
+
+	/// Soma das saídas no período. Compra no cartão conta na data da compra; estornos reduzem a saída. Não inclui transferências.
+	measure 'Quanto saiu' =
+			VAR s = [Status em uso]
+			VAR v = CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = s, dim_categoria[tipo] = "Despesa")
+			RETURN IF(ISBLANK(v), BLANK(), -v)
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 1 Dinheiro do mês
+		lineageTag: b61cd03b-a8cb-4442-98b7-8f4fc52ff005
+
+	/// Quanto entrou menos quanto saiu. Negativo significa que faltou. Fica vazio quando o filtro de categoria exclui as entradas (ex.: só Moradia).
+	measure 'Quanto sobrou' =
+			VAR temReceita = NOT ISEMPTY(CALCULATETABLE(dim_categoria, dim_categoria[tipo] = "Receita"))
+			RETURN IF(NOT temReceita || (ISBLANK([Quanto entrou]) && ISBLANK([Quanto saiu])), BLANK(), [Quanto entrou] - [Quanto saiu])
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 1 Dinheiro do mês
+		lineageTag: c5d21af7-9715-496d-a752-2e32162062d8
+
+	/// Dinheiro enviado para poupança e investimentos no período. Ignora o filtro de conta.
+	measure 'Guardei no mês' =
+			VAR s = [Status em uso]
+			RETURN CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = s, dim_categoria[subcategoria] IN {"Transferência para poupança", "Aporte em investimentos"}, fato_lancamentos[valor] > 0, REMOVEFILTERS(dim_conta))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 1 Dinheiro do mês
+		lineageTag: 1a9f1657-3c6e-4194-9d2a-36481cc33092
+
+	measure '% do que entrou que guardei' = DIVIDE([Guardei no mês], [Quanto entrou])
+		formatString: 0.0%
+		displayFolder: 1 Dinheiro do mês
+		lineageTag: 00238cd6-fd0e-4f6e-9b83-bf3a6c3be287
+
+	/// Saídas do grupo Necessidades (moradia, comida básica, saúde, transporte público, contas).
+	measure Essencial = CALCULATE([Quanto saiu], dim_categoria[grupo] = "Necessidades")
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 10faaa97-42fd-4eab-8659-ccac4bd11b38
+
+	/// Saídas do grupo Desejos (lazer, restaurantes, delivery, compras).
+	measure 'Lazer e desejos' = CALCULATE([Quanto saiu], dim_categoria[grupo] = "Desejos")
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: c30c9072-a965-46e3-9fa4-22e398af48ce
+
+	/// Quanto entrou menos quanto saiu menos quanto guardei. Negativo: saiu do saldo da conta.
+	measure 'Sobrou ou faltou' = IF(ISBLANK([Quanto entrou]), BLANK(), [Quanto entrou] - COALESCE([Quanto saiu], 0) - COALESCE([Guardei no mês], 0))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 0b79c499-8d85-4082-9646-47e8dd0586a1
+
+	measure 'Sobrou ou faltou (rótulo)' = IF(ISBLANK([Sobrou ou faltou]), BLANK(), IF([Sobrou ou faltou] < 0, "Faltou: saiu do saldo da conta", "Sobrou na conta"))
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 0265f755-4fca-402f-a245-5feff673fbb6
+
+	measure 'Essencial (% do que entrou)' = DIVIDE([Essencial], [Quanto entrou])
+		formatString: 0.0%
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 8e340970-df96-47d9-a74d-bf319ac53877
+
+	measure 'Lazer e desejos (% do que entrou)' = DIVIDE([Lazer e desejos], [Quanto entrou])
+		formatString: 0.0%
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: f8bd2ab0-e356-4e03-abcc-40b6e9600298
+
+	measure 'Sobrou ou faltou (% do que entrou)' = DIVIDE([Sobrou ou faltou], [Quanto entrou])
+		formatString: 0.0%
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 27b9d795-299f-453a-b356-73856fd3c93b
+
+	/// Saídas que se repetem todo mês (aluguel, condomínio, assinaturas).
+	measure 'Gasto fixo' = CALCULATE([Quanto saiu], dim_categoria[natureza] = "Fixa")
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 500cb4c2-23ec-43e6-8311-e71dfaafc869
+
+	/// Saídas que mudam de mês para mês (mercado, delivery, lazer).
+	measure 'Gasto variável' = CALCULATE([Quanto saiu], dim_categoria[natureza] = "Variável")
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 49e18e82-ae86-49ca-bef9-55d18b8d2f30
+
+	measure 'Gasto fixo (% do que saiu)' = DIVIDE([Gasto fixo], [Quanto saiu])
+		formatString: 0.0%
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: bbeabd24-1e0c-49d0-86c1-98d9f25ee1b3
+
+	measure 'Gasto variável (% do que saiu)' = DIVIDE([Gasto variável], [Quanto saiu])
+		formatString: 0.0%
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 054b9a27-06b0-4efd-81c9-153604b57d19
+
+	/// Participação da categoria no total que saiu no período.
+	measure '% do que saiu' = DIVIDE([Quanto saiu], CALCULATE([Quanto saiu], REMOVEFILTERS(dim_categoria)))
+		formatString: 0.0%
+		displayFolder: 2 Para onde foi o dinheiro
+		lineageTag: 63975927-025b-4c51-8c81-68e4d48c732c
+
+	/// Valor planejado para gastar na categoria e no período.
+	measure 'Orçamento do mês' = SUM(fato_orcamento[valor_orcado])
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 3 Orçamento
+		lineageTag: dedaeee5-488b-42a0-b757-447c842d45e3
+
+	/// Quanto saiu (todas as contas) nas subcategorias que têm orçamento, conferido mês a mês.
+	measure 'Gasto com orçamento' =
+			SUMX(
+			    CROSSJOIN(VALUES(dim_calendario[ano_mes]), VALUES(dim_categoria[id_categoria])),
+			    IF(NOT ISBLANK([Orçamento do mês]), [Saiu (todas as contas)])
+			)
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 3 Orçamento
+		lineageTag: 88cb2ab1-97b1-4454-ab77-40f035f65a3d
+
+	/// Quanto saiu (todas as contas) em subcategorias sem orçamento no mês.
+	measure 'Gasto sem orçamento' =
+			SUMX(
+			    CROSSJOIN(VALUES(dim_calendario[ano_mes]), VALUES(dim_categoria[id_categoria])),
+			    IF(ISBLANK([Orçamento do mês]), [Saiu (todas as contas)])
+			)
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 3 Orçamento
+		lineageTag: fb996d6c-6e8e-456d-be76-45a9186643f4
+
+	/// Quanto do orçamento já foi gasto (razão entre somas).
+	measure 'Orçamento gasto (%)' = DIVIDE([Gasto com orçamento], [Orçamento do mês])
+		formatString: 0.0%
+		displayFolder: 3 Orçamento
+		lineageTag: de5630cf-fade-493e-9a25-0338daa9f647
+
+	/// Gasto com orçamento menos orçado. Positivo: estourou. Negativo: sobrou do orçamento.
+	measure 'Desvio do orçamento' =
+			VAR o = [Orçamento do mês]
+			RETURN IF(ISBLANK(o), BLANK(), COALESCE([Gasto com orçamento], 0) - o)
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 3 Orçamento
+		lineageTag: ade81e89-b5f5-4739-818f-df010eabf3e6
+
+	/// Dentro, Estourou ou Sem orçamento.
+	measure 'Selo do orçamento' =
+			VAR o = [Orçamento do mês]
+			VAR g = COALESCE([Gasto com orçamento], 0)
+			VAR sem = COALESCE([Gasto sem orçamento], 0)
+			RETURN IF(ISBLANK(o), IF(sem > 0, "Sem orçamento", BLANK()), IF(g > o, "Estourou", "Dentro"))
+		displayFolder: 3 Orçamento
+		lineageTag: 533b0da7-611a-4ba6-994b-a0b7d35f76b6
+
+	measure 'Limite do cartão' = CALCULATE(SUM(dim_conta[limite_credito]), dim_conta[tipo_conta] = "Cartão de Crédito")
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 4 Cartão
+		lineageTag: e6cde0ed-6ebc-44a7-9d9e-7b2a95748378
+
+	/// O que ainda não foi pago no cartão até a data de referência, cartão por cartão (compras menos pagamentos de fatura). Só dados realizados; ignora filtro de categoria; vazio para períodos só no futuro.
+	measure 'Fatura em aberto' =
+			VAR ate = [Data de referência]
+			VAR cartoes = CALCULATETABLE(VALUES(dim_conta[id_conta]), dim_conta[tipo_conta] = "Cartão de Crédito")
+			RETURN
+			IF(NOT [Período com dados realizados] || ISEMPTY(cartoes), BLANK(),
+			    SUMX(cartoes,
+			        VAR ini = CALCULATE(SUM(dim_conta[saldo_inicial]))
+			        VAR mov = CALCULATE(SUM(fato_lancamentos[valor]), REMOVEFILTERS(dim_calendario), REMOVEFILTERS(dim_categoria), fato_lancamentos[data] <= ate, fato_lancamentos[status] = "Realizado")
+			        RETURN MAX(0, -(ini + COALESCE(mov, 0)))
+			    )
+			)
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 4 Cartão
+		lineageTag: 65271815-d8f8-4e62-90d1-681d74ca8ec2
+
+	measure 'Limite que ainda posso usar' = IF(ISBLANK([Fatura em aberto]), BLANK(), [Limite do cartão] - [Fatura em aberto])
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 4 Cartão
+		lineageTag: 30268e4e-5079-4bfc-8c1b-2fbb53e247f0
+
+	measure 'Alvo da meta' = SUM(dim_meta[valor_alvo])
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 5 Metas
+		lineageTag: 2f08142c-1dbd-42b2-af4b-a3401d017fae
+
+	measure 'Aporte mensal planejado' = SUM(dim_meta[aporte_mensal_planejado])
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 5 Metas
+		lineageTag: a5acf10c-fa87-4876-a362-e2bae9dc6911
+
+	/// Valor inicial mais aportes realizados, com rendimento estimado conservador (taxa mensal padrão 0,5%). Não é o rendimento real.
+	measure 'Guardado na meta' =
+			VAR ate = [Data de referência]
+			VAR r = [Taxa de rendimento mensal]
+			RETURN
+			IF(NOT [Período com dados realizados], BLANK(),
+			SUMX(
+			    VALUES(dim_meta[id_meta]),
+			    VAR ini = CALCULATE(MAX(dim_meta[data_inicio]))
+			    VAR vi = CALCULATE(MAX(dim_meta[valor_inicial]))
+			    VAR n = (YEAR(ate) - YEAR(ini)) * 12 + MONTH(ate) - MONTH(ini) + 1
+			    VAR ap = CALCULATE(
+			        SUMX(fato_aportes_meta, fato_aportes_meta[valor] * POWER(1 + r, (YEAR(ate) - YEAR(fato_aportes_meta[data])) * 12 + MONTH(ate) - MONTH(fato_aportes_meta[data]))),
+			        fato_aportes_meta[status] = "Realizado",
+			        fato_aportes_meta[data] <= ate,
+			        REMOVEFILTERS(dim_calendario))
+			    RETURN IF(n < 1, BLANK(), vi * POWER(1 + r, n) + COALESCE(ap, 0))
+			))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 5 Metas
+		lineageTag: 9652d24b-2084-4418-b8b5-1f575f112d3e
+
+	measure 'Meta: progresso (%)' = DIVIDE([Guardado na meta], [Alvo da meta])
+		formatString: 0.0%
+		displayFolder: 5 Metas
+		lineageTag: 55eff6d0-5c1e-4c0b-a94a-ec775c455cd5
+
+	measure 'Meta: falta' = IF(NOT [Período com dados realizados], BLANK(), SUMX(VALUES(dim_meta[id_meta]), MAX(0, CALCULATE(SUM(dim_meta[valor_alvo])) - [Guardado na meta])))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 5 Metas
+		lineageTag: d3086e5c-77df-4dce-9562-7f37d2a8b7cd
+
+	/// Meses para chegar no alvo guardando o aporte mensal planejado, com rendimento conservador. Só aparece para uma meta por vez.
+	measure 'Meta: meses restantes' =
+			VAR s = [Guardado na meta]
+			VAR alvo = [Alvo da meta]
+			VAR a = [Aporte mensal planejado]
+			VAR r = [Taxa de rendimento mensal]
+			VAR falta = alvo - s
+			VAR bruto = IF(r = 0, DIVIDE(falta, a), LN(DIVIDE(alvo + a / r, s + a / r)) / LN(1 + r))
+			RETURN IF(NOT HASONEVALUE(dim_meta[id_meta]) || ISBLANK(s) || falta <= 0 || a <= 0, BLANK(), ROUNDUP(bruto - 0.000001, 0))
+		formatString: 0
+		displayFolder: 5 Metas
+		lineageTag: b1da81b7-b305-4a56-838d-ea862473b9f7
+
+	measure 'Meta: chega em' =
+			VAR m = [Meta: meses restantes]
+			VAR ate = [Data de referência]
+			RETURN IF(ISBLANK(m), BLANK(), EDATE(DATE(YEAR(ate), MONTH(ate), 1), m))
+		formatString: mmm/yyyy
+		displayFolder: 5 Metas
+		lineageTag: 29612e18-636a-420b-abe3-2d6719ece261
+
+	/// Meta batida, No prazo ou Atrasada, comparando quando a meta chega com o prazo definido.
+	measure 'Meta: selo de prazo' =
+			VAR s = [Guardado na meta]
+			VAR falta = [Alvo da meta] - s
+			VAR cheg = [Meta: chega em]
+			RETURN IF(NOT HASONEVALUE(dim_meta[id_meta]) || ISBLANK(s), BLANK(), IF(falta <= 0, "Meta batida", IF(ISBLANK(cheg), BLANK(), IF(cheg <= MAX(dim_meta[data_alvo]), "No prazo", "Atrasada"))))
+		displayFolder: 5 Metas
+		lineageTag: 77aeee9b-f1a3-461c-a2ad-ece2daa865f9
+
+	/// Poupança mais investimentos (saldos reais) na data de referência. Ignora filtros de conta e de categoria; vazio para períodos só no futuro.
+	measure 'Quanto tenho guardado' =
+			VAR ate = [Data de referência]
+			VAR mesInv = DATE(YEAR(ate), MONTH(ate), 1)
+			VAR inv = CALCULATE(SUM(fato_investimentos[saldo_final]), REMOVEFILTERS(dim_calendario), REMOVEFILTERS(dim_conta), fato_investimentos[mes_referencia] = mesInv)
+			VAR poupIni = CALCULATE(SUM(dim_conta[saldo_inicial]), REMOVEFILTERS(dim_conta), dim_conta[tipo_conta] = "Poupança")
+			VAR poupMov = CALCULATE(SUM(fato_lancamentos[valor]), REMOVEFILTERS(dim_calendario), REMOVEFILTERS(dim_conta), REMOVEFILTERS(dim_categoria), fato_lancamentos[data] <= ate, fato_lancamentos[status] = "Realizado", dim_conta[tipo_conta] = "Poupança")
+			RETURN IF(NOT [Período com dados realizados] || ISBLANK(inv), BLANK(), poupIni + COALESCE(poupMov, 0) + inv)
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 6 Guardado e rendimento
+		lineageTag: d5919ef1-3829-4353-aba8-49b4adb65e51
+
+	/// Rendimento real dos investimentos no período.
+	measure 'Quanto rendeu no período' = SUM(fato_investimentos[rendimento])
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 6 Guardado e rendimento
+		lineageTag: 3ee34d38-24e0-499b-98d0-45a61a893e94
+
+	/// Rendimento real desde o início até o mês da data de referência.
+	measure 'Quanto rendeu (acumulado)' =
+			VAR ate = [Data de referência]
+			VAR mesInv = DATE(YEAR(ate), MONTH(ate), 1)
+			RETURN IF(NOT [Período com dados realizados], BLANK(), CALCULATE(SUM(fato_investimentos[rendimento]), REMOVEFILTERS(dim_calendario), fato_investimentos[mes_referencia] <= mesInv))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 6 Guardado e rendimento
+		lineageTag: 6bfe9138-5833-440f-a73a-5c55a27abeb9
+
+	measure 'Ainda previsto: vai entrar' = CALCULATE([Quanto entrou], TREATAS({"Previsto"}, dim_status[status]), REMOVEFILTERS(dim_calendario))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 7 Previsto
+		lineageTag: 26101c71-1d01-4e7e-aaac-8f96bdc5a1e0
+
+	measure 'Ainda previsto: vai sair' = CALCULATE([Quanto saiu], TREATAS({"Previsto"}, dim_status[status]), REMOVEFILTERS(dim_calendario))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 7 Previsto
+		lineageTag: 554f42a6-384d-4388-b7fb-c8940edac381
+
+	measure 'Ainda previsto: vou guardar' = CALCULATE([Guardei no mês], TREATAS({"Previsto"}, dim_status[status]), REMOVEFILTERS(dim_calendario))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		displayFolder: 7 Previsto
+		lineageTag: 9d516276-929b-4b5d-846a-0db7a562bf34
+
+	/// Verdadeiro quando o período escolhido começa até a data de corte. Posições ficam vazias para períodos só no futuro.
+	measure 'Período com dados realizados' = MIN(dim_calendario[data]) <= [Data de corte]
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: 2f99bd94-5c60-46a2-886f-5642a31b7246
+
+	/// Quanto saiu ignorando o filtro de conta (o orçamento não é por conta).
+	measure 'Saiu (todas as contas)' = CALCULATE([Quanto saiu], REMOVEFILTERS(dim_conta))
+		formatString: "R$" #,0.00;-"R$" #,0.00
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: a0da781a-09af-4063-85ea-b0dfcb22f6fc
+
+	/// Texto do período escolhido, em linguagem simples.
+	measure 'Rótulo do período' =
+			VAR minD = MIN(dim_calendario[data])
+			VAR maxD = MAX(dim_calendario[data])
+			VAR mesmoMes = YEAR(minD) = YEAR(maxD) && MONTH(minD) = MONTH(maxD)
+			RETURN IF(mesmoMes, UPPER(LEFT(SELECTEDVALUE(dim_calendario[nome_mes]), 1)) & MID(SELECTEDVALUE(dim_calendario[nome_mes]), 2, 20) & " de " & YEAR(minD), FORMAT(minD, "mmm/yyyy") & " a " & FORMAT(maxD, "mmm/yyyy"))
+		isHidden
+		displayFolder: 0 Apoio
+		lineageTag: c2c1a0df-8ff1-4fb0-b677-f0c8e7813ad6
+
+	measure 'HTML: Cartões' =
+			VAR cartoes = FILTER(VALUES(dim_conta[nome_conta]), CALCULATE(MAX(dim_conta[tipo_conta])) = "Cartão de Crédito")
+			VAR linhas = CONCATENATEX(cartoes, [HTML: Linha do cartão], "", dim_conta[nome_conta], ASC)
+			RETURN "<div class='card'><div class='lbl'>Cartões de crédito</div>" & IF(ISBLANK(linhas) || linhas = "", "<div class='sub'>Escolha um cartão ou todas as contas</div>", linhas) & "</div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 04f520c4-b8d3-4019-9568-91548315a55d
+
+	measure 'HTML: Orçamento por categoria' =
+			VAR cats = FILTER(VALUES(dim_categoria[categoria]), NOT ISBLANK([Orçamento do mês]) || COALESCE([Saiu (todas as contas)], 0) > 0)
+			VAR linhas = CONCATENATEX(cats, [HTML: Linha do orçamento], "", [Saiu (todas as contas)], DESC)
+			RETURN "<div class='card'><div class='lbl'>Cada categoria: gasto contra o planejado <span class='unit'>(a linha marca o orçamento)</span></div>" & IF(ISBLANK(linhas) || linhas = "", "<div class='sub'>Sem dados neste período</div>", linhas) & "</div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: bd645d3e-ae9d-4d28-b7de-31c4f6c27710
+
+	measure 'HTML: Metas' =
+			VAR linhas = CONCATENATEX(VALUES(dim_meta[nome_meta]), [HTML: Linha da meta], "", CALCULATE(MIN(dim_meta[id_meta])), ASC)
+			RETURN "<div class='card'><div class='lbl'>Suas metas</div>" & IF(ISBLANK(linhas) || linhas = "", "<div class='sub'>Sem dados neste período</div>", linhas) & "<div class='foot'>O progresso inclui um rendimento estimado de " & FORMAT([Taxa de rendimento mensal], "0.0%") & " ao mês (cálculo conservador, não é o rendimento real).</div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: d130538e-46e2-4c99-9a70-cae142d9c1bc
+
+	measure 'HTML: Quanto entrou' =
+				VAR v = [Quanto entrou]
+				VAR p = IF(ISBLANK(v), 0, 100)
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & "g" & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & "gG" & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(v), "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto entrou</div><div class='val pos'>" & IF(ISBLANK(v), "–", "R$ " & FORMAT(v, "#,0.00")) & "</div><div class='sub'>" & "Salário, 13º e outras entradas" & "</div></div></div>" & IF(ISBLANK(v), "", "<div class='kd'><div class='kd-t'>" & "De onde veio o dinheiro" & "</div>" & CONCATENATEX(TOPN(4, FILTER(VALUES(dim_categoria[subcategoria]), NOT ISBLANK([Quanto entrou])), [Quanto entrou], DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF([Quanto entrou] < 0, "−R$ " & FORMAT(-([Quanto entrou]), "#,0.00"), "R$ " & FORMAT([Quanto entrou], "#,0.00")) & "</b></div>", "", [Quanto entrou], DESC) & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 4c09c92b-f704-4ef5-b09e-a244f042a457
+
+	measure 'HTML: Quanto saiu' =
+				VAR v = [Quanto saiu]
+				VAR e = [Quanto entrou]
+				VAR p = IF(ISBLANK(v) || ISBLANK(e) || e = 0, 0, MIN(v / e, 1) * 100)
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & "p" & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & "gP" & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(v) || ISBLANK(e) || e = 0, "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto saiu</div><div class='val neg'>" & IF(ISBLANK(v), "–", "R$ " & FORMAT(v, "#,0.00")) & "</div><div class='sub'>" & IF(ISBLANK(e) || e = 0, "Tudo o que foi gasto, no cartão ou não", "do que entrou foi gasto") & "</div></div></div>" & IF(ISBLANK(v), "", "<div class='kd'><div class='kd-t'>" & "Onde você mais gastou" & "</div>" & CONCATENATEX(TOPN(4, FILTER(VALUES(dim_categoria[subcategoria]), NOT ISBLANK([Quanto saiu])), [Quanto saiu], DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF([Quanto saiu] < 0, "−R$ " & FORMAT(-([Quanto saiu]), "#,0.00"), "R$ " & FORMAT([Quanto saiu], "#,0.00")) & "</b></div>", "", [Quanto saiu], DESC) & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 6d8b6280-e607-4ecf-a303-159bcb45e222
+
+	measure 'HTML: Quanto sobrou' =
+				VAR v = [Quanto sobrou]
+				VAR e = [Quanto entrou]
+				VAR p = IF(ISBLANK(v) || ISBLANK(e) || e = 0, 0, MAX(MIN(v / e, 1), 0) * 100)
+				VAR neg = NOT ISBLANK(v) && v < 0
+				VAR txt = IF(ISBLANK(v), "–", IF(v < 0, "−R$ " & FORMAT(-v, "#,0.00"), "R$ " & FORMAT(v, "#,0.00")))
+				VAR cls = IF(ISBLANK(v), "neu", IF(v < 0, "neg", "acc"))
+				VAR sub = IF(ISBLANK(v), "Sem movimento no período", IF(v < 0, "Faltou: saiu mais do que entrou", "do que entrou ficou sobrando"))
+				VAR ent = COALESCE(e, 0)
+				VAR sai = COALESCE([Quanto saiu], 0)
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & IF(neg, "p", "c") & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & IF(neg, "gP", "gC") & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(v), "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto sobrou</div><div class='val " & cls & "'>" & txt & "</div><div class='sub'>" & sub & "</div></div></div>" & IF(ISBLANK(v), "", "<div class='kd'><div class='kd-t'>" & "Como chegamos nesse número" & "</div>" & "<div class='kr'><span>Entrou</span><b class='pos'>" & "R$ " & FORMAT(ent, "#,0.00") & "</b></div>" & "<div class='kr'><span>Saiu</span><b class='neg'>" & "− R$ " & FORMAT(sai, "#,0.00") & "</b></div>" & "<div class='kr'><span>Sobrou</span><b class='" & cls & "'>" & txt & "</b></div>" & "<div class='kd-f'>" & "Antes de separar o que você guardou" & "</div>" & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 06e99696-d324-4534-9802-05d4e6ed7003
+
+	measure 'HTML: Guardei' =
+				VAR v = [Guardei no mês]
+				VAR pr = [% do que entrou que guardei]
+				VAR p = IF(ISBLANK(pr), 0, MIN(pr, 1) * 100)
+				VAR txt = IF(ISBLANK(v), "–", "R$ " & FORMAT(v, "#,0.00"))
+				VAR sub = IF(ISBLANK(pr), "Sem entradas no período", "do que entrou foi guardado")
+				VAR s = [Status em uso]
+				VAR gp = CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = s, dim_categoria[subcategoria] = "Transferência para poupança", fato_lancamentos[valor] > 0, REMOVEFILTERS(dim_conta))
+				VAR gi = CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = s, dim_categoria[subcategoria] = "Aporte em investimentos", fato_lancamentos[valor] > 0, REMOVEFILTERS(dim_conta))
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & "v" & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & "gV" & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(v), "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto guardei</div><div class='val vio'>" & txt & "</div><div class='sub'>" & sub & "</div></div></div>" & IF(ISBLANK(v), "", "<div class='kd'><div class='kd-t'>" & "Onde você guardou" & "</div>" & "<div class='kr'><span>Poupança</span><b class='vio'>" & "R$ " & FORMAT(COALESCE(gp, 0), "#,0.00") & "</b></div>" & "<div class='kr'><span>Investimentos</span><b class='vio'>" & "R$ " & FORMAT(COALESCE(gi, 0), "#,0.00") & "</b></div>" & "<div class='kd-f'>" & "Dinheiro separado, não gasto" & "</div>" & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 97e87a9c-803b-4c96-b298-61b7330e161e
+
+	measure 'HTML: Orçado do mês' =
+				VAR v = [Orçamento do mês]
+				VAR p = IF(ISBLANK(v), 0, 100)
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & "c" & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & "gC" & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(v), "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto você planejou gastar</div><div class='val acc'>" & IF(ISBLANK(v), "–", "R$ " & FORMAT(v, "#,0.00")) & "</div><div class='sub'>" & "Soma do orçamento de todas as categorias" & "</div></div></div>" & IF(ISBLANK(v), "", "<div class='kd'><div class='kd-t'>" & "Maiores orçamentos do mês" & "</div>" & CONCATENATEX(TOPN(4, FILTER(VALUES(dim_categoria[categoria]), NOT ISBLANK([Orçamento do mês])), [Orçamento do mês], DESC), "<div class='kr'><span>" & dim_categoria[categoria] & "</span><b>" & IF([Orçamento do mês] < 0, "−R$ " & FORMAT(-([Orçamento do mês]), "#,0.00"), "R$ " & FORMAT([Orçamento do mês], "#,0.00")) & "</b></div>", "", [Orçamento do mês], DESC) & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 257d6eac-5bee-4422-8e49-41dd2bb06980
+
+	measure 'HTML: Gasto no orçamento' =
+				VAR v = [Gasto com orçamento]
+				VAR pr = [Orçamento gasto (%)]
+				VAR p = IF(ISBLANK(pr), 0, MIN(pr, 1) * 100)
+				VAR cls = IF(ISBLANK(pr), "neu", IF(pr > 1, "neg", IF(pr >= 0.9, "warn", "pos")))
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & IF(cls = "neg", "p", IF(cls = "warn", "w", "g")) & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & IF(cls = "neg", "gP", IF(cls = "warn", "gA", "gG")) & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(v), "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto você gastou</div><div class='val " & cls & "'>" & IF(ISBLANK(v), "–", "R$ " & FORMAT(v, "#,0.00")) & "</div><div class='sub'>" & IF(ISBLANK(pr), "Sem orçamento neste período", "do planejado já foi usado") & "</div></div></div>" & IF(ISBLANK(v), "", "<div class='kd'><div class='kd-t'>" & "Onde você mais gastou do planejado" & "</div>" & CONCATENATEX(TOPN(4, FILTER(FILTER(VALUES(dim_categoria[categoria]), NOT ISBLANK([Orçamento do mês])), NOT ISBLANK([Gasto com orçamento])), [Gasto com orçamento], DESC), "<div class='kr'><span>" & dim_categoria[categoria] & "</span><b>" & "R$ " & FORMAT([Gasto com orçamento], "#,0.00") & " <span class='unit'>de R$ " & FORMAT([Orçamento do mês], "#,0.00") & "</span>" & "</b></div>", "", [Gasto com orçamento], DESC) & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 41e64921-26b7-4e8b-83e2-6e23ee86aab1
+
+	measure 'HTML: Categorias estouradas' =
+				VAR estouradas = FILTER(VALUES(dim_categoria[categoria]), [Selo do orçamento] = "Estourou")
+				VAR n = COUNTROWS(estouradas)
+				VAR lista = CONCATENATEX(estouradas, dim_categoria[categoria], ", ", dim_categoria[categoria], ASC)
+				VAR semOrc = ISBLANK([Orçamento do mês])
+				VAR semGasto = ISBLANK([Gasto com orçamento])
+				VAR ok = NOT semOrc && NOT semGasto
+				VAR total = COUNTROWS(FILTER(VALUES(dim_categoria[categoria]), NOT ISBLANK([Orçamento do mês])))
+				VAR p = IF(NOT ok, 0, IF(n = 0, 100, DIVIDE(n, total) * 100))
+				VAR cls = IF(NOT ok, "neu", IF(n = 0, "pos", "neg"))
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & IF(n = 0, "g", "p") & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & IF(n = 0, "gG", "gP") & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(NOT ok, "–", IF(n = 0, "✓", "!")) & "</div></div>" & "<div class='kt'><div class='lbl'>Categorias que estouraram</div><div class='val " & cls & "'>" & IF(NOT ok, "–", n) & "</div><div class='sub'>" & IF(semOrc, "Sem orçamento neste período", IF(semGasto, "Ainda sem gastos neste período", IF(n = 0, "Todas ficaram dentro do planejado", lista))) & "</div></div></div>" & IF(NOT ok, "", "<div class='kd'><div class='kd-t'>" & "Quem passou do planejado" & "</div>" & IF(n = 0, "<div class='kr'><span>Nenhuma categoria passou do planejado</span></div>", CONCATENATEX(TOPN(4, FILTER(estouradas, NOT ISBLANK([Desvio do orçamento])), [Desvio do orçamento], DESC), "<div class='kr'><span>" & dim_categoria[categoria] & "</span><b>" & "<span class='neg'>+R$ " & FORMAT([Desvio do orçamento], "#,0.00") & " acima</span>" & "</b></div>", "", [Desvio do orçamento], DESC)) & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 93524b7c-dd8d-49e1-86d6-7abe49ac9456
+
+	measure 'HTML: Quanto tenho guardado' =
+				VAR v = [Quanto tenho guardado]
+				VAR p = IF(ISBLANK(v), 0, 100)
+				VAR ate = [Data de referência]
+				VAR mesInv = DATE(YEAR(ate), MONTH(ate), 1)
+				VAR inv = COALESCE(CALCULATE(SUM(fato_investimentos[saldo_final]), REMOVEFILTERS(dim_calendario), REMOVEFILTERS(dim_conta), fato_investimentos[mes_referencia] = mesInv), 0)
+				VAR poup = v - inv
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & "v" & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & "gV" & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(v), "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto tenho guardado</div><div class='val vio'>" & IF(ISBLANK(v), "–", "R$ " & FORMAT(v, "#,0.00")) & "</div><div class='sub'>" & "Poupança e investimentos" & IF(ISBLANK(v), "", " em " & FORMAT([Data de referência], "dd/mm/yyyy")) & "</div></div></div>" & IF(ISBLANK(v), "", "<div class='kd'><div class='kd-t'>" & "Onde está o que você guardou" & "</div>" & "<div class='kr'><span>Poupança</span><b class='vio'>" & "R$ " & FORMAT(poup, "#,0.00") & "</b></div>" & "<div class='kr'><span>Investimentos</span><b class='vio'>" & "R$ " & FORMAT(inv, "#,0.00") & "</b></div>" & "<div class='kd-f'>" & "Saldo da poupança mais o valor investido" & "</div>" & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 30eae11a-bfe1-498d-95be-8a29415fa058
+
+	measure 'HTML: Quanto rendeu' =
+				VAR ac = [Quanto rendeu (acumulado)]
+				VAR mes = [Quanto rendeu no período]
+				VAR g = [Quanto tenho guardado]
+				VAR p = IF(ISBLANK(ac) || ISBLANK(g) || g = 0, 0, MIN(ac / g, 1) * 100)
+				VAR ate = [Data de referência]
+				VAR mesInv = DATE(YEAR(ate), MONTH(ate), 1)
+				VAR inv = COALESCE(CALCULATE(SUM(fato_investimentos[saldo_final]), REMOVEFILTERS(dim_calendario), REMOVEFILTERS(dim_conta), fato_investimentos[mes_referencia] = mesInv), 0)
+				RETURN "<div class='card kp hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & "g" & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & "gG" & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(ac), "–", "<span class='cnt' style='--t:" & FORMAT(p, "0", "en-US") & "'></span>") & "</div></div>" & "<div class='kt'><div class='lbl'>Quanto já rendeu</div><div class='val pos'>" & IF(ISBLANK(ac), "–", "R$ " & FORMAT(ac, "#,0.00")) & "</div><div class='sub'>" & IF(ISBLANK(mes), "Desde o início dos investimentos", "R$ " & FORMAT(mes, "#,0.00") & " neste período · o círculo mostra quanto do guardado já rendeu") & "</div></div></div>" & IF(ISBLANK(ac), "", "<div class='kd'><div class='kd-t'>" & "Como chegamos nesse número" & "</div>" & "<div class='kr'><span>Rendeu neste período</span><b class='pos'>" & "R$ " & FORMAT(COALESCE(mes, 0), "#,0.00") & "</b></div>" & "<div class='kr'><span>Rendeu desde o início</span><b class='pos'>" & "R$ " & FORMAT(ac, "#,0.00") & "</b></div>" & "<div class='kr'><span>Dinheiro investido hoje</span><b>" & "R$ " & FORMAT(inv, "#,0.00") & "</b></div>" & "<div class='kd-f'>" & "Rendimento real dos investimentos" & "</div>" & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: a45613af-8f95-4dbf-b328-2821f1157b7e
+
+	measure 'HTML: Menu - Visão geral' =
+				"<div class='card sb'><div class='sbi'><div class='logo'><div class='lg'>R$</div><div><div class='lt'>Meu Dinheiro</div><div class='ls'>Finanças pessoais</div></div></div><div class='mn-t'>MENU</div><div class='nv on' style='top:168px;animation-delay:0.12s'><svg viewBox='0 0 24 24'><rect x='3' y='3' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='3' width='7.5' height='7.5' rx='2'/><rect x='3' y='13.5' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='13.5' width='7.5' height='7.5' rx='2'/></svg>Visão geral</div><div class='nv' style='top:244px;animation-delay:0.20s'><svg viewBox='0 0 24 24'><path d='M7 20V5M7 5L3.5 8.5M7 5l3.5 3.5M17 4v15M17 19l-3.5-3.5M17 19l3.5-3.5'/></svg>Fluxo de caixa</div><div class='nv' style='top:320px;animation-delay:0.28s'><svg viewBox='0 0 24 24'><path d='M12 3a9 9 0 1 0 9 9h-9z'/><path d='M15 3.4A9 9 0 0 1 20.6 9H15z'/></svg>Orçamento</div><div class='nv' style='top:396px;animation-delay:0.36s'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.2'/></svg>Metas e patrimônio</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: c1d7b122-9cce-4e32-b4ef-b5c9ec7dfef1
+
+	measure 'HTML: Menu - Fluxo de caixa' =
+				"<div class='card sb'><div class='sbi'><div class='logo'><div class='lg'>R$</div><div><div class='lt'>Meu Dinheiro</div><div class='ls'>Finanças pessoais</div></div></div><div class='mn-t'>MENU</div><div class='nv' style='top:168px;animation-delay:0.12s'><svg viewBox='0 0 24 24'><rect x='3' y='3' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='3' width='7.5' height='7.5' rx='2'/><rect x='3' y='13.5' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='13.5' width='7.5' height='7.5' rx='2'/></svg>Visão geral</div><div class='nv on' style='top:244px;animation-delay:0.20s'><svg viewBox='0 0 24 24'><path d='M7 20V5M7 5L3.5 8.5M7 5l3.5 3.5M17 4v15M17 19l-3.5-3.5M17 19l3.5-3.5'/></svg>Fluxo de caixa</div><div class='nv' style='top:320px;animation-delay:0.28s'><svg viewBox='0 0 24 24'><path d='M12 3a9 9 0 1 0 9 9h-9z'/><path d='M15 3.4A9 9 0 0 1 20.6 9H15z'/></svg>Orçamento</div><div class='nv' style='top:396px;animation-delay:0.36s'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.2'/></svg>Metas e patrimônio</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 4fbf5789-f762-4595-9e5c-6fda4ce26898
+
+	measure 'HTML: Menu - Orçamento' =
+				"<div class='card sb'><div class='sbi'><div class='logo'><div class='lg'>R$</div><div><div class='lt'>Meu Dinheiro</div><div class='ls'>Finanças pessoais</div></div></div><div class='mn-t'>MENU</div><div class='nv' style='top:168px;animation-delay:0.12s'><svg viewBox='0 0 24 24'><rect x='3' y='3' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='3' width='7.5' height='7.5' rx='2'/><rect x='3' y='13.5' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='13.5' width='7.5' height='7.5' rx='2'/></svg>Visão geral</div><div class='nv' style='top:244px;animation-delay:0.20s'><svg viewBox='0 0 24 24'><path d='M7 20V5M7 5L3.5 8.5M7 5l3.5 3.5M17 4v15M17 19l-3.5-3.5M17 19l3.5-3.5'/></svg>Fluxo de caixa</div><div class='nv on' style='top:320px;animation-delay:0.28s'><svg viewBox='0 0 24 24'><path d='M12 3a9 9 0 1 0 9 9h-9z'/><path d='M15 3.4A9 9 0 0 1 20.6 9H15z'/></svg>Orçamento</div><div class='nv' style='top:396px;animation-delay:0.36s'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.2'/></svg>Metas e patrimônio</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 40764322-bf35-4154-8bb2-0817a5e650d8
+
+	measure 'HTML: Menu - Metas e patrimônio' =
+				"<div class='card sb'><div class='sbi'><div class='logo'><div class='lg'>R$</div><div><div class='lt'>Meu Dinheiro</div><div class='ls'>Finanças pessoais</div></div></div><div class='mn-t'>MENU</div><div class='nv' style='top:168px;animation-delay:0.12s'><svg viewBox='0 0 24 24'><rect x='3' y='3' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='3' width='7.5' height='7.5' rx='2'/><rect x='3' y='13.5' width='7.5' height='7.5' rx='2'/><rect x='13.5' y='13.5' width='7.5' height='7.5' rx='2'/></svg>Visão geral</div><div class='nv' style='top:244px;animation-delay:0.20s'><svg viewBox='0 0 24 24'><path d='M7 20V5M7 5L3.5 8.5M7 5l3.5 3.5M17 4v15M17 19l-3.5-3.5M17 19l3.5-3.5'/></svg>Fluxo de caixa</div><div class='nv' style='top:320px;animation-delay:0.28s'><svg viewBox='0 0 24 24'><path d='M12 3a9 9 0 1 0 9 9h-9z'/><path d='M15 3.4A9 9 0 0 1 20.6 9H15z'/></svg>Orçamento</div><div class='nv on' style='top:396px;animation-delay:0.36s'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.2'/></svg>Metas e patrimônio</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: d1977399-373e-4751-9770-0935f21839fd
+
+	measure 'HTML: Menu - Progresso das metas' =
+				VAR p = [Meta: progresso (%)]
+				VAR g = [Guardado na meta]
+				VAR pc = IF(ISBLANK(p), 0, MIN(p, 1) * 100)
+				RETURN "<div class='card mini hk'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & "c" & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & "gC" & ")' style='stroke-dasharray:" & FORMAT(pc, "0.0", "en-US") & " 100" & IF(pc <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(ISBLANK(p), "–", "<span class='cnt' style='--t:" & FORMAT(pc, "0", "en-US") & "'></span>") & "</div></div>" & "<div><div class='lbl'>Progresso das suas metas</div><div class='val acc'>" & IF(ISBLANK(g), "–", "R$ " & FORMAT(g, "#,0")) & "</div></div></div>" & IF(ISBLANK(p), "", "<div class='kd'><div class='kd-t'>" & "Progresso de cada meta" & "</div>" & CONCATENATEX(TOPN(4, FILTER(VALUES(dim_meta[nome_meta]), NOT ISBLANK([Meta: progresso (%)])), [Meta: progresso (%)], DESC), "<div class='kr'><span>" & dim_meta[nome_meta] & "</span><b>" & FORMAT([Meta: progresso (%)], "0%") & "</b></div>", "", [Meta: progresso (%)], DESC) & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 80cf3df9-72ff-489b-bb1e-90cc14a5873f
+
+	measure 'HTML: Título - Visão geral' =
+				"<div class='card ttl'><div><div class='ttl-a'>Visão geral</div><div class='ttl-b'>" & [Rótulo do período] & IF(ISBLANK([Aviso de período parcial]), "", " · " & [Aviso de período parcial]) & "</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 5d54400e-1473-4ff2-9da6-bbf5cc983ea0
+
+	measure 'HTML: Título - Fluxo de caixa' =
+				"<div class='card ttl'><div><div class='ttl-a'>Fluxo de caixa</div><div class='ttl-b'>" & [Rótulo do período] & IF(ISBLANK([Aviso de período parcial]), "", " · " & [Aviso de período parcial]) & "</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 761eceed-8712-47d2-a4d3-a18890f5eea8
+
+	measure 'HTML: Título - Orçamento' =
+				"<div class='card ttl'><div><div class='ttl-a'>Orçamento do mês</div><div class='ttl-b'>" & [Rótulo do período] & IF(ISBLANK([Aviso de período parcial]), "", " · " & [Aviso de período parcial]) & "</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: cbb93bbf-7eb5-41fa-b3a0-9c16b6a15e56
+
+	measure 'HTML: Título - Metas e patrimônio' =
+				"<div class='card ttl'><div><div class='ttl-a'>Metas e patrimônio</div><div class='ttl-b'>" & "Posição em " & FORMAT([Data de referência], "dd/mm/yyyy") & " · " & [Rótulo do período] & "</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 2c9c9390-4ef3-439a-be95-7fb0d4061d7e
+
+	measure 'HTML: Botão de filtros' =
+				VAR nm = DISTINCTCOUNT(dim_calendario[mes_ano])
+				VAR mes = IF(nm = 1, SELECTEDVALUE(dim_calendario[mes_ano]), IF(nm >= 24, "Todos os meses", nm & " meses"))
+				RETURN "<div class='card fb'><svg viewBox='0 0 24 24'><path d='M3 5h18l-7 8.5V20l-4-2v-4.5z'/></svg><div class='fb-t'>Filtros</div><div class='fb-c'><span class='chp'>" & mes & "</span></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 9b2d2a86-e4f6-480d-8428-b2a756823c2a
+
+	measure 'HTML: Botão de filtros (conta)' =
+				VAR nm = DISTINCTCOUNT(dim_calendario[mes_ano])
+				VAR mes = IF(nm = 1, SELECTEDVALUE(dim_calendario[mes_ano]), IF(nm >= 24, "Todos os meses", nm & " meses"))
+				VAR k = COUNTROWS(VALUES(dim_conta[nome_conta]))
+				VAR conta = IF(ISFILTERED(dim_conta[nome_conta]), IF(k = 1, SELECTEDVALUE(dim_conta[nome_conta]), k & " contas"), "Todas as contas")
+				RETURN "<div class='card fb'><svg viewBox='0 0 24 24'><path d='M3 5h18l-7 8.5V20l-4-2v-4.5z'/></svg><div class='fb-t'>Filtros</div><div class='fb-c'><span class='chp'>" & mes & "</span><span class='chp'>" & conta & "</span></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 112ea63f-8f7d-4f9f-af8c-612208515a6a
+
+	measure 'HTML: Painel de filtros' =
+				VAR rot = [Rótulo do período] & IF(ISBLANK([Aviso de período parcial]), "", " · " & [Aviso de período parcial])
+				RETURN "<div class='card pn'><div class='pni'><div class='pn-h'><div class='pn-ic'><svg viewBox='0 0 24 24'><path d='M3 5h18l-7 8.5V20l-4-2v-4.5z'/></svg></div><div><div class='pn-t'>Filtros</div><div class='pn-s'>Escolha o período</div></div></div><div class='pn-x'>✕</div><div class='pn-v' style='top:118px'><span>VOCÊ ESTÁ VENDO</span><b>" & rot & "</b></div><div class='pn-l' style='top:206px'>ANO</div><div class='pn-l' style='top:318px'>MÊS</div><div class='pn-f' style='top:574px'>Clique em um ano e em um mês. Os números e os gráficos mudam na hora, e a escolha vale para as 4 páginas.</div><div class='pn-ok'>Pronto</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 849af83b-9b28-417b-a9a3-7d376b0443cc
+
+	measure 'HTML: Painel de filtros (conta)' =
+				VAR rot = [Rótulo do período] & IF(ISBLANK([Aviso de período parcial]), "", " · " & [Aviso de período parcial])
+				RETURN "<div class='card pn'><div class='pni'><div class='pn-h'><div class='pn-ic'><svg viewBox='0 0 24 24'><path d='M3 5h18l-7 8.5V20l-4-2v-4.5z'/></svg></div><div><div class='pn-t'>Filtros</div><div class='pn-s'>Escolha o período e a conta</div></div></div><div class='pn-x'>✕</div><div class='pn-v' style='top:118px'><span>VOCÊ ESTÁ VENDO</span><b>" & rot & "</b></div><div class='pn-l' style='top:206px'>ANO</div><div class='pn-l' style='top:318px'>MÊS</div><div class='pn-l' style='top:570px'>CONTA</div><div class='pn-f' style='top:858px'>O ano e o mês valem para as 4 páginas. A conta vale só para esta página.</div><div class='pn-ok'>Pronto</div></div></div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: fec39d14-f51e-4187-82e7-f9e45c85c27e
+
+	measure 'HTML: Mês a mês' =
+				VAR W = 950
+				VAR H = 280
+				VAR ML = 74
+				VAR MR = 22
+				VAR MT = 16
+				VAR MB = 36
+				VAR cw = W - ML - MR
+				VAR ch = H - MT - MB
+				VAR yb = MT + ch
+				VAR sel = MAX(dim_calendario[ano_mes_ordem])
+				VAR base = CALCULATETABLE(SUMMARIZE(dim_calendario, dim_calendario[ano_mes_ordem], dim_calendario[mes_ano], dim_calendario[inicio_mes], dim_calendario[ano], dim_calendario[nome_mes_curto]), ALL(dim_calendario), dim_calendario[periodo_status] = "Realizado")
+				VAR t1 = ADDCOLUMNS(base, "@i", RANKX(base, dim_calendario[ano_mes_ordem], , ASC, DENSE), "@a", COALESCE(CALCULATE([Quanto entrou]), 0), "@b", COALESCE(CALCULATE([Quanto saiu]), 0), "@e0", COALESCE(CALCULATE([Quanto sobrou]), 0))
+				VAR n = COUNTROWS(t1)
+				VAR st = IF(n <= 1, cw, cw / (n - 1))
+				VAR vmax = MAXX(t1, MAX([@a], [@b]))
+				VAR mag = POWER(10, INT(LOG10(MAX(vmax, 1))))
+				VAR stp = CEILING(MAX(vmax, 1) / 4, mag / 2)
+				VAR topv = 4 * stp
+				VAR t2 = ADDCOLUMNS(t1, "@x", ML + IF(n <= 1, cw / 2, ([@i] - 1) * cw / (n - 1)), "@ya", MT + ch - DIVIDE([@a], topv) * ch, "@yb", MT + ch - DIVIDE([@b], topv) * ch)
+				VAR isel = MAXX(FILTER(t2, dim_calendario[ano_mes_ordem] = sel), [@i])
+				VAR xsel = ML + IF(n <= 1, cw / 2, (isel - 1) * cw / (n - 1))
+				VAR fx = ML
+				VAR lx = ML + IF(n <= 1, cw / 2, cw)
+				VAR grade = CONCATENATEX(GENERATESERIES(0, 4, 1), VAR k = [Value] VAR y = yb - k * ch / 4 RETURN "<line class='gl' x1='" & ML & "' x2='" & (W - MR) & "' y1='" & FORMAT(y, "0.0", "en-US") & "' y2='" & FORMAT(y, "0.0", "en-US") & "'/><text class='yl' x='" & (ML - 12) & "' y='" & FORMAT(y + 4.5, "0.0", "en-US") & "'>" & IF(k = 0, "R$ 0", "R$ " & FORMAT(k * stp / 1000, IF(MOD(k * stp, 1000) = 0, "0", "0.0"), "pt-BR") & " mil") & "</text>", "", [Value], ASC)
+				VAR rotulos = CONCATENATEX(FILTER(t2, [@i] = isel || (MOD([@i] - 1, 3) = 0 && ABS([@i] - isel) >= 2)), "<text class='xl" & IF(dim_calendario[ano_mes_ordem] = sel, " xs", "") & "' x='" & FORMAT([@x], "0.0", "en-US") & "' y='" & (H - 9) & "'>" & FORMAT(dim_calendario[inicio_mes], "mmm/yy", "pt-BR") & "</text>", "", [@i], ASC)
+				VAR guia = IF(ISBLANK(isel), "", "<line class='gd' x1='" & FORMAT(xsel, "0.0", "en-US") & "' x2='" & FORMAT(xsel, "0.0", "en-US") & "' y1='" & MT & "' y2='" & FORMAT(yb, "0.0", "en-US") & "'/>")
+				VAR pts0 = CONCATENATEX(t2, FORMAT([@x], "0.0", "en-US") & "," & FORMAT([@ya], "0.0", "en-US"), " ", [@i], ASC)
+				VAR area0 = FORMAT(fx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US") & " " & pts0 & " " & FORMAT(lx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US")
+				VAR dots0 = CONCATENATEX(t2, "<circle class='dt a' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@ya], "0.0", "en-US") & "' r='" & IF(dim_calendario[ano_mes_ordem] = sel, "6.5", "3.8") & "' style='animation-delay:" & FORMAT(700 + [@i] * 38, "0", "en-US") & "ms'/>", "", [@i], ASC)
+				VAR halo0 = IF(ISBLANK(isel), "", "<circle class='hl a' cx='" & FORMAT(xsel, "0.0", "en-US") & "' cy='" & FORMAT(MAXX(FILTER(t2, [@i] = isel), [@ya]), "0.0", "en-US") & "' r='7'/>")
+				VAR pts1 = CONCATENATEX(t2, FORMAT([@x], "0.0", "en-US") & "," & FORMAT([@yb], "0.0", "en-US"), " ", [@i], ASC)
+				VAR area1 = FORMAT(fx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US") & " " & pts1 & " " & FORMAT(lx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US")
+				VAR dots1 = CONCATENATEX(t2, "<circle class='dt b' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@yb], "0.0", "en-US") & "' r='" & IF(dim_calendario[ano_mes_ordem] = sel, "6.5", "3.8") & "' style='animation-delay:" & FORMAT(700 + [@i] * 38, "0", "en-US") & "ms'/>", "", [@i], ASC)
+				VAR halo1 = IF(ISBLANK(isel), "", "<circle class='hl b' cx='" & FORMAT(xsel, "0.0", "en-US") & "' cy='" & FORMAT(MAXX(FILTER(t2, [@i] = isel), [@yb]), "0.0", "en-US") & "' r='7'/>")
+				VAR zonas = CONCATENATEX(t2, VAR tx = IF([@x] > ML + cw * 0.55, [@x] - 16 - 240, [@x] + 16) RETURN "<g class='pt'><rect class='hz' x='" & FORMAT([@x] - st / 2, "0.0", "en-US") & "' y='" & MT & "' width='" & FORMAT(st, "0.0", "en-US") & "' height='" & (ch + MB) & "'/>" & "<g class='hv'><line class='hvl' x1='" & FORMAT([@x], "0.0", "en-US") & "' x2='" & FORMAT([@x], "0.0", "en-US") & "' y1='" & MT & "' y2='" & yb & "'/>" & "<circle class='hvd a' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@ya], "0.0", "en-US") & "' r='7'/>" & "<circle class='hvd b' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@yb], "0.0", "en-US") & "' r='7'/>" & "</g>" & "<g class='tp'><rect class='tbg' x='" & FORMAT(tx, "0.0", "en-US") & "' y='22' width='240' height='152' rx='12'/><text class='th' x='" & FORMAT(tx + 16, "0.0", "en-US") & "' y='52'>" & FORMAT(dim_calendario[inicio_mes], "mmmm yyyy", "pt-BR") & "</text>" & "<circle class='td a' cx='" & FORMAT(tx + 24, "0.0", "en-US") & "' cy='73' r='5'/><text class='tl' x='" & FORMAT(tx + 38, "0.0", "en-US") & "' y='78'>Entrou</text><text class='tv' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='78'>" & "R$ " & FORMAT([@a], "#,0.00") & "</text>" & "<circle class='td b' cx='" & FORMAT(tx + 24, "0.0", "en-US") & "' cy='101' r='5'/><text class='tl' x='" & FORMAT(tx + 38, "0.0", "en-US") & "' y='106'>Saiu</text><text class='tv' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='106'>" & "R$ " & FORMAT([@b], "#,0.00") & "</text>" & "<line class='tsep' x1='" & FORMAT(tx + 16, "0.0", "en-US") & "' x2='" & FORMAT(tx + 224, "0.0", "en-US") & "' y1='121' y2='121'/>" & "<text class='tl' x='" & FORMAT(tx + 16, "0.0", "en-US") & "' y='144'>Sobrou</text><text class='tv " & IF([@e0] < 0, "neg", "pos") & "' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='144'>" & IF([@e0] < 0, "−R$ " & FORMAT(-([@e0]), "#,0.00"), "R$ " & FORMAT([@e0], "#,0.00")) & "</text>" & "</g>" & "</g>", "", [@i], ASC)
+				RETURN "<div class='card'><div class='hd'><div class='lbl'>Mês a mês: o que entrou e o que saiu</div><div class='lgd'><span><span class='dot c-pos'></span>Entrou</span><span><span class='dot c-neg'></span>Saiu</span></div></div>" & IF(n = 0, "<div class='sub'>Sem dados no período</div>", "<svg class='chart' viewBox='0 0 " & W & " " & H & "'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs>" & grade & guia & "<polygon class='ar' fill='url(#fG)' points='" & area0 & "'/>" & "<polygon class='ar' fill='url(#fP)' points='" & area1 & "'/>" & "<polyline class='ln a' pathLength='1' points='" & pts0 & "'/>" & "<polyline class='ln b' pathLength='1' points='" & pts1 & "'/>" & rotulos & dots0 & halo0 & dots1 & halo1 & zonas & "</svg>") & "</div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 71d69131-8c51-4c94-839c-0ae7b15724a5
+
+	measure 'HTML: Mês a mês (grande)' =
+				VAR W = 990
+				VAR H = 306
+				VAR ML = 74
+				VAR MR = 22
+				VAR MT = 16
+				VAR MB = 36
+				VAR cw = W - ML - MR
+				VAR ch = H - MT - MB
+				VAR yb = MT + ch
+				VAR sel = MAX(dim_calendario[ano_mes_ordem])
+				VAR base = CALCULATETABLE(SUMMARIZE(dim_calendario, dim_calendario[ano_mes_ordem], dim_calendario[mes_ano], dim_calendario[inicio_mes], dim_calendario[ano], dim_calendario[nome_mes_curto]), ALL(dim_calendario), dim_calendario[periodo_status] = "Realizado")
+				VAR t1 = ADDCOLUMNS(base, "@i", RANKX(base, dim_calendario[ano_mes_ordem], , ASC, DENSE), "@a", COALESCE(CALCULATE([Quanto entrou]), 0), "@b", COALESCE(CALCULATE([Quanto saiu]), 0), "@e0", COALESCE(CALCULATE([Quanto sobrou]), 0))
+				VAR n = COUNTROWS(t1)
+				VAR st = IF(n <= 1, cw, cw / (n - 1))
+				VAR vmax = MAXX(t1, MAX([@a], [@b]))
+				VAR mag = POWER(10, INT(LOG10(MAX(vmax, 1))))
+				VAR stp = CEILING(MAX(vmax, 1) / 4, mag / 2)
+				VAR topv = 4 * stp
+				VAR t2 = ADDCOLUMNS(t1, "@x", ML + IF(n <= 1, cw / 2, ([@i] - 1) * cw / (n - 1)), "@ya", MT + ch - DIVIDE([@a], topv) * ch, "@yb", MT + ch - DIVIDE([@b], topv) * ch)
+				VAR isel = MAXX(FILTER(t2, dim_calendario[ano_mes_ordem] = sel), [@i])
+				VAR xsel = ML + IF(n <= 1, cw / 2, (isel - 1) * cw / (n - 1))
+				VAR fx = ML
+				VAR lx = ML + IF(n <= 1, cw / 2, cw)
+				VAR grade = CONCATENATEX(GENERATESERIES(0, 4, 1), VAR k = [Value] VAR y = yb - k * ch / 4 RETURN "<line class='gl' x1='" & ML & "' x2='" & (W - MR) & "' y1='" & FORMAT(y, "0.0", "en-US") & "' y2='" & FORMAT(y, "0.0", "en-US") & "'/><text class='yl' x='" & (ML - 12) & "' y='" & FORMAT(y + 4.5, "0.0", "en-US") & "'>" & IF(k = 0, "R$ 0", "R$ " & FORMAT(k * stp / 1000, IF(MOD(k * stp, 1000) = 0, "0", "0.0"), "pt-BR") & " mil") & "</text>", "", [Value], ASC)
+				VAR rotulos = CONCATENATEX(FILTER(t2, [@i] = isel || (MOD([@i] - 1, 3) = 0 && ABS([@i] - isel) >= 2)), "<text class='xl" & IF(dim_calendario[ano_mes_ordem] = sel, " xs", "") & "' x='" & FORMAT([@x], "0.0", "en-US") & "' y='" & (H - 9) & "'>" & FORMAT(dim_calendario[inicio_mes], "mmm/yy", "pt-BR") & "</text>", "", [@i], ASC)
+				VAR guia = IF(ISBLANK(isel), "", "<line class='gd' x1='" & FORMAT(xsel, "0.0", "en-US") & "' x2='" & FORMAT(xsel, "0.0", "en-US") & "' y1='" & MT & "' y2='" & FORMAT(yb, "0.0", "en-US") & "'/>")
+				VAR pts0 = CONCATENATEX(t2, FORMAT([@x], "0.0", "en-US") & "," & FORMAT([@ya], "0.0", "en-US"), " ", [@i], ASC)
+				VAR area0 = FORMAT(fx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US") & " " & pts0 & " " & FORMAT(lx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US")
+				VAR dots0 = CONCATENATEX(t2, "<circle class='dt a' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@ya], "0.0", "en-US") & "' r='" & IF(dim_calendario[ano_mes_ordem] = sel, "6.5", "3.8") & "' style='animation-delay:" & FORMAT(700 + [@i] * 38, "0", "en-US") & "ms'/>", "", [@i], ASC)
+				VAR halo0 = IF(ISBLANK(isel), "", "<circle class='hl a' cx='" & FORMAT(xsel, "0.0", "en-US") & "' cy='" & FORMAT(MAXX(FILTER(t2, [@i] = isel), [@ya]), "0.0", "en-US") & "' r='7'/>")
+				VAR pts1 = CONCATENATEX(t2, FORMAT([@x], "0.0", "en-US") & "," & FORMAT([@yb], "0.0", "en-US"), " ", [@i], ASC)
+				VAR area1 = FORMAT(fx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US") & " " & pts1 & " " & FORMAT(lx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US")
+				VAR dots1 = CONCATENATEX(t2, "<circle class='dt b' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@yb], "0.0", "en-US") & "' r='" & IF(dim_calendario[ano_mes_ordem] = sel, "6.5", "3.8") & "' style='animation-delay:" & FORMAT(700 + [@i] * 38, "0", "en-US") & "ms'/>", "", [@i], ASC)
+				VAR halo1 = IF(ISBLANK(isel), "", "<circle class='hl b' cx='" & FORMAT(xsel, "0.0", "en-US") & "' cy='" & FORMAT(MAXX(FILTER(t2, [@i] = isel), [@yb]), "0.0", "en-US") & "' r='7'/>")
+				VAR zonas = CONCATENATEX(t2, VAR tx = IF([@x] > ML + cw * 0.55, [@x] - 16 - 240, [@x] + 16) RETURN "<g class='pt'><rect class='hz' x='" & FORMAT([@x] - st / 2, "0.0", "en-US") & "' y='" & MT & "' width='" & FORMAT(st, "0.0", "en-US") & "' height='" & (ch + MB) & "'/>" & "<g class='hv'><line class='hvl' x1='" & FORMAT([@x], "0.0", "en-US") & "' x2='" & FORMAT([@x], "0.0", "en-US") & "' y1='" & MT & "' y2='" & yb & "'/>" & "<circle class='hvd a' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@ya], "0.0", "en-US") & "' r='7'/>" & "<circle class='hvd b' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@yb], "0.0", "en-US") & "' r='7'/>" & "</g>" & "<g class='tp'><rect class='tbg' x='" & FORMAT(tx, "0.0", "en-US") & "' y='22' width='240' height='152' rx='12'/><text class='th' x='" & FORMAT(tx + 16, "0.0", "en-US") & "' y='52'>" & FORMAT(dim_calendario[inicio_mes], "mmmm yyyy", "pt-BR") & "</text>" & "<circle class='td a' cx='" & FORMAT(tx + 24, "0.0", "en-US") & "' cy='73' r='5'/><text class='tl' x='" & FORMAT(tx + 38, "0.0", "en-US") & "' y='78'>Entrou</text><text class='tv' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='78'>" & "R$ " & FORMAT([@a], "#,0.00") & "</text>" & "<circle class='td b' cx='" & FORMAT(tx + 24, "0.0", "en-US") & "' cy='101' r='5'/><text class='tl' x='" & FORMAT(tx + 38, "0.0", "en-US") & "' y='106'>Saiu</text><text class='tv' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='106'>" & "R$ " & FORMAT([@b], "#,0.00") & "</text>" & "<line class='tsep' x1='" & FORMAT(tx + 16, "0.0", "en-US") & "' x2='" & FORMAT(tx + 224, "0.0", "en-US") & "' y1='121' y2='121'/>" & "<text class='tl' x='" & FORMAT(tx + 16, "0.0", "en-US") & "' y='144'>Sobrou</text><text class='tv " & IF([@e0] < 0, "neg", "pos") & "' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='144'>" & IF([@e0] < 0, "−R$ " & FORMAT(-([@e0]), "#,0.00"), "R$ " & FORMAT([@e0], "#,0.00")) & "</text>" & "</g>" & "</g>", "", [@i], ASC)
+				RETURN "<div class='card'><div class='hd'><div class='lbl'>Mês a mês: o que entrou e o que saiu</div><div class='lgd'><span><span class='dot c-pos'></span>Entrou</span><span><span class='dot c-neg'></span>Saiu</span></div></div>" & IF(n = 0, "<div class='sub'>Sem dados no período</div>", "<svg class='chart' viewBox='0 0 " & W & " " & H & "'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs>" & grade & guia & "<polygon class='ar' fill='url(#fG)' points='" & area0 & "'/>" & "<polygon class='ar' fill='url(#fP)' points='" & area1 & "'/>" & "<polyline class='ln a' pathLength='1' points='" & pts0 & "'/>" & "<polyline class='ln b' pathLength='1' points='" & pts1 & "'/>" & rotulos & dots0 & halo0 & dots1 & halo1 & zonas & "</svg>") & "</div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: ed200716-a443-4d58-a7f8-40afe2ddbed2
+
+	measure 'HTML: Evolução do guardado' =
+				VAR W = 652
+				VAR H = 390
+				VAR ML = 74
+				VAR MR = 22
+				VAR MT = 16
+				VAR MB = 36
+				VAR cw = W - ML - MR
+				VAR ch = H - MT - MB
+				VAR yb = MT + ch
+				VAR sel = MAX(dim_calendario[ano_mes_ordem])
+				VAR base = CALCULATETABLE(SUMMARIZE(dim_calendario, dim_calendario[ano_mes_ordem], dim_calendario[mes_ano], dim_calendario[inicio_mes], dim_calendario[ano], dim_calendario[nome_mes_curto]), ALL(dim_calendario), dim_calendario[periodo_status] = "Realizado")
+				VAR t1 = ADDCOLUMNS(base, "@i", RANKX(base, dim_calendario[ano_mes_ordem], , ASC, DENSE), "@a", COALESCE(CALCULATE([Quanto tenho guardado]), 0), "@e0", COALESCE(CALCULATE([Guardei no mês]), 0), "@e1", COALESCE(CALCULATE([Quanto rendeu no período]), 0))
+				VAR n = COUNTROWS(t1)
+				VAR st = IF(n <= 1, cw, cw / (n - 1))
+				VAR vmax = MAXX(t1, [@a])
+				VAR mag = POWER(10, INT(LOG10(MAX(vmax, 1))))
+				VAR stp = CEILING(MAX(vmax, 1) / 4, mag / 2)
+				VAR topv = 4 * stp
+				VAR t2 = ADDCOLUMNS(t1, "@x", ML + IF(n <= 1, cw / 2, ([@i] - 1) * cw / (n - 1)), "@ya", MT + ch - DIVIDE([@a], topv) * ch)
+				VAR isel = MAXX(FILTER(t2, dim_calendario[ano_mes_ordem] = sel), [@i])
+				VAR xsel = ML + IF(n <= 1, cw / 2, (isel - 1) * cw / (n - 1))
+				VAR fx = ML
+				VAR lx = ML + IF(n <= 1, cw / 2, cw)
+				VAR grade = CONCATENATEX(GENERATESERIES(0, 4, 1), VAR k = [Value] VAR y = yb - k * ch / 4 RETURN "<line class='gl' x1='" & ML & "' x2='" & (W - MR) & "' y1='" & FORMAT(y, "0.0", "en-US") & "' y2='" & FORMAT(y, "0.0", "en-US") & "'/><text class='yl' x='" & (ML - 12) & "' y='" & FORMAT(y + 4.5, "0.0", "en-US") & "'>" & IF(k = 0, "R$ 0", "R$ " & FORMAT(k * stp / 1000, IF(MOD(k * stp, 1000) = 0, "0", "0.0"), "pt-BR") & " mil") & "</text>", "", [Value], ASC)
+				VAR rotulos = CONCATENATEX(FILTER(t2, [@i] = isel || (MOD([@i] - 1, 3) = 0 && ABS([@i] - isel) >= 2)), "<text class='xl" & IF(dim_calendario[ano_mes_ordem] = sel, " xs", "") & "' x='" & FORMAT([@x], "0.0", "en-US") & "' y='" & (H - 9) & "'>" & FORMAT(dim_calendario[inicio_mes], "mmm/yy", "pt-BR") & "</text>", "", [@i], ASC)
+				VAR guia = IF(ISBLANK(isel), "", "<line class='gd' x1='" & FORMAT(xsel, "0.0", "en-US") & "' x2='" & FORMAT(xsel, "0.0", "en-US") & "' y1='" & MT & "' y2='" & FORMAT(yb, "0.0", "en-US") & "'/>")
+				VAR pts0 = CONCATENATEX(t2, FORMAT([@x], "0.0", "en-US") & "," & FORMAT([@ya], "0.0", "en-US"), " ", [@i], ASC)
+				VAR area0 = FORMAT(fx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US") & " " & pts0 & " " & FORMAT(lx, "0.0", "en-US") & "," & FORMAT(yb, "0.0", "en-US")
+				VAR dots0 = CONCATENATEX(t2, "<circle class='dt v' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@ya], "0.0", "en-US") & "' r='" & IF(dim_calendario[ano_mes_ordem] = sel, "6.5", "3.8") & "' style='animation-delay:" & FORMAT(700 + [@i] * 38, "0", "en-US") & "ms'/>", "", [@i], ASC)
+				VAR halo0 = IF(ISBLANK(isel), "", "<circle class='hl v' cx='" & FORMAT(xsel, "0.0", "en-US") & "' cy='" & FORMAT(MAXX(FILTER(t2, [@i] = isel), [@ya]), "0.0", "en-US") & "' r='7'/>")
+				VAR zonas = CONCATENATEX(t2, VAR tx = IF([@x] > ML + cw * 0.55, [@x] - 16 - 240, [@x] + 16) RETURN "<g class='pt'><rect class='hz' x='" & FORMAT([@x] - st / 2, "0.0", "en-US") & "' y='" & MT & "' width='" & FORMAT(st, "0.0", "en-US") & "' height='" & (ch + MB) & "'/>" & "<g class='hv'><line class='hvl' x1='" & FORMAT([@x], "0.0", "en-US") & "' x2='" & FORMAT([@x], "0.0", "en-US") & "' y1='" & MT & "' y2='" & yb & "'/>" & "<circle class='hvd v' cx='" & FORMAT([@x], "0.0", "en-US") & "' cy='" & FORMAT([@ya], "0.0", "en-US") & "' r='7'/>" & "</g>" & "<g class='tp'><rect class='tbg' x='" & FORMAT(tx, "0.0", "en-US") & "' y='22' width='240' height='152' rx='12'/><text class='th' x='" & FORMAT(tx + 16, "0.0", "en-US") & "' y='52'>" & FORMAT(dim_calendario[inicio_mes], "mmmm yyyy", "pt-BR") & "</text>" & "<circle class='td v' cx='" & FORMAT(tx + 24, "0.0", "en-US") & "' cy='73' r='5'/><text class='tl' x='" & FORMAT(tx + 38, "0.0", "en-US") & "' y='78'>Total guardado</text><text class='tv' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='78'>" & "R$ " & FORMAT([@a], "#,0.00") & "</text>" & "<line class='tsep' x1='" & FORMAT(tx + 16, "0.0", "en-US") & "' x2='" & FORMAT(tx + 224, "0.0", "en-US") & "' y1='93' y2='93'/>" & "<text class='tl' x='" & FORMAT(tx + 16, "0.0", "en-US") & "' y='116'>Guardei no mês</text><text class='tv " & "vio" & "' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='116'>" & "R$ " & FORMAT([@e0], "#,0.00") & "</text>" & "<text class='tl' x='" & FORMAT(tx + 16, "0.0", "en-US") & "' y='144'>Rendeu no mês</text><text class='tv " & "pos" & "' x='" & FORMAT(tx + 224, "0.0", "en-US") & "' y='144'>" & "R$ " & FORMAT([@e1], "#,0.00") & "</text>" & "</g>" & "</g>", "", [@i], ASC)
+				RETURN "<div class='card'><div class='hd'><div class='lbl'>Quanto tenho guardado, mês a mês</div><div class='lgd'><span><span class='dot c-gua'></span>Poupança e investimentos</span></div></div>" & IF(n = 0, "<div class='sub'>Sem dados no período</div>", "<svg class='chart' viewBox='0 0 " & W & " " & H & "'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs>" & grade & guia & "<polygon class='ar' fill='url(#fV)' points='" & area0 & "'/>" & "<polyline class='ln v' pathLength='1' points='" & pts0 & "'/>" & rotulos & dots0 & halo0 & zonas & "</svg>") & "</div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 2576c2d4-d548-44ea-8944-02641237b87c
+
+	measure 'HTML: Para onde foi o dinheiro' =
+				VAR e = [Quanto entrou]
+				VAR ess = COALESCE([Essencial], 0)
+				VAR laz = COALESCE([Lazer e desejos], 0)
+				VAR gua = COALESCE([Guardei no mês], 0)
+				VAR sob = [Sobrou ou faltou]
+				VAR sai = COALESCE([Quanto saiu], 0)
+				VAR s = [Status em uso]
+				VAR gp = CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = s, dim_categoria[subcategoria] = "Transferência para poupança", fato_lancamentos[valor] > 0, REMOVEFILTERS(dim_conta))
+				VAR gi = CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = s, dim_categoria[subcategoria] = "Aporte em investimentos", fato_lancamentos[valor] > 0, REMOVEFILTERS(dim_conta))
+				VAR base = MAX(e, ess + laz + gua)
+				VAR pEss = DIVIDE(ess, base, 0) * 100
+				VAR pLaz = DIVIDE(laz, base, 0) * 100
+				VAR pGua = DIVIDE(gua, base, 0) * 100
+				VAR pSob = DIVIDE(MAX(sob, 0), base, 0) * 100
+				VAR clsSob = IF(sob < 0, "neg", "acc")
+				VAR txtSob = IF(sob < 0, "−R$ " & FORMAT(-sob, "#,0.00"), "R$ " & FORMAT(sob, "#,0.00"))
+				VAR cab = "<div class='card'><div class='hd'><div class='lbl'>Para onde foi o dinheiro</div></div>"
+				RETURN IF(ISBLANK(e), cab & "<div class='sub'>Sem entradas no período</div></div>",
+				cab & "<div class='donut'><div class='dw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='40' style='stroke-width:15'/><circle class='dseg t1' cx='55' cy='55' r='40' pathLength='100' stroke='#5B8CFF' style='stroke-dasharray:" & FORMAT(MAX(pEss - 0.5, 0), "0.0", "en-US") & " 100;stroke-dashoffset:-" & FORMAT(0, "0.0", "en-US") & "'/><circle class='dseg t2' cx='55' cy='55' r='40' pathLength='100' stroke='#FFC857' style='stroke-dasharray:" & FORMAT(MAX(pLaz - 0.5, 0), "0.0", "en-US") & " 100;stroke-dashoffset:-" & FORMAT(pEss, "0.0", "en-US") & "'/><circle class='dseg t3' cx='55' cy='55' r='40' pathLength='100' stroke='#B07CFF' style='stroke-dasharray:" & FORMAT(MAX(pGua - 0.5, 0), "0.0", "en-US") & " 100;stroke-dashoffset:-" & FORMAT(pEss + pLaz, "0.0", "en-US") & "'/><circle class='dseg t4' cx='55' cy='55' r='40' pathLength='100' stroke='#22D3EE' style='stroke-dasharray:" & FORMAT(MAX(pSob - 0.5, 0), "0.0", "en-US") & " 100;stroke-dashoffset:-" & FORMAT(pEss + pLaz + pGua, "0.0", "en-US") & "'/></svg><div class='dc'><span>Entrou</span><b>R$ " & FORMAT(e, "#,0") & "</b></div></div><div class='dl'>" &
+				"<div class='leg t1'><span class='dot c-ess'></span><span class='leg-n'>Essencial</span><span class='leg-v'>R$ " & FORMAT(ess, "#,0.00") & "</span><span class='leg-p'>" & FORMAT(DIVIDE(ess, e), "0%") & "</span></div>" &
+				"<div class='leg t2'><span class='dot c-laz'></span><span class='leg-n'>Lazer e desejos</span><span class='leg-v'>R$ " & FORMAT(laz, "#,0.00") & "</span><span class='leg-p'>" & FORMAT(DIVIDE(laz, e), "0%") & "</span></div>" &
+				"<div class='leg t3'><span class='dot c-gua'></span><span class='leg-n'>Guardei</span><span class='leg-v'>R$ " & FORMAT(gua, "#,0.00") & "</span><span class='leg-p'>" & FORMAT(DIVIDE(gua, e), "0%") & "</span></div>" &
+				"<div class='leg t4'><span class='dot " & IF(sob < 0, "c-neg", "c-sob") & "'></span><span class='leg-n'>" & IF(sob < 0, "Faltou (saiu do saldo)", "Sobrou na conta") & "</span><span class='leg-v " & clsSob & "'>" & txtSob & "</span><span class='leg-p'>" & FORMAT(DIVIDE(sob, e), "0%") & "</span></div>" &
+				"</div></div></div>" & 
+				"<div class='kd d1'><div class='kd-t'>" & "Essencial: " & FORMAT(DIVIDE(ess, e), "0%") & " do que entrou" & "</div>" & CONCATENATEX(TOPN(5, FILTER(CALCULATETABLE(VALUES(dim_categoria[subcategoria]), dim_categoria[grupo] = "Necessidades"), NOT ISBLANK(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Necessidades"))), CALCULATE([Quanto saiu], dim_categoria[grupo] = "Necessidades"), DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Necessidades") < 0, "−R$ " & FORMAT(-(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Necessidades")), "#,0.00"), "R$ " & FORMAT(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Necessidades"), "#,0.00")) & "</b></div>", "", CALCULATE([Quanto saiu], dim_categoria[grupo] = "Necessidades"), DESC) & "<div class='kd-f'>" & "Contas da casa, mercado, saúde, transporte e estudos" & "</div>" & "</div>" & 
+				"<div class='kd d2'><div class='kd-t'>" & "Lazer e desejos: " & FORMAT(DIVIDE(laz, e), "0%") & " do que entrou" & "</div>" & CONCATENATEX(TOPN(5, FILTER(CALCULATETABLE(VALUES(dim_categoria[subcategoria]), dim_categoria[grupo] = "Desejos"), NOT ISBLANK(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Desejos"))), CALCULATE([Quanto saiu], dim_categoria[grupo] = "Desejos"), DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Desejos") < 0, "−R$ " & FORMAT(-(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Desejos")), "#,0.00"), "R$ " & FORMAT(CALCULATE([Quanto saiu], dim_categoria[grupo] = "Desejos"), "#,0.00")) & "</b></div>", "", CALCULATE([Quanto saiu], dim_categoria[grupo] = "Desejos"), DESC) & "<div class='kd-f'>" & "Restaurantes, delivery, assinaturas, compras e passeios" & "</div>" & "</div>" & 
+				"<div class='kd d3'><div class='kd-t'>" & "Você guardou " & FORMAT(DIVIDE(gua, e), "0%") & " do que entrou" & "</div>" & "<div class='kr'><span>Poupança</span><b class='vio'>" & "R$ " & FORMAT(COALESCE(gp, 0), "#,0.00") & "</b></div>" & "<div class='kr'><span>Investimentos</span><b class='vio'>" & "R$ " & FORMAT(COALESCE(gi, 0), "#,0.00") & "</b></div>" & "<div class='kd-f'>" & "Dinheiro separado, não gasto" & "</div>" & "</div>" & 
+				"<div class='kd d4'><div class='kd-t'>" & IF(sob < 0, "Por que faltou dinheiro", "Por que sobrou dinheiro") & "</div>" & "<div class='kr'><span>Entrou</span><b class='pos'>" & "R$ " & FORMAT(e, "#,0.00") & "</b></div>" & "<div class='kr'><span>Saiu</span><b class='neg'>" & "− R$ " & FORMAT(sai, "#,0.00") & "</b></div>" & "<div class='kr'><span>Guardei</span><b class='vio'>" & "− R$ " & FORMAT(gua, "#,0.00") & "</b></div>" & "<div class='kr'><span>Ficou na conta</span><b class='" & clsSob & "'>" & txtSob & "</b></div>" & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: fa0c35db-f02d-40b4-be23-3d5dbcd6ece7
+
+	measure 'HTML: Aviso do orçamento' =
+				VAR o = [Orçamento do mês]
+				VAR g = [Gasto com orçamento]
+				VAR pct = [Orçamento gasto (%)]
+				VAR estouradas = FILTER(VALUES(dim_categoria[categoria]), [Selo do orçamento] = "Estourou")
+				VAR n = COUNTROWS(estouradas)
+				VAR lista = CONCATENATEX(estouradas, dim_categoria[categoria], ", ", dim_categoria[categoria], ASC)
+				VAR vazio = ISBLANK(g)
+				VAR cls = IF(vazio, "neu", IF(pct > 1, "neg", IF(pct >= 0.9, "warn", "pos")))
+				VAR p = IF(ISBLANK(pct), 0, MIN(pct, 1) * 100)
+				VAR t = IF(ISBLANK(pct), 0, pct * 100)
+				VAR cab = "<div class='card hk'><div class='hd'><div class='lbl'>Seu orçamento do mês</div></div>"
+				RETURN IF(ISBLANK(o), cab & "<div class='sub'>Sem orçamento definido neste período</div></div>",
+				cab & "<div class='gauge'>" & "<div class='rw'><svg viewBox='0 0 110 110'><defs><linearGradient id='gG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2DFFA8'/><stop offset='1' stop-color='#22D3EE'/></linearGradient><linearGradient id='gP' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FF5C8D'/><stop offset='1' stop-color='#FF9E5C'/></linearGradient><linearGradient id='gC' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#22D3EE'/><stop offset='1' stop-color='#5B8CFF'/></linearGradient><linearGradient id='gV' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B8CFF'/><stop offset='1' stop-color='#B07CFF'/></linearGradient><linearGradient id='gA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FFB020'/><stop offset='1' stop-color='#FFD86B'/></linearGradient><linearGradient id='fG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2DFFA8' stop-opacity='.34'/><stop offset='1' stop-color='#2DFFA8' stop-opacity='0'/></linearGradient><linearGradient id='fP' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FF5C8D' stop-opacity='.22'/><stop offset='1' stop-color='#FF5C8D' stop-opacity='0'/></linearGradient><linearGradient id='fV' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8F7CFF' stop-opacity='.38'/><stop offset='1' stop-color='#8F7CFF' stop-opacity='0'/></linearGradient></defs><circle class='rt' cx='55' cy='55' r='46'/><circle class='rf " & IF(cls = "neg", "p", IF(cls = "warn", "w", IF(cls = "neu", "c", "g"))) & "' cx='55' cy='55' r='46' pathLength='100' stroke='url(#" & IF(cls = "neg", "gP", IF(cls = "warn", "gA", IF(cls = "neu", "gC", "gG"))) & ")' style='stroke-dasharray:" & FORMAT(p, "0.0", "en-US") & " 100" & IF(p <= 0, ";opacity:0", "") & "'/></svg><div class='rc'>" & IF(vazio, "–", "<span class='cnt' style='--t:" & FORMAT(t, "0", "en-US") & "'></span>") & "</div></div>" & "<div><div class='val " & cls & "'>" & IF(vazio, "–", "R$ " & FORMAT(g, "#,0.00")) & "</div><div class='sub'>" & IF(vazio, "Ainda sem gastos neste período · ", "gastos de ") & IF(vazio, "", "") & "R$ " & FORMAT(o, "#,0.00") & " planejados</div>" &
+				IF(vazio, "<div class='note neu'>Quando houver gastos, a comparação aparece aqui</div>", IF(n = 0, "<div class='note pos'>✓ Nenhuma categoria estourou</div>", "<div class='note neg'>▲ " & n & IF(n = 1, " categoria estourou: ", " categorias estouraram: ") & lista & "</div>")) & "</div></div></div>" & IF(vazio, "", "<div class='kd'><div class='kd-t'>" & "Categorias mais perto do limite" & "</div>" & CONCATENATEX(TOPN(5, FILTER(FILTER(VALUES(dim_categoria[categoria]), NOT ISBLANK([Orçamento do mês]) && NOT ISBLANK([Gasto com orçamento])), NOT ISBLANK([Orçamento gasto (%)])), [Orçamento gasto (%)], DESC), "<div class='kr'><span>" & dim_categoria[categoria] & "</span><b>" & "<span class='" & IF([Orçamento gasto (%)] > 1, "neg", IF([Orçamento gasto (%)] >= 0.9, "warn", "pos")) & "'>" & FORMAT([Orçamento gasto (%)], "0%") & "</span> <span class='unit'>R$ " & FORMAT([Gasto com orçamento], "#,0.00") & " de " & FORMAT([Orçamento do mês], "#,0.00") & "</span>" & "</b></div>", "", [Orçamento gasto (%)], DESC) & "<div class='kd-f'>" & "Quanto de cada orçamento já foi usado" & "</div>" & "</div>"))
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 6a8f66be-659c-4e2f-a7df-8b200a0fbbd5
+
+	measure 'HTML: Linha do cartão' =
+				VAR nome = SELECTEDVALUE(dim_conta[nome_conta])
+				VAR fat = [Fatura em aberto]
+				VAR lim = [Limite do cartão]
+				VAR livre = [Limite que ainda posso usar]
+				VAR uso = DIVIDE(fat, lim, 0)
+				VAR cls = IF(uso >= 0.85, "neg", IF(uso >= 0.6, "warn", "pos"))
+				VAR det = CONCATENATEX(TOPN(3, FILTER(VALUES(dim_categoria[subcategoria]), NOT ISBLANK([Quanto saiu])), [Quanto saiu], DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF([Quanto saiu] < 0, "−R$ " & FORMAT(-([Quanto saiu]), "#,0.00"), "R$ " & FORMAT([Quanto saiu], "#,0.00")) & "</b></div>", "", [Quanto saiu], DESC)
+				VAR bal = "<div class='rb'><div class='kd-t'>" & "Você usou " & FORMAT(uso, "0%") & " do limite · compras do mês" & "</div>" & IF(det = "", "<div class='kr'><span>Sem compras neste período</span></div>", det) & "</div>"
+				RETURN IF(ISBLANK(fat),
+				"<div class='crow'><div class='ch'><span class='cn'>" & nome & "</span><span class='cv neu'>–</span></div><div class='track'><div class='fill bg-acc' style='width:0%'></div></div><div class='sub'>Sem dados realizados neste período</div></div>",
+				"<div class='crow hr'><div class='ch'><span class='cn'>" & nome & "</span><span class='cv " & cls & "'>R$ " & FORMAT(fat, "#,0.00") & " <span class='unit'>ainda não pago</span></span></div><div class='track'><div class='fill bg-" & cls & "' style='width:" & FORMAT(MIN(uso, 1) * 100, "0.0", "en-US") & "%'></div></div><div class='sub'>Limite que ainda posso usar: <b>R$ " & FORMAT(livre, "#,0.00") & "</b> de R$ " & FORMAT(lim, "#,0.00") & "</div>" & bal & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: fcf37011-097e-4a1b-b4ac-9c9131f2c76d
+
+	measure 'HTML: Linha da meta' =
+				VAR nome = SELECTEDVALUE(dim_meta[nome_meta])
+				VAR g = [Guardado na meta]
+				VAR alvo = [Alvo da meta]
+				VAR p = [Meta: progresso (%)]
+				VAR falta = [Meta: falta]
+				VAR meses = [Meta: meses restantes]
+				VAR cheg = [Meta: chega em]
+				VAR selo = [Meta: selo de prazo]
+				VAR inicio = CALCULATE(MAX(dim_meta[data_inicio]))
+				VAR vi = CALCULATE(MAX(dim_meta[valor_inicial]))
+				VAR dataAlvo = CALCULATE(MAX(dim_meta[data_alvo]))
+				VAR ap = [Aporte mensal planejado]
+				VAR futuro = NOT [Período com dados realizados]
+				VAR cls = IF(selo = "Atrasada", "neg", "pos")
+				VAR chip = IF(selo = "Atrasada", "▲ Atrasada", IF(selo = "Meta batida", "★ Meta batida", IF(selo = "No prazo", "✓ No prazo", "")))
+				VAR prazo = IF(ISBLANK(cheg), "", " · chega em " & FORMAT(cheg, "mmm/yyyy") & " (" & meses & IF(meses = 1, " mês)", " meses)"))
+				VAR bal = "<div class='rb'><div class='kd-t'>" & "Como esta meta foi planejada" & "</div>" & "<div class='kr'><span>Começou em</span><b>" & FORMAT(inicio, "mmm/yyyy") & "</b></div>" & "<div class='kr'><span>Já tinha guardado</span><b>" & "R$ " & FORMAT(vi, "#,0.00") & "</b></div>" & "<div class='kr'><span>Aporte planejado por mês</span><b>" & "R$ " & FORMAT(ap, "#,0.00") & "</b></div>" & "<div class='kr'><span>Prazo combinado</span><b>" & FORMAT(dataAlvo, "mmm/yyyy") & "</b></div>" & "</div>"
+				RETURN IF(ISBLANK(g),
+				"<div class='mrow hr'><div class='mh'><div class='mn'>" & nome & "</div><div class='chip " & IF(futuro, "chip-neu'>Sem dados deste mês", "chip-warn'>Ainda não começou") & "</div></div><div class='track'><div class='fill bg-acc' style='width:0%'></div></div><div class='mf'><span>Meta de <b>R$ " & FORMAT(alvo, "#,0.00") & "</b></span><span>" & IF(futuro, "Escolha um mês já realizado para ver o progresso", "Os aportes começam em " & FORMAT(inicio, "mmm/yyyy")) & "</span></div>" & bal & "</div>",
+				"<div class='mrow hr'><div class='mh'><div class='mn'>" & nome & "</div><div class='chip chip-" & cls & "'>" & chip & "</div></div><div class='track'><div class='fill bg-acc' style='width:" & FORMAT(MIN(p, 1) * 100, "0.0", "en-US") & "%'></div></div><div class='mf'><span><b>R$ " & FORMAT(g, "#,0.00") & "</b> de R$ " & FORMAT(alvo, "#,0.00") & " (" & FORMAT(p, "0%") & ")</span><span>Faltam R$ " & FORMAT(falta, "#,0.00") & prazo & "</span></div>" & bal & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: f4707232-cd3e-4632-a7d0-15652dacf6b6
+
+	measure 'HTML: Linha do orçamento' =
+				VAR nome = SELECTEDVALUE(dim_categoria[categoria])
+				VAR o = [Orçamento do mês]
+				VAR g = COALESCE([Saiu (todas as contas)], 0)
+				VAR esc = MAX(o, g) * 1.12
+				VAR wg = FORMAT(MAX(DIVIDE(g, esc, 0), 0) * 100, "0.0", "en-US")
+				VAR mk = FORMAT(DIVIDE(o, esc, 0) * 100, "0.0", "en-US")
+				VAR selo = [Selo do orçamento]
+				VAR futuro = NOT [Período com dados realizados]
+				VAR cls = IF(futuro, "neu", IF(selo = "Estourou", "neg", IF(selo = "Sem orçamento", "warn", "pos")))
+				VAR chip = IF(futuro, "Sem gastos ainda", IF(selo = "Estourou", "▲ Estourou", IF(selo = "Sem orçamento", "Sem orçamento", "✓ Dentro")))
+				VAR acima = IF(selo = "Estourou" && NOT futuro, " <span class='neg'>(R$ " & FORMAT(g - o, "#,0.00") & " acima)</span>", "")
+				VAR det = CONCATENATEX(TOPN(4, FILTER(VALUES(dim_categoria[subcategoria]), NOT ISBLANK([Saiu (todas as contas)])), [Saiu (todas as contas)], DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF([Saiu (todas as contas)] < 0, "−R$ " & FORMAT(-([Saiu (todas as contas)]), "#,0.00"), "R$ " & FORMAT([Saiu (todas as contas)], "#,0.00")) & "</b></div>", "", [Saiu (todas as contas)], DESC)
+				VAR bal = "<div class='rb'><div class='kd-t'>" & nome & ": onde o dinheiro foi" & "</div>" & IF(det = "", "<div class='kr'><span>Sem gastos neste período</span></div>", det) & "</div>"
+				RETURN "<div class='orow hr'><div class='on'>" & nome & "</div><div class='otrack'><div class='ofill bg-" & IF(cls = "neu", "acc", cls) & "' style='width:" & wg & "%'></div>" & IF(ISBLANK(o), "", "<div class='omark' style='left:" & mk & "%'></div>") & "</div><div class='ov'>" & IF(g < 0, "−R$ " & FORMAT(-g, "#,0.00"), "R$ " & FORMAT(g, "#,0.00")) & IF(ISBLANK(o), "", " <span class='unit'>de R$ " & FORMAT(o, "#,0.00") & "</span>") & acima & "</div><div class='chip chip-" & cls & "'>" & chip & "</div>" & bal & "</div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 7a6f294f-4699-4ffd-af8f-7dc639f3dc1c
+
+	measure 'HTML: Fixo e variável' =
+				VAR fx = COALESCE([Gasto fixo], 0)
+				VAR vr = COALESCE([Gasto variável], 0)
+				VAR tot = fx + vr
+				VAR cab = "<div class='card'><div class='lbl'>Gasto fixo e gasto variável</div>"
+				RETURN IF(tot = 0, cab & "<div class='sub'>Sem saídas no período</div></div>",
+				cab & "<div class='stack'><div class='seg c-ess t1' style='width:" & FORMAT(DIVIDE(fx, tot) * 100, "0.0", "en-US") & "%'></div><div class='seg c-laz t2' style='width:" & FORMAT(DIVIDE(vr, tot) * 100, "0.0", "en-US") & "%'></div></div>" &
+				"<div class='leg t1'><span class='dot c-ess'></span><span class='leg-n'>Fixo (se repete todo mês)</span><span class='leg-v'>R$ " & FORMAT(fx, "#,0.00") & "</span><span class='leg-p'>" & FORMAT(DIVIDE(fx, tot), "0%") & "</span></div>" &
+				"<div class='leg t2'><span class='dot c-laz'></span><span class='leg-n'>Variável (muda de mês para mês)</span><span class='leg-v'>R$ " & FORMAT(vr, "#,0.00") & "</span><span class='leg-p'>" & FORMAT(DIVIDE(vr, tot), "0%") & "</span></div></div>" & 
+				"<div class='kd d1'><div class='kd-t'>" & "Gastos fixos: se repetem todo mês" & "</div>" & CONCATENATEX(TOPN(5, FILTER(CALCULATETABLE(VALUES(dim_categoria[subcategoria]), dim_categoria[natureza] = "Fixa"), NOT ISBLANK(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Fixa"))), CALCULATE([Quanto saiu], dim_categoria[natureza] = "Fixa"), DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Fixa") < 0, "−R$ " & FORMAT(-(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Fixa")), "#,0.00"), "R$ " & FORMAT(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Fixa"), "#,0.00")) & "</b></div>", "", CALCULATE([Quanto saiu], dim_categoria[natureza] = "Fixa"), DESC) & "</div>" & 
+				"<div class='kd d2'><div class='kd-t'>" & "Gastos variáveis: mudam de mês para mês" & "</div>" & CONCATENATEX(TOPN(5, FILTER(CALCULATETABLE(VALUES(dim_categoria[subcategoria]), dim_categoria[natureza] = "Variável"), NOT ISBLANK(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Variável"))), CALCULATE([Quanto saiu], dim_categoria[natureza] = "Variável"), DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Variável") < 0, "−R$ " & FORMAT(-(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Variável")), "#,0.00"), "R$ " & FORMAT(CALCULATE([Quanto saiu], dim_categoria[natureza] = "Variável"), "#,0.00")) & "</b></div>", "", CALCULATE([Quanto saiu], dim_categoria[natureza] = "Variável"), DESC) & "</div>")
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: e57ee1a7-3352-4b79-baa7-84a1aff02dd9
+
+	measure 'HTML: Ainda previsto' =
+				VAR a = [Ainda previsto: vai entrar]
+				VAR b = [Ainda previsto: vai sair]
+				VAR c = [Ainda previsto: vou guardar]
+				VAR gp = CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = "Previsto", dim_categoria[subcategoria] = "Transferência para poupança", fato_lancamentos[valor] > 0, REMOVEFILTERS(dim_conta), REMOVEFILTERS(dim_calendario))
+				VAR gi = CALCULATE(SUM(fato_lancamentos[valor]), fato_lancamentos[status] = "Previsto", dim_categoria[subcategoria] = "Aporte em investimentos", fato_lancamentos[valor] > 0, REMOVEFILTERS(dim_conta), REMOVEFILTERS(dim_calendario))
+				RETURN "<div class='card'><div class='lbl'>O que ainda está previsto até o fim do ano</div>" &
+				"<div class='leg t1'><span class='dot c-gua'></span><span class='leg-n'>Vai entrar</span><span class='leg-v pos'>" & IF(ISBLANK(a), "–", "R$ " & FORMAT(a, "#,0.00")) & "</span></div>" &
+				"<div class='leg t2'><span class='dot c-neg'></span><span class='leg-n'>Vai sair</span><span class='leg-v neg'>" & IF(ISBLANK(b), "–", "R$ " & FORMAT(b, "#,0.00")) & "</span></div>" &
+				"<div class='leg t3'><span class='dot c-ess'></span><span class='leg-n'>Vou guardar</span><span class='leg-v acc'>" & IF(ISBLANK(c), "–", "R$ " & FORMAT(c, "#,0.00")) & "</span></div>" &
+				"<div class='sub'>Só o que já está programado: contas fixas, parcelas e aportes.</div></div>" & 
+				"<div class='kd d1'><div class='kd-t'>" & "O que ainda vai entrar" & "</div>" & IF(ISBLANK(a), "<div class='kr'><span>Nada previsto</span></div>", CONCATENATEX(TOPN(4, FILTER(VALUES(dim_categoria[subcategoria]), NOT ISBLANK([Ainda previsto: vai entrar])), [Ainda previsto: vai entrar], DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF([Ainda previsto: vai entrar] < 0, "−R$ " & FORMAT(-([Ainda previsto: vai entrar]), "#,0.00"), "R$ " & FORMAT([Ainda previsto: vai entrar], "#,0.00")) & "</b></div>", "", [Ainda previsto: vai entrar], DESC)) & "</div>" & 
+				"<div class='kd d2'><div class='kd-t'>" & "O que ainda vai sair" & "</div>" & IF(ISBLANK(b), "<div class='kr'><span>Nada previsto</span></div>", CONCATENATEX(TOPN(5, FILTER(VALUES(dim_categoria[subcategoria]), NOT ISBLANK([Ainda previsto: vai sair])), [Ainda previsto: vai sair], DESC), "<div class='kr'><span>" & dim_categoria[subcategoria] & "</span><b>" & IF([Ainda previsto: vai sair] < 0, "−R$ " & FORMAT(-([Ainda previsto: vai sair]), "#,0.00"), "R$ " & FORMAT([Ainda previsto: vai sair], "#,0.00")) & "</b></div>", "", [Ainda previsto: vai sair], DESC)) & "</div>" & 
+				"<div class='kd d3'><div class='kd-t'>" & "O que ainda vai ser guardado" & "</div>" & "<div class='kr'><span>Poupança</span><b class='vio'>" & "R$ " & FORMAT(COALESCE(gp, 0), "#,0.00") & "</b></div>" & "<div class='kr'><span>Investimentos</span><b class='vio'>" & "R$ " & FORMAT(COALESCE(gi, 0), "#,0.00") & "</b></div>" & "</div>"
+		isHidden
+		displayFolder: 8 Visuais HTML
+		lineageTag: 69a2aafd-c8fc-4071-92e7-8c5dec1988cc
+
+	column Medidas
+		isHidden
+		lineageTag: 1cc4810b-c646-4b0b-8f9f-51c1d5e88ae0
+		isNameInferred
+		sourceColumn: [Medidas]
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("Medidas", BLANK())
+

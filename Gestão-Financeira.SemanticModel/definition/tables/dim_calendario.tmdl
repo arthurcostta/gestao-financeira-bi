@@ -1,0 +1,131 @@
+table dim_calendario
+	lineageTag: a3af72cc-072f-4abe-b052-6ae70b67d5c3
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isUnique
+		formatString: dd/mm/yyyy
+		lineageTag: 7bb6e66c-f170-4251-9fc4-dafdb09e6a12
+		summarizeBy: none
+		sourceColumn: data
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 999a7db6-49da-4acd-bdfc-5bcfa19a830a
+		summarizeBy: none
+		sourceColumn: ano
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a1b01e7-c77f-4a79-9278-6a8aef9946da
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column trimestre_nome
+		dataType: string
+		lineageTag: d0e8b54c-553d-4142-8b3d-913849473b9a
+		summarizeBy: none
+		sourceColumn: trimestre_nome
+		sortByColumn: trimestre
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 43a3d61b-d07b-45d8-85fe-c30f72654352
+		summarizeBy: none
+		sourceColumn: mes
+
+	column nome_mes
+		dataType: string
+		lineageTag: b611a063-b36a-44a4-b4bc-f75ec395e8e6
+		summarizeBy: none
+		sourceColumn: nome_mes
+		sortByColumn: mes
+
+	column nome_mes_curto
+		dataType: string
+		lineageTag: 7ce4f26f-eac4-4fad-be21-601a6e8d1cd9
+		summarizeBy: none
+		sourceColumn: nome_mes_curto
+		sortByColumn: mes
+
+	column ano_mes
+		dataType: string
+		lineageTag: 5f80aed3-d973-4d46-a937-fe4ce418413d
+		summarizeBy: none
+		sourceColumn: ano_mes
+		sortByColumn: ano_mes_ordem
+
+	column ano_mes_ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: d30ac1dd-8e9a-40be-8b44-77e95f14ec83
+		summarizeBy: none
+		sourceColumn: ano_mes_ordem
+
+	column inicio_mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 86aa6e82-f7b8-49fd-87dc-d3dc8bb9b42e
+		summarizeBy: none
+		sourceColumn: inicio_mes
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: db3c073f-ee91-4ecb-82ec-bf98620ea7ea
+		summarizeBy: none
+		sourceColumn: dia
+
+	column dia_semana
+		dataType: string
+		lineageTag: ea35b2b8-5fe7-4780-a766-7d7e3ce51e37
+		summarizeBy: none
+		sourceColumn: dia_semana
+		sortByColumn: dia_semana_num
+
+	column dia_semana_num
+		dataType: int64
+		formatString: 0
+		lineageTag: db23b756-fff7-472f-9e67-ca941e87bcdd
+		summarizeBy: none
+		sourceColumn: dia_semana_num
+
+	column dia_util
+		dataType: int64
+		formatString: 0
+		lineageTag: 308b5f50-9b35-4455-911a-6fd94906d958
+		summarizeBy: none
+		sourceColumn: dia_util
+
+	column fim_de_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 1af6a546-3f1b-49bf-964f-790918f0d9a5
+		summarizeBy: none
+		sourceColumn: fim_de_mes
+
+	column periodo_status
+		dataType: string
+		lineageTag: bfb28e03-2452-4a78-adef-32e442f528f8
+		summarizeBy: none
+		sourceColumn: periodo_status
+
+	/// Mês e ano em texto simples para o filtro (ex.: Nov/2026).
+	column mes_ano = dim_calendario[nome_mes_curto] & "/" & dim_calendario[ano]
+		dataType: string
+		lineageTag: cde20441-6e18-4341-8f7a-052d60db7b86
+		sortByColumn: ano_mes_ordem
+
+	partition dim_calendario = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("dim_calendario.csv"),
+				    Tipado = Table.TransformColumnTypes(Fonte, {{"data", type date}, {"ano", Int64.Type}, {"trimestre", Int64.Type}, {"trimestre_nome", type text}, {"mes", Int64.Type}, {"nome_mes", type text}, {"nome_mes_curto", type text}, {"ano_mes", type text}, {"ano_mes_ordem", Int64.Type}, {"inicio_mes", type date}, {"dia", Int64.Type}, {"dia_semana", type text}, {"dia_semana_num", Int64.Type}, {"dia_util", Int64.Type}, {"fim_de_mes", Int64.Type}, {"periodo_status", type text}}, "en-US")
+				in
+				    Tipado
+

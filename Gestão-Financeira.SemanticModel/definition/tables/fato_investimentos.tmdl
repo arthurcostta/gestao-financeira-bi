@@ -1,0 +1,60 @@
+table fato_investimentos
+	lineageTag: 01a4fe63-e872-4d30-8bd2-5e9994000026
+
+	column mes_referencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b225512e-3936-40f1-b2af-5a29ed47bfe9
+		summarizeBy: none
+		sourceColumn: mes_referencia
+
+	column id_conta
+		dataType: int64
+		formatString: 0
+		lineageTag: ad9d0ed9-a0f2-47be-a18e-83b3acef6894
+		summarizeBy: none
+		sourceColumn: id_conta
+
+	column classe_ativo
+		dataType: string
+		lineageTag: bd443c9c-3f98-4f92-9f16-d4e5bbfcd9d7
+		summarizeBy: none
+		sourceColumn: classe_ativo
+
+	column saldo_inicial
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 2d309a92-dff7-4a1a-b966-ee7f1619904d
+		summarizeBy: none
+		sourceColumn: saldo_inicial
+
+	column aporte
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 6dc031b9-1504-4939-bb54-4a3df3e4261c
+		summarizeBy: none
+		sourceColumn: aporte
+
+	column rendimento
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 518eee6b-256f-4bab-b273-ad5f007c523a
+		summarizeBy: none
+		sourceColumn: rendimento
+
+	column saldo_final
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 7587a72a-e038-4c1b-a548-0bcf4aeae14d
+		summarizeBy: none
+		sourceColumn: saldo_final
+
+	partition fato_investimentos = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("fato_investimentos.csv"),
+				    Tipado = Table.TransformColumnTypes(Fonte, {{"mes_referencia", type date}, {"id_conta", Int64.Type}, {"classe_ativo", type text}, {"saldo_inicial", Currency.Type}, {"aporte", Currency.Type}, {"rendimento", Currency.Type}, {"saldo_final", Currency.Type}}, "en-US")
+				in
+				    Tipado
+

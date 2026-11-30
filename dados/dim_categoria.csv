@@ -1,0 +1,35 @@
+id_categoria,categoria,subcategoria,tipo,grupo,natureza
+1,Renda,Salário líquido,Receita,Receita,Fixa
+2,Renda,13º salário,Receita,Receita,Fixa
+3,Renda,Adicional de férias,Receita,Receita,Variável
+4,Renda,Renda extra,Receita,Receita,Variável
+5,Moradia,Aluguel,Despesa,Necessidades,Fixa
+6,Moradia,Condomínio,Despesa,Necessidades,Fixa
+7,Moradia,Energia elétrica,Despesa,Necessidades,Variável
+8,Moradia,Água,Despesa,Necessidades,Variável
+9,Moradia,Gás de cozinha,Despesa,Necessidades,Variável
+10,Comunicação,Internet,Despesa,Necessidades,Fixa
+11,Comunicação,Celular,Despesa,Necessidades,Fixa
+12,Alimentação,Supermercado,Despesa,Necessidades,Variável
+13,Alimentação,Padaria e feira,Despesa,Necessidades,Variável
+14,Alimentação,Delivery,Despesa,Desejos,Variável
+15,Alimentação,Restaurantes,Despesa,Desejos,Variável
+16,Transporte,Transporte público,Despesa,Necessidades,Variável
+17,Transporte,Aplicativo de transporte,Despesa,Desejos,Variável
+18,Saúde,Farmácia,Despesa,Necessidades,Variável
+19,Saúde,Consultas e exames,Despesa,Necessidades,Variável
+20,Saúde,Academia,Despesa,Desejos,Fixa
+21,Educação,Curso online,Despesa,Necessidades,Fixa
+22,Lazer,Streaming de vídeo,Despesa,Desejos,Fixa
+23,Lazer,Streaming de música,Despesa,Desejos,Fixa
+24,Lazer,Cinema e eventos,Despesa,Desejos,Variável
+25,Lazer,Hobbies e jogos,Despesa,Desejos,Variável
+26,Cuidados pessoais,Salão e barbearia,Despesa,Necessidades,Variável
+27,Vestuário,Roupas e calçados,Despesa,Desejos,Variável
+28,Presentes,Presentes e doações,Despesa,Desejos,Variável
+29,Viagem,Viagem,Despesa,Desejos,Variável
+30,Compras parceladas,Eletrônicos e utensílios,Despesa,Desejos,Variável
+31,Transferências,Pagamento de fatura,Transferência,Neutro,Fixa
+32,Transferências,Transferência para poupança,Transferência,Poupança,Fixa
+33,Transferências,Aporte em investimentos,Transferência,Poupança,Fixa
+34,Transferências,Saque para carteira,Transferência,Neutro,Variável

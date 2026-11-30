@@ -1,0 +1,41 @@
+relationship lancamentos_data
+	fromColumn: fato_lancamentos.data
+	toColumn: dim_calendario.data
+
+relationship lancamentos_competencia
+	isActive: false
+	fromColumn: fato_lancamentos.data_competencia
+	toColumn: dim_calendario.data
+
+relationship lancamentos_conta
+	fromColumn: fato_lancamentos.id_conta
+	toColumn: dim_conta.id_conta
+
+relationship lancamentos_categoria
+	fromColumn: fato_lancamentos.id_categoria
+	toColumn: dim_categoria.id_categoria
+
+relationship orcamento_mes
+	fromColumn: fato_orcamento.mes_referencia
+	toColumn: dim_calendario.data
+
+relationship orcamento_categoria
+	fromColumn: fato_orcamento.id_categoria
+	toColumn: dim_categoria.id_categoria
+
+relationship investimentos_mes
+	fromColumn: fato_investimentos.mes_referencia
+	toColumn: dim_calendario.data
+
+relationship investimentos_conta
+	fromColumn: fato_investimentos.id_conta
+	toColumn: dim_conta.id_conta
+
+relationship aportes_data
+	fromColumn: fato_aportes_meta.data
+	toColumn: dim_calendario.data
+
+relationship aportes_meta
+	fromColumn: fato_aportes_meta.id_meta
+	toColumn: dim_meta.id_meta
+

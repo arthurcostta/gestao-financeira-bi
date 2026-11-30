@@ -1,0 +1,1379 @@
+id_lancamento,data,data_competencia,id_conta,id_categoria,descricao,valor,forma_pagamento,status,parcela_atual,parcelas_total,id_parcelamento,id_transferencia
+1,2025-01-01,2025-01-01,1,34,Saque em espécie,-120.00,Transferência,Realizado,,,,TR-0112
+2,2025-01-01,2025-01-01,5,34,Saque em espécie,120.00,Transferência,Realizado,,,,TR-0112
+3,2025-01-03,2025-01-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+4,2025-01-03,2025-01-01,1,18,Farmácia,-27.22,Débito,Realizado,,,,
+5,2025-01-04,2025-01-01,1,12,Mercado Central,-170.57,Débito,Realizado,,,,
+6,2025-01-04,2025-01-01,1,14,Delivery de comida,-31.50,PIX,Realizado,,,,
+7,2025-01-04,2025-01-01,1,16,Recarga cartão de transporte,-110.70,Débito,Realizado,,,,
+8,2025-01-05,2025-01-01,5,13,Feira livre,-15.03,Dinheiro,Realizado,,,,
+9,2025-01-06,2025-01-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+10,2025-01-06,2025-01-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0001
+11,2025-01-06,2025-01-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0001
+12,2025-01-06,2025-01-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0002
+13,2025-01-06,2025-01-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0002
+14,2025-01-06,2025-01-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0003
+15,2025-01-06,2025-01-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0003
+16,2025-01-07,2025-01-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+17,2025-01-07,2025-01-01,1,12,Hipermercado Centro,-149.84,Débito,Realizado,,,,
+18,2025-01-08,2025-01-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+19,2025-01-10,2025-01-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+20,2025-01-10,2025-01-01,3,15,Lanchonete,-51.68,Cartão de Crédito,Realizado,,,,
+21,2025-01-11,2025-01-01,1,16,Recarga cartão de transporte,-82.29,Débito,Realizado,,,,
+22,2025-01-12,2025-01-01,3,18,Farmácia,-24.84,Cartão de Crédito,Realizado,,,,
+23,2025-01-13,2025-01-01,1,4,Projeto avulso (renda extra),240.00,PIX,Realizado,,,,
+24,2025-01-13,2025-01-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+25,2025-01-13,2025-01-01,3,14,Delivery de comida,-27.87,Cartão de Crédito,Realizado,,,,
+26,2025-01-14,2025-01-01,5,13,Hortifruti,-13.54,Dinheiro,Realizado,,,,
+27,2025-01-14,2025-01-01,1,14,DELIVERY APP*PEDIDO,-25.49,PIX,Realizado,,,,
+28,2025-01-15,2025-01-01,1,7,Conta de energia,-127.50,Boleto,Realizado,,,,
+29,2025-01-15,2025-01-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+30,2025-01-15,2025-01-01,1,12,Supermercado Bairro,-175.98,Débito,Realizado,,,,
+31,2025-01-15,2025-01-01,5,13,Padaria,-7.88,Dinheiro,Realizado,,,,
+32,2025-01-15,2025-01-01,5,13,Hortifruti,-19.81,Dinheiro,Realizado,,,,
+33,2025-01-15,2025-01-01,3,24,Cinema,-88.44,Cartão de Crédito,Realizado,,,,
+34,2025-01-16,2025-01-01,3,17,CORRIDA APP TRANSP,-25.08,Cartão de Crédito,Realizado,,,,
+35,2025-01-18,2025-01-01,1,26,Barbearia,-63.01,PIX,Realizado,,,,
+36,2025-01-19,2025-01-01,3,28,Doação,-68.48,Cartão de Crédito,Realizado,,,,
+37,2025-01-20,2025-01-01,1,8,Conta de água,-60.11,Boleto,Realizado,,,,
+38,2025-01-20,2025-01-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+39,2025-01-20,2025-01-01,5,13,Feira livre,-21.60,Dinheiro,Realizado,,,,
+40,2025-01-20,2025-01-01,5,13,Hortifruti,-11.80,Dinheiro,Realizado,,,,
+41,2025-01-22,2025-01-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+42,2025-01-22,2025-01-01,1,12,Hipermercado Centro,-173.52,Débito,Realizado,,,,
+43,2025-01-22,2025-01-01,1,14,DELIVERY APP*PEDIDO,-35.07,PIX,Realizado,,,,
+44,2025-01-24,2025-01-01,5,13,Feira livre,-14.38,Dinheiro,Realizado,,,,
+45,2025-01-26,2025-01-01,5,13,Hortifruti,-11.09,Dinheiro,Realizado,,,,
+46,2025-01-26,2025-01-01,1,15,Lanchonete,-47.04,Débito,Realizado,,,,
+47,2025-01-26,2025-01-01,4,25,Jogo digital,-51.61,Cartão de Crédito,Realizado,,,,
+48,2025-01-27,2025-01-01,3,17,CORRIDA APP TRANSP,-26.87,Cartão de Crédito,Realizado,,,,
+49,2025-01-29,2025-01-01,3,14,Delivery App - Pedido,-30.20,Cartão de Crédito,Realizado,,,,
+50,2025-01-30,2025-01-01,3,12,Mercado Central,-99.97,Cartão de Crédito,Realizado,,,,
+51,2025-01-30,2025-01-01,3,17,App de transporte - corrida,-28.90,Cartão de Crédito,Realizado,,,,
+52,2025-01-31,2025-01-01,1,14,Delivery de comida,-24.20,PIX,Realizado,,,,
+53,2025-02-01,2025-02-01,1,34,Saque em espécie,-120.00,Transferência,Realizado,,,,TR-0113
+54,2025-02-01,2025-02-01,5,34,Saque em espécie,120.00,Transferência,Realizado,,,,TR-0113
+55,2025-02-02,2025-02-01,5,13,Padaria,-30.55,Dinheiro,Realizado,,,,
+56,2025-02-03,2025-02-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+57,2025-02-03,2025-02-01,1,16,Recarga cartão de transporte,-94.46,Débito,Realizado,,,,
+58,2025-02-05,2025-02-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+59,2025-02-06,2025-02-01,3,12,SUPERMERC BAIRRO,-105.27,Cartão de Crédito,Realizado,,,,
+60,2025-02-06,2025-02-01,3,14,Delivery App - Pedido,-50.43,Cartão de Crédito,Realizado,,,,
+61,2025-02-06,2025-02-01,3,17,CORRIDA APP TRANSP,-19.88,Cartão de Crédito,Realizado,,,,
+62,2025-02-06,2025-02-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0004
+63,2025-02-06,2025-02-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0004
+64,2025-02-06,2025-02-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0005
+65,2025-02-06,2025-02-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0005
+66,2025-02-06,2025-02-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0006
+67,2025-02-06,2025-02-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0006
+68,2025-02-07,2025-02-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+69,2025-02-07,2025-02-01,3,12,Hipermercado Centro,-133.95,Cartão de Crédito,Realizado,,,,
+70,2025-02-07,2025-02-01,5,13,Padaria,-23.83,Dinheiro,Realizado,,,,
+71,2025-02-10,2025-02-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+72,2025-02-10,2025-02-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+73,2025-02-10,2025-02-01,1,31,Pagamento de fatura Cartão A (01/2025),-617.33,Boleto,Realizado,,,,TR-0135
+74,2025-02-10,2025-02-01,3,31,Pagamento de fatura Cartão A (01/2025),617.33,Boleto,Realizado,,,,TR-0135
+75,2025-02-12,2025-02-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+76,2025-02-12,2025-02-01,5,13,Hortifruti,-18.24,Dinheiro,Realizado,,,,
+77,2025-02-12,2025-02-01,5,13,Padaria,-11.41,Dinheiro,Realizado,,,,
+78,2025-02-12,2025-02-01,3,17,App de transporte - corrida,-19.33,Cartão de Crédito,Realizado,,,,
+79,2025-02-12,2025-02-01,1,31,Pagamento de fatura Cartão B (01/2025),-193.51,Boleto,Realizado,,,,TR-0158
+80,2025-02-12,2025-02-01,4,31,Pagamento de fatura Cartão B (01/2025),193.51,Boleto,Realizado,,,,TR-0158
+81,2025-02-13,2025-02-01,3,12,SUPERMERC BAIRRO,-206.15,Cartão de Crédito,Realizado,,,,
+82,2025-02-14,2025-02-01,1,16,Recarga cartão de transporte,-96.83,Débito,Realizado,,,,
+83,2025-02-15,2025-02-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+84,2025-02-15,2025-02-01,3,17,App de transporte - corrida,-12.23,Cartão de Crédito,Realizado,,,,
+85,2025-02-16,2025-02-01,5,13,Hortifruti,-27.85,Dinheiro,Realizado,,,,
+86,2025-02-16,2025-02-01,3,17,CORRIDA APP TRANSP,-20.14,Cartão de Crédito,Realizado,,,,
+87,2025-02-17,2025-01-01,1,7,Conta de energia,-118.94,Boleto,Realizado,,,,
+88,2025-02-17,2025-02-01,1,28,Presente,-43.84,PIX,Realizado,,,,
+89,2025-02-18,2025-01-01,1,8,Conta de água,-62.08,Boleto,Realizado,,,,
+90,2025-02-18,2025-02-01,3,18,Farmácia,-55.83,Cartão de Crédito,Realizado,,,,
+91,2025-02-19,2025-02-01,1,12,Mercado Central,-189.19,Débito,Realizado,,,,
+92,2025-02-20,2025-02-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+93,2025-02-22,2025-02-01,1,9,Botijão de gás,-105.42,PIX,Realizado,,,,
+94,2025-02-22,2025-02-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+95,2025-02-22,2025-02-01,1,26,Salão de beleza,-55.04,PIX,Realizado,,,,
+96,2025-02-23,2025-02-01,3,14,Delivery de comida,-40.91,Cartão de Crédito,Realizado,,,,
+97,2025-02-25,2025-02-01,3,14,Delivery de comida,-25.10,Cartão de Crédito,Realizado,,,,
+98,2025-02-25,2025-02-01,3,24,Show / teatro,-78.80,Cartão de Crédito,Realizado,,,,
+99,2025-02-26,2025-02-01,1,15,Pizzaria,-92.94,Débito,Realizado,,,,
+100,2025-02-26,2025-02-01,4,25,Material de hobby,-39.42,Cartão de Crédito,Realizado,,,,
+101,2025-02-27,2025-02-01,1,14,Delivery App - Pedido,-54.28,PIX,Realizado,,,,
+102,2025-03-01,2025-03-01,3,15,Pizzaria,-95.17,Cartão de Crédito,Realizado,,,,
+103,2025-03-01,2025-03-01,1,34,Saque em espécie,-180.00,Transferência,Realizado,,,,TR-0114
+104,2025-03-01,2025-03-01,5,34,Saque em espécie,180.00,Transferência,Realizado,,,,TR-0114
+105,2025-03-02,2025-03-01,5,13,Feira livre,-19.33,Dinheiro,Realizado,,,,
+106,2025-03-02,2025-03-01,5,13,Hortifruti,-20.60,Dinheiro,Realizado,,,,
+107,2025-03-03,2025-03-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+108,2025-03-03,2025-03-01,3,17,App de transporte - corrida,-10.17,Cartão de Crédito,Realizado,,,,
+109,2025-03-05,2025-03-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+110,2025-03-05,2025-03-01,5,13,Padaria,-17.53,Dinheiro,Realizado,,,,
+111,2025-03-06,2025-03-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0007
+112,2025-03-06,2025-03-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0007
+113,2025-03-06,2025-03-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0008
+114,2025-03-06,2025-03-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0008
+115,2025-03-06,2025-03-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0009
+116,2025-03-06,2025-03-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0009
+117,2025-03-07,2025-03-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+118,2025-03-07,2025-03-01,1,16,Recarga cartão de transporte,-66.81,Débito,Realizado,,,,
+119,2025-03-08,2025-03-01,5,13,Hortifruti,-11.91,Dinheiro,Realizado,,,,
+120,2025-03-08,2025-03-01,3,17,CORRIDA APP TRANSP,-21.04,Cartão de Crédito,Realizado,,,,
+121,2025-03-08,2025-03-01,3,17,App de transporte - corrida,-8.86,Cartão de Crédito,Realizado,,,,
+122,2025-03-10,2025-03-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+123,2025-03-10,2025-03-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+124,2025-03-10,2025-03-01,3,12,Supermercado Bairro,-174.60,Cartão de Crédito,Realizado,,,,
+125,2025-03-10,2025-03-01,3,18,Farmácia,-26.24,Cartão de Crédito,Realizado,,,,
+126,2025-03-10,2025-03-01,1,31,Pagamento de fatura Cartão A (02/2025),-913.02,Boleto,Realizado,,,,TR-0136
+127,2025-03-10,2025-03-01,3,31,Pagamento de fatura Cartão A (02/2025),913.02,Boleto,Realizado,,,,TR-0136
+128,2025-03-11,2025-03-01,1,12,SUPERMERC BAIRRO,-187.68,Débito,Realizado,,,,
+129,2025-03-11,2025-03-01,5,13,Hortifruti,-16.69,Dinheiro,Realizado,,,,
+130,2025-03-12,2025-03-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+131,2025-03-12,2025-03-01,3,30,Fone de ouvido (1/4),-60.00,Cartão de Crédito,Realizado,1,4,PC-001,
+132,2025-03-12,2025-03-01,1,31,Pagamento de fatura Cartão B (02/2025),-181.32,Boleto,Realizado,,,,TR-0159
+133,2025-03-12,2025-03-01,4,31,Pagamento de fatura Cartão B (02/2025),181.32,Boleto,Realizado,,,,TR-0159
+134,2025-03-13,2025-03-01,3,14,DELIVERY APP*PEDIDO,-69.59,Cartão de Crédito,Realizado,,,,
+135,2025-03-14,2025-03-01,1,12,Supermercado Bairro,-67.67,Débito,Realizado,,,,
+136,2025-03-14,2025-03-01,3,14,Delivery de comida,-70.11,Cartão de Crédito,Realizado,,,,
+137,2025-03-14,2025-03-01,1,18,Farmácia,-28.03,Débito,Realizado,,,,
+138,2025-03-15,2025-03-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+139,2025-03-15,2025-03-01,3,12,Supermercado Bairro,-94.05,Cartão de Crédito,Realizado,,,,
+140,2025-03-15,2025-03-01,5,13,Feira livre,-12.39,Dinheiro,Realizado,,,,
+141,2025-03-17,2025-02-01,1,7,Conta de energia,-107.71,Boleto,Realizado,,,,
+142,2025-03-17,2025-03-01,3,17,CORRIDA APP TRANSP,-14.83,Cartão de Crédito,Realizado,,,,
+143,2025-03-18,2025-02-01,1,8,Conta de água,-55.21,Boleto,Realizado,,,,
+144,2025-03-18,2025-03-01,3,12,Mercado Central,-179.68,Cartão de Crédito,Realizado,,,,
+145,2025-03-18,2025-03-01,1,16,Recarga cartão de transporte,-95.30,Débito,Realizado,,,,
+146,2025-03-19,2025-03-01,3,14,Delivery App - Pedido,-51.04,Cartão de Crédito,Realizado,,,,
+147,2025-03-20,2025-03-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+148,2025-03-21,2025-03-01,3,17,CORRIDA APP TRANSP,-7.01,Cartão de Crédito,Realizado,,,,
+149,2025-03-22,2025-03-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+150,2025-03-24,2025-03-01,4,25,Jogo digital,-46.57,Cartão de Crédito,Realizado,,,,
+151,2025-03-24,2025-03-01,5,26,Barbearia,-60.67,Dinheiro,Realizado,,,,
+152,2025-03-26,2025-03-01,1,24,Cinema,-40.71,PIX,Realizado,,,,
+153,2025-03-27,2025-03-01,5,13,Padaria,-20.25,Dinheiro,Realizado,,,,
+154,2025-03-27,2025-03-01,3,17,App de transporte - corrida,-12.99,Cartão de Crédito,Realizado,,,,
+155,2025-03-27,2025-03-01,1,24,Show / teatro,-39.05,PIX,Realizado,,,,
+156,2025-04-01,2025-04-01,1,34,Saque em espécie,-130.00,Transferência,Realizado,,,,TR-0115
+157,2025-04-01,2025-04-01,5,34,Saque em espécie,130.00,Transferência,Realizado,,,,TR-0115
+158,2025-04-02,2025-04-01,1,26,Barbearia,-52.04,PIX,Realizado,,,,
+159,2025-04-03,2025-04-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+160,2025-04-04,2025-04-01,3,18,Farmácia,-34.83,Cartão de Crédito,Realizado,,,,
+161,2025-04-05,2025-04-01,5,13,Hortifruti,-11.29,Dinheiro,Realizado,,,,
+162,2025-04-05,2025-04-01,5,13,Feira livre,-16.40,Dinheiro,Realizado,,,,
+163,2025-04-05,2025-04-01,1,16,Recarga cartão de transporte,-58.32,Débito,Realizado,,,,
+164,2025-04-05,2025-04-01,3,27,Calçado,-93.40,Cartão de Crédito,Realizado,,,,
+165,2025-04-06,2025-04-01,5,13,Padaria,-19.43,Dinheiro,Realizado,,,,
+166,2025-04-06,2025-04-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0010
+167,2025-04-06,2025-04-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0010
+168,2025-04-06,2025-04-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0011
+169,2025-04-06,2025-04-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0011
+170,2025-04-06,2025-04-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0012
+171,2025-04-06,2025-04-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0012
+172,2025-04-06,2025-04-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0013
+173,2025-04-06,2025-04-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0013
+174,2025-04-07,2025-04-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+175,2025-04-07,2025-04-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+176,2025-04-07,2025-04-01,1,12,Supermercado Bairro,-179.41,Débito,Realizado,,,,
+177,2025-04-08,2025-04-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+178,2025-04-10,2025-04-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+179,2025-04-10,2025-04-01,3,12,Mercado Central,-197.86,Cartão de Crédito,Realizado,,,,
+180,2025-04-10,2025-04-01,1,31,Pagamento de fatura Cartão A (03/2025),-1040.38,Boleto,Realizado,,,,TR-0137
+181,2025-04-10,2025-04-01,3,31,Pagamento de fatura Cartão A (03/2025),1040.38,Boleto,Realizado,,,,TR-0137
+182,2025-04-11,2025-04-01,5,13,Padaria,-18.56,Dinheiro,Realizado,,,,
+183,2025-04-11,2025-04-01,1,18,Farmácia,-25.01,Débito,Realizado,,,,
+184,2025-04-12,2025-04-01,3,12,SUPERMERC BAIRRO,-234.98,Cartão de Crédito,Realizado,,,,
+185,2025-04-12,2025-04-01,1,14,Delivery App - Pedido,-74.54,PIX,Realizado,,,,
+186,2025-04-12,2025-04-01,3,17,CORRIDA APP TRANSP,-19.05,Cartão de Crédito,Realizado,,,,
+187,2025-04-12,2025-04-01,3,30,Fone de ouvido (2/4),-60.00,Cartão de Crédito,Realizado,2,4,PC-001,
+188,2025-04-13,2025-04-01,3,17,CORRIDA APP TRANSP,-10.91,Cartão de Crédito,Realizado,,,,
+189,2025-04-14,2025-04-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+190,2025-04-14,2025-04-01,3,24,Ingresso de evento,-47.43,Cartão de Crédito,Realizado,,,,
+191,2025-04-14,2025-04-01,1,31,Pagamento de fatura Cartão B (03/2025),-188.47,Boleto,Realizado,,,,TR-0160
+192,2025-04-14,2025-04-01,4,31,Pagamento de fatura Cartão B (03/2025),188.47,Boleto,Realizado,,,,TR-0160
+193,2025-04-15,2025-03-01,1,7,Conta de energia,-96.62,Boleto,Realizado,,,,
+194,2025-04-15,2025-04-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+195,2025-04-16,2025-04-01,3,15,Lanchonete,-102.48,Cartão de Crédito,Realizado,,,,
+196,2025-04-17,2025-04-01,3,14,Delivery App - Pedido,-60.22,Cartão de Crédito,Realizado,,,,
+197,2025-04-17,2025-04-01,3,14,Estorno - pedido cancelado (Delivery App),38.90,Cartão de Crédito,Realizado,,,,
+198,2025-04-18,2025-04-01,3,24,Show / teatro,-44.85,Cartão de Crédito,Realizado,,,,
+199,2025-04-19,2025-04-01,3,17,CORRIDA APP TRANSP,-16.52,Cartão de Crédito,Realizado,,,,
+200,2025-04-20,2025-04-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+201,2025-04-21,2025-04-01,5,13,Hortifruti,-13.83,Dinheiro,Realizado,,,,
+202,2025-04-22,2025-03-01,1,8,Conta de água,-61.24,Boleto,Realizado,,,,
+203,2025-04-22,2025-04-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+204,2025-04-22,2025-04-01,1,12,SUPERMERC BAIRRO,-139.87,Débito,Realizado,,,,
+205,2025-04-22,2025-04-01,1,14,DELIVERY APP*PEDIDO,-43.84,PIX,Realizado,,,,
+206,2025-04-23,2025-04-01,3,17,CORRIDA APP TRANSP,-11.00,Cartão de Crédito,Realizado,,,,
+207,2025-04-24,2025-04-01,5,13,Hortifruti,-17.11,Dinheiro,Realizado,,,,
+208,2025-04-26,2025-04-01,3,17,CORRIDA APP TRANSP,-13.44,Cartão de Crédito,Realizado,,,,
+209,2025-04-27,2025-04-01,1,16,Recarga cartão de transporte,-114.72,Débito,Realizado,,,,
+210,2025-04-27,2025-04-01,3,25,Livro,-42.44,Cartão de Crédito,Realizado,,,,
+211,2025-04-28,2025-04-01,5,13,Feira livre,-17.16,Dinheiro,Realizado,,,,
+212,2025-04-29,2025-04-01,5,13,Hortifruti,-6.80,Dinheiro,Realizado,,,,
+213,2025-05-01,2025-05-01,1,34,Saque em espécie,-130.00,Transferência,Realizado,,,,TR-0116
+214,2025-05-01,2025-05-01,5,34,Saque em espécie,130.00,Transferência,Realizado,,,,TR-0116
+215,2025-05-03,2025-05-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+216,2025-05-03,2025-05-01,3,15,Pizzaria,-35.43,Cartão de Crédito,Realizado,,,,
+217,2025-05-05,2025-05-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+218,2025-05-05,2025-05-01,1,12,Mercado Central,-139.57,Débito,Realizado,,,,
+219,2025-05-05,2025-05-01,5,13,Padaria,-22.76,Dinheiro,Realizado,,,,
+220,2025-05-06,2025-05-01,4,25,Livro,-45.28,Cartão de Crédito,Realizado,,,,
+221,2025-05-06,2025-05-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0014
+222,2025-05-06,2025-05-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0014
+223,2025-05-06,2025-05-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0015
+224,2025-05-06,2025-05-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0015
+225,2025-05-06,2025-05-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0016
+226,2025-05-06,2025-05-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0016
+227,2025-05-06,2025-05-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0017
+228,2025-05-06,2025-05-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0017
+229,2025-05-07,2025-05-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+230,2025-05-07,2025-05-01,1,12,Supermercado Bairro,-252.14,Débito,Realizado,,,,
+231,2025-05-07,2025-05-01,3,14,Delivery de comida,-25.66,Cartão de Crédito,Realizado,,,,
+232,2025-05-07,2025-05-01,3,17,App de transporte - corrida,-9.03,Cartão de Crédito,Realizado,,,,
+233,2025-05-07,2025-05-01,3,17,CORRIDA APP TRANSP,-10.22,Cartão de Crédito,Realizado,,,,
+234,2025-05-08,2025-05-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+235,2025-05-12,2025-05-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+236,2025-05-12,2025-05-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+237,2025-05-12,2025-05-01,1,12,Supermercado Bairro,-111.05,Débito,Realizado,,,,
+238,2025-05-12,2025-05-01,5,13,Feira livre,-25.03,Dinheiro,Realizado,,,,
+239,2025-05-12,2025-05-01,1,16,Recarga cartão de transporte,-74.66,Débito,Realizado,,,,
+240,2025-05-12,2025-05-01,3,30,Fone de ouvido (3/4),-60.00,Cartão de Crédito,Realizado,3,4,PC-001,
+241,2025-05-12,2025-05-01,1,31,Pagamento de fatura Cartão A (04/2025),-1095.51,Boleto,Realizado,,,,TR-0138
+242,2025-05-12,2025-05-01,3,31,Pagamento de fatura Cartão A (04/2025),1095.51,Boleto,Realizado,,,,TR-0138
+243,2025-05-12,2025-05-01,1,31,Pagamento de fatura Cartão B (04/2025),-141.90,Boleto,Realizado,,,,TR-0161
+244,2025-05-12,2025-05-01,4,31,Pagamento de fatura Cartão B (04/2025),141.90,Boleto,Realizado,,,,TR-0161
+245,2025-05-13,2025-05-01,3,17,App de transporte - corrida,-18.93,Cartão de Crédito,Realizado,,,,
+246,2025-05-14,2025-05-01,3,14,Delivery App - Pedido,-40.83,Cartão de Crédito,Realizado,,,,
+247,2025-05-14,2025-05-01,1,26,Barbearia,-66.25,PIX,Realizado,,,,
+248,2025-05-15,2025-04-01,1,7,Conta de energia,-94.13,Boleto,Realizado,,,,
+249,2025-05-15,2025-05-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+250,2025-05-15,2025-05-01,3,12,Mercado Central,-130.16,Cartão de Crédito,Realizado,,,,
+251,2025-05-15,2025-05-01,5,13,Padaria,-13.42,Dinheiro,Realizado,,,,
+252,2025-05-15,2025-05-01,1,14,Delivery App - Pedido,-30.76,PIX,Realizado,,,,
+253,2025-05-17,2025-05-01,3,14,Delivery de comida,-47.95,Cartão de Crédito,Realizado,,,,
+254,2025-05-17,2025-05-01,3,17,App de transporte - corrida,-20.14,Cartão de Crédito,Realizado,,,,
+255,2025-05-19,2025-04-01,1,8,Conta de água,-58.51,Boleto,Realizado,,,,
+256,2025-05-20,2025-05-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+257,2025-05-20,2025-05-01,1,15,Lanchonete,-38.05,Débito,Realizado,,,,
+258,2025-05-21,2025-05-01,5,13,Feira livre,-24.40,Dinheiro,Realizado,,,,
+259,2025-05-21,2025-05-01,1,14,Delivery de comida,-35.86,PIX,Realizado,,,,
+260,2025-05-22,2025-05-01,1,9,Botijão de gás,-106.69,PIX,Realizado,,,,
+261,2025-05-22,2025-05-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+262,2025-05-22,2025-05-01,3,15,Lanchonete,-23.49,Cartão de Crédito,Realizado,,,,
+263,2025-05-24,2025-05-01,1,16,Recarga cartão de transporte,-143.10,Débito,Realizado,,,,
+264,2025-05-25,2025-05-01,5,13,Hortifruti,-16.39,Dinheiro,Realizado,,,,
+265,2025-05-26,2025-05-01,3,17,CORRIDA APP TRANSP,-19.07,Cartão de Crédito,Realizado,,,,
+266,2025-05-26,2025-05-01,1,18,Farmácia,-55.74,Débito,Realizado,,,,
+267,2025-05-27,2025-05-01,3,24,Cinema,-75.76,Cartão de Crédito,Realizado,,,,
+268,2025-05-29,2025-05-01,1,28,Doação,-34.60,PIX,Realizado,,,,
+269,2025-05-31,2025-05-01,1,12,Hipermercado Centro,-91.18,Débito,Realizado,,,,
+270,2025-05-31,2025-05-01,5,13,Feira livre,-21.93,Dinheiro,Realizado,,,,
+271,2025-06-01,2025-06-01,1,34,Saque em espécie,-120.00,Transferência,Realizado,,,,TR-0117
+272,2025-06-01,2025-06-01,5,34,Saque em espécie,120.00,Transferência,Realizado,,,,TR-0117
+273,2025-06-02,2025-06-01,3,17,App de transporte - corrida,-8.37,Cartão de Crédito,Realizado,,,,
+274,2025-06-03,2025-06-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+275,2025-06-03,2025-06-01,1,12,Hipermercado Centro,-232.23,Débito,Realizado,,,,
+276,2025-06-03,2025-06-01,1,16,Recarga cartão de transporte,-117.95,Débito,Realizado,,,,
+277,2025-06-05,2025-06-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+278,2025-06-05,2025-06-01,5,13,Padaria,-29.82,Dinheiro,Realizado,,,,
+279,2025-06-05,2025-06-01,3,14,Delivery de comida,-38.43,Cartão de Crédito,Realizado,,,,
+280,2025-06-06,2025-06-01,1,12,SUPERMERC BAIRRO,-122.57,Débito,Realizado,,,,
+281,2025-06-06,2025-06-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0018
+282,2025-06-06,2025-06-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0018
+283,2025-06-06,2025-06-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0019
+284,2025-06-06,2025-06-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0019
+285,2025-06-06,2025-06-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0020
+286,2025-06-06,2025-06-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0020
+287,2025-06-06,2025-06-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0021
+288,2025-06-06,2025-06-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0021
+289,2025-06-07,2025-06-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+290,2025-06-07,2025-06-01,1,12,SUPERMERC BAIRRO,-258.73,Débito,Realizado,,,,
+291,2025-06-09,2025-06-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+292,2025-06-09,2025-06-01,1,12,Mercado Central,-103.13,Débito,Realizado,,,,
+293,2025-06-09,2025-06-01,1,16,Recarga cartão de transporte,-51.36,Débito,Realizado,,,,
+294,2025-06-10,2025-06-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+295,2025-06-10,2025-06-01,3,17,App de transporte - corrida,-12.05,Cartão de Crédito,Realizado,,,,
+296,2025-06-10,2025-06-01,1,31,Pagamento de fatura Cartão A (05/2025),-661.67,Boleto,Realizado,,,,TR-0139
+297,2025-06-10,2025-06-01,3,31,Pagamento de fatura Cartão A (05/2025),661.67,Boleto,Realizado,,,,TR-0139
+298,2025-06-11,2025-06-01,5,13,Hortifruti,-29.32,Dinheiro,Realizado,,,,
+299,2025-06-11,2025-06-01,3,24,Show / teatro,-77.83,Cartão de Crédito,Realizado,,,,
+300,2025-06-12,2025-06-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+301,2025-06-12,2025-06-01,3,14,DELIVERY APP*PEDIDO,-61.46,Cartão de Crédito,Realizado,,,,
+302,2025-06-12,2025-06-01,1,15,Lanchonete,-41.27,Débito,Realizado,,,,
+303,2025-06-12,2025-06-01,3,30,Fone de ouvido (4/4),-60.00,Cartão de Crédito,Realizado,4,4,PC-001,
+304,2025-06-12,2025-06-01,1,31,Pagamento de fatura Cartão B (05/2025),-187.18,Boleto,Realizado,,,,TR-0162
+305,2025-06-12,2025-06-01,4,31,Pagamento de fatura Cartão B (05/2025),187.18,Boleto,Realizado,,,,TR-0162
+306,2025-06-15,2025-06-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+307,2025-06-15,2025-06-01,3,17,App de transporte - corrida,-7.60,Cartão de Crédito,Realizado,,,,
+308,2025-06-15,2025-06-01,4,25,Jogo digital,-25.15,Cartão de Crédito,Realizado,,,,
+309,2025-06-15,2025-06-01,4,27,Roupas,-138.46,Cartão de Crédito,Realizado,,,,
+310,2025-06-16,2025-05-01,1,7,Conta de energia,-80.07,Boleto,Realizado,,,,
+311,2025-06-16,2025-06-01,4,25,Jogo digital,-18.68,Cartão de Crédito,Realizado,,,,
+312,2025-06-16,2025-06-01,1,26,Salão de beleza,-56.03,PIX,Realizado,,,,
+313,2025-06-17,2025-06-01,3,14,DELIVERY APP*PEDIDO,-38.20,Cartão de Crédito,Realizado,,,,
+314,2025-06-18,2025-05-01,1,8,Conta de água,-66.27,Boleto,Realizado,,,,
+315,2025-06-18,2025-06-01,3,17,App de transporte - corrida,-9.83,Cartão de Crédito,Realizado,,,,
+316,2025-06-19,2025-06-01,5,13,Hortifruti,-13.75,Dinheiro,Realizado,,,,
+317,2025-06-20,2025-06-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+318,2025-06-20,2025-06-01,3,27,Tênis esportivo (1/5),-60.00,Cartão de Crédito,Realizado,1,5,PC-002,
+319,2025-06-21,2025-06-01,1,14,DELIVERY APP*PEDIDO,-58.59,PIX,Realizado,,,,
+320,2025-06-21,2025-06-01,3,17,CORRIDA APP TRANSP,-12.18,Cartão de Crédito,Realizado,,,,
+321,2025-06-22,2025-06-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+322,2025-06-23,2025-06-01,5,13,Hortifruti,-18.10,Dinheiro,Realizado,,,,
+323,2025-06-26,2025-06-01,3,15,Restaurante,-56.68,Cartão de Crédito,Realizado,,,,
+324,2025-06-27,2025-06-01,3,17,App de transporte - corrida,-14.85,Cartão de Crédito,Realizado,,,,
+325,2025-06-28,2025-06-01,1,18,Farmácia,-59.97,Débito,Realizado,,,,
+326,2025-06-29,2025-06-01,5,13,Feira livre,-14.00,Dinheiro,Realizado,,,,
+327,2025-06-30,2025-06-01,5,13,Padaria,-12.63,Dinheiro,Realizado,,,,
+328,2025-07-01,2025-07-01,3,18,Farmácia,-45.18,Cartão de Crédito,Realizado,,,,
+329,2025-07-01,2025-07-01,1,24,Cinema,-40.26,PIX,Realizado,,,,
+330,2025-07-01,2025-07-01,1,34,Saque em espécie,-130.00,Transferência,Realizado,,,,TR-0118
+331,2025-07-01,2025-07-01,5,34,Saque em espécie,130.00,Transferência,Realizado,,,,TR-0118
+332,2025-07-02,2025-07-01,3,14,Delivery de comida,-42.94,Cartão de Crédito,Realizado,,,,
+333,2025-07-03,2025-07-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+334,2025-07-03,2025-07-01,5,13,Feira livre,-35.93,Dinheiro,Realizado,,,,
+335,2025-07-03,2025-07-01,3,17,App de transporte - corrida,-22.36,Cartão de Crédito,Realizado,,,,
+336,2025-07-05,2025-07-01,5,13,Feira livre,-18.33,Dinheiro,Realizado,,,,
+337,2025-07-06,2025-07-01,1,24,Ingresso de evento,-40.96,PIX,Realizado,,,,
+338,2025-07-06,2025-07-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0022
+339,2025-07-06,2025-07-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0022
+340,2025-07-06,2025-07-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0023
+341,2025-07-06,2025-07-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0023
+342,2025-07-06,2025-07-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0024
+343,2025-07-06,2025-07-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0024
+344,2025-07-06,2025-07-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0025
+345,2025-07-06,2025-07-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0025
+346,2025-07-06,2025-07-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0026
+347,2025-07-06,2025-07-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0026
+348,2025-07-07,2025-07-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+349,2025-07-07,2025-07-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+350,2025-07-08,2025-07-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+351,2025-07-08,2025-07-01,1,12,SUPERMERC BAIRRO,-118.84,Débito,Realizado,,,,
+352,2025-07-08,2025-07-01,3,14,Delivery App - Pedido,-55.27,Cartão de Crédito,Realizado,,,,
+353,2025-07-09,2025-07-01,1,26,Salão de beleza,-31.98,PIX,Realizado,,,,
+354,2025-07-10,2025-07-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+355,2025-07-10,2025-07-01,1,26,Salão de beleza,-31.20,PIX,Realizado,,,,
+356,2025-07-10,2025-07-01,1,31,Pagamento de fatura Cartão A (06/2025),-602.48,Boleto,Realizado,,,,TR-0140
+357,2025-07-10,2025-07-01,3,31,Pagamento de fatura Cartão A (06/2025),602.48,Boleto,Realizado,,,,TR-0140
+358,2025-07-13,2025-07-01,1,18,Farmácia,-17.39,Débito,Realizado,,,,
+359,2025-07-14,2025-07-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+360,2025-07-14,2025-07-01,1,12,Hipermercado Centro,-115.06,Débito,Realizado,,,,
+361,2025-07-14,2025-07-01,1,31,Pagamento de fatura Cartão B (06/2025),-324.19,Boleto,Realizado,,,,TR-0163
+362,2025-07-14,2025-07-01,4,31,Pagamento de fatura Cartão B (06/2025),324.19,Boleto,Realizado,,,,TR-0163
+363,2025-07-15,2025-06-01,1,7,Conta de energia,-78.09,Boleto,Realizado,,,,
+364,2025-07-15,2025-07-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+365,2025-07-15,2025-07-01,1,12,Hipermercado Centro,-154.68,Débito,Realizado,,,,
+366,2025-07-15,2025-07-01,1,15,Pizzaria,-103.08,Débito,Realizado,,,,
+367,2025-07-15,2025-07-01,3,17,App de transporte - corrida,-12.07,Cartão de Crédito,Realizado,,,,
+368,2025-07-16,2025-07-01,3,17,App de transporte - corrida,-26.58,Cartão de Crédito,Realizado,,,,
+369,2025-07-17,2025-07-01,3,25,Livro,-18.93,Cartão de Crédito,Realizado,,,,
+370,2025-07-18,2025-06-01,1,8,Conta de água,-64.16,Boleto,Realizado,,,,
+371,2025-07-18,2025-07-01,5,13,Hortifruti,-29.99,Dinheiro,Realizado,,,,
+372,2025-07-18,2025-07-01,3,14,Delivery de comida,-29.38,Cartão de Crédito,Realizado,,,,
+373,2025-07-18,2025-07-01,3,14,Delivery App - Pedido,-18.49,Cartão de Crédito,Realizado,,,,
+374,2025-07-18,2025-07-01,3,14,DELIVERY APP*PEDIDO,-19.94,Cartão de Crédito,Realizado,,,,
+375,2025-07-19,2025-07-01,3,17,App de transporte - corrida,-15.77,Cartão de Crédito,Realizado,,,,
+376,2025-07-20,2025-07-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+377,2025-07-20,2025-07-01,3,27,Tênis esportivo (2/5),-60.00,Cartão de Crédito,Realizado,2,5,PC-002,
+378,2025-07-21,2025-07-01,3,27,Roupas,-60.50,Cartão de Crédito,Realizado,,,,
+379,2025-07-22,2025-07-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+380,2025-07-23,2025-07-01,3,14,Delivery de comida,-44.30,Cartão de Crédito,Realizado,,,,
+381,2025-07-23,2025-07-01,1,16,Recarga cartão de transporte,-123.36,Débito,Realizado,,,,
+382,2025-07-24,2025-07-01,5,13,Feira livre,-12.67,Dinheiro,Realizado,,,,
+383,2025-07-25,2025-07-01,3,12,SUPERMERC BAIRRO,-147.24,Cartão de Crédito,Realizado,,,,
+384,2025-07-25,2025-07-01,3,25,Jogo digital,-31.31,Cartão de Crédito,Realizado,,,,
+385,2025-07-26,2025-07-01,1,12,Supermercado Bairro,-72.53,Débito,Realizado,,,,
+386,2025-07-27,2025-07-01,1,16,Recarga cartão de transporte,-77.38,Débito,Realizado,,,,
+387,2025-07-30,2025-07-01,3,12,Mercado Central,-121.67,Cartão de Crédito,Realizado,,,,
+388,2025-07-31,2025-07-01,5,13,Padaria,-28.05,Dinheiro,Realizado,,,,
+389,2025-08-01,2025-08-01,1,34,Saque em espécie,-130.00,Transferência,Realizado,,,,TR-0119
+390,2025-08-01,2025-08-01,5,34,Saque em espécie,130.00,Transferência,Realizado,,,,TR-0119
+391,2025-08-03,2025-08-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+392,2025-08-05,2025-08-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+393,2025-08-05,2025-08-01,3,27,Estorno - devolução de compra,79.90,Cartão de Crédito,Realizado,,,,
+394,2025-08-06,2025-08-01,4,25,Jogo digital,-30.80,Cartão de Crédito,Realizado,,,,
+395,2025-08-06,2025-08-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0027
+396,2025-08-06,2025-08-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0027
+397,2025-08-06,2025-08-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0028
+398,2025-08-06,2025-08-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0028
+399,2025-08-06,2025-08-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0029
+400,2025-08-06,2025-08-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0029
+401,2025-08-06,2025-08-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0030
+402,2025-08-06,2025-08-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0030
+403,2025-08-06,2025-08-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0031
+404,2025-08-06,2025-08-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0031
+405,2025-08-07,2025-08-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+406,2025-08-07,2025-08-01,3,17,App de transporte - corrida,-23.02,Cartão de Crédito,Realizado,,,,
+407,2025-08-08,2025-08-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+408,2025-08-11,2025-08-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+409,2025-08-11,2025-08-01,3,14,Delivery de comida,-62.75,Cartão de Crédito,Realizado,,,,
+410,2025-08-11,2025-08-01,1,31,Pagamento de fatura Cartão A (07/2025),-916.93,Boleto,Realizado,,,,TR-0141
+411,2025-08-11,2025-08-01,3,31,Pagamento de fatura Cartão A (07/2025),916.93,Boleto,Realizado,,,,TR-0141
+412,2025-08-12,2025-08-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+413,2025-08-12,2025-08-01,1,15,Lanchonete,-48.39,Débito,Realizado,,,,
+414,2025-08-12,2025-08-01,1,31,Pagamento de fatura Cartão B (07/2025),-141.90,Boleto,Realizado,,,,TR-0164
+415,2025-08-12,2025-08-01,4,31,Pagamento de fatura Cartão B (07/2025),141.90,Boleto,Realizado,,,,TR-0164
+416,2025-08-14,2025-08-01,5,13,Hortifruti,-17.14,Dinheiro,Realizado,,,,
+417,2025-08-14,2025-08-01,3,14,Delivery App - Pedido,-33.88,Cartão de Crédito,Realizado,,,,
+418,2025-08-14,2025-08-01,1,16,Recarga cartão de transporte,-100.69,Débito,Realizado,,,,
+419,2025-08-15,2025-07-01,1,7,Conta de energia,-96.09,Boleto,Realizado,,,,
+420,2025-08-15,2025-08-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+421,2025-08-15,2025-08-01,1,26,Salão de beleza,-59.08,PIX,Realizado,,,,
+422,2025-08-17,2025-08-01,1,15,Restaurante,-49.56,Débito,Realizado,,,,
+423,2025-08-17,2025-08-01,1,18,Farmácia,-63.63,Débito,Realizado,,,,
+424,2025-08-18,2025-07-01,1,8,Conta de água,-65.83,Boleto,Realizado,,,,
+425,2025-08-18,2025-08-01,3,12,Supermercado Bairro,-100.48,Cartão de Crédito,Realizado,,,,
+426,2025-08-18,2025-08-01,5,13,Feira livre,-19.78,Dinheiro,Realizado,,,,
+427,2025-08-18,2025-08-01,3,17,CORRIDA APP TRANSP,-18.94,Cartão de Crédito,Realizado,,,,
+428,2025-08-18,2025-08-01,1,16,Recarga cartão de transporte,-87.09,Débito,Realizado,,,,
+429,2025-08-18,2025-08-01,3,25,Material de hobby,-13.54,Cartão de Crédito,Realizado,,,,
+430,2025-08-20,2025-08-01,1,4,Projeto avulso (renda extra),380.00,PIX,Realizado,,,,
+431,2025-08-20,2025-08-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+432,2025-08-20,2025-08-01,3,27,Tênis esportivo (3/5),-60.00,Cartão de Crédito,Realizado,3,5,PC-002,
+433,2025-08-21,2025-08-01,5,13,Padaria,-24.82,Dinheiro,Realizado,,,,
+434,2025-08-21,2025-08-01,1,14,Delivery de comida,-50.24,PIX,Realizado,,,,
+435,2025-08-22,2025-08-01,1,9,Botijão de gás,-107.98,PIX,Realizado,,,,
+436,2025-08-22,2025-08-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+437,2025-08-22,2025-08-01,1,24,Cinema,-44.41,PIX,Realizado,,,,
+438,2025-08-23,2025-08-01,3,12,Mercado Central,-120.33,Cartão de Crédito,Realizado,,,,
+439,2025-08-23,2025-08-01,3,12,Mercado Central,-123.51,Cartão de Crédito,Realizado,,,,
+440,2025-08-24,2025-08-01,3,17,App de transporte - corrida,-23.98,Cartão de Crédito,Realizado,,,,
+441,2025-08-25,2025-08-01,1,12,Hipermercado Centro,-143.87,Débito,Realizado,,,,
+442,2025-08-27,2025-08-01,1,12,SUPERMERC BAIRRO,-186.39,Débito,Realizado,,,,
+443,2025-08-29,2025-08-01,5,13,Feira livre,-14.60,Dinheiro,Realizado,,,,
+444,2025-08-29,2025-08-01,5,13,Feira livre,-16.61,Dinheiro,Realizado,,,,
+445,2025-08-29,2025-08-01,3,24,Cinema,-40.02,Cartão de Crédito,Realizado,,,,
+446,2025-08-31,2025-08-01,5,13,Hortifruti,-31.42,Dinheiro,Realizado,,,,
+447,2025-08-31,2025-08-01,1,14,Delivery de comida,-32.38,PIX,Realizado,,,,
+448,2025-09-01,2025-09-01,1,34,Saque em espécie,-140.00,Transferência,Realizado,,,,TR-0120
+449,2025-09-01,2025-09-01,5,34,Saque em espécie,140.00,Transferência,Realizado,,,,TR-0120
+450,2025-09-03,2025-09-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+451,2025-09-03,2025-09-01,1,19,Consulta médica,-215.02,Débito,Realizado,,,,
+452,2025-09-04,2025-09-01,3,18,Farmácia,-62.39,Cartão de Crédito,Realizado,,,,
+453,2025-09-04,2025-09-01,1,26,Barbearia,-40.34,PIX,Realizado,,,,
+454,2025-09-05,2025-09-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+455,2025-09-05,2025-09-01,3,12,Mercado Central,-140.23,Cartão de Crédito,Realizado,,,,
+456,2025-09-06,2025-09-01,3,14,DELIVERY APP*PEDIDO,-50.78,Cartão de Crédito,Realizado,,,,
+457,2025-09-06,2025-09-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0032
+458,2025-09-06,2025-09-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0032
+459,2025-09-06,2025-09-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0033
+460,2025-09-06,2025-09-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0033
+461,2025-09-06,2025-09-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0034
+462,2025-09-06,2025-09-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0034
+463,2025-09-06,2025-09-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0035
+464,2025-09-06,2025-09-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0035
+465,2025-09-06,2025-09-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0036
+466,2025-09-06,2025-09-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0036
+467,2025-09-07,2025-09-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+468,2025-09-07,2025-09-01,3,15,Pizzaria,-32.45,Cartão de Crédito,Realizado,,,,
+469,2025-09-07,2025-09-01,3,24,Cinema,-39.29,Cartão de Crédito,Realizado,,,,
+470,2025-09-08,2025-09-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+471,2025-09-10,2025-09-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+472,2025-09-10,2025-09-01,1,14,DELIVERY APP*PEDIDO,-76.46,PIX,Realizado,,,,
+473,2025-09-10,2025-09-01,4,30,Liquidificador (1/6),-60.00,Cartão de Crédito,Realizado,1,6,PC-003,
+474,2025-09-10,2025-09-01,1,31,Pagamento de fatura Cartão A (08/2025),-685.55,Boleto,Realizado,,,,TR-0142
+475,2025-09-10,2025-09-01,3,31,Pagamento de fatura Cartão A (08/2025),685.55,Boleto,Realizado,,,,TR-0142
+476,2025-09-11,2025-09-01,5,13,Padaria,-31.12,Dinheiro,Realizado,,,,
+477,2025-09-12,2025-09-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+478,2025-09-12,2025-09-01,3,12,SUPERMERC BAIRRO,-108.53,Cartão de Crédito,Realizado,,,,
+479,2025-09-12,2025-09-01,3,17,CORRIDA APP TRANSP,-22.57,Cartão de Crédito,Realizado,,,,
+480,2025-09-12,2025-09-01,3,17,App de transporte - corrida,-21.35,Cartão de Crédito,Realizado,,,,
+481,2025-09-12,2025-09-01,1,31,Pagamento de fatura Cartão B (08/2025),-172.70,Boleto,Realizado,,,,TR-0165
+482,2025-09-12,2025-09-01,4,31,Pagamento de fatura Cartão B (08/2025),172.70,Boleto,Realizado,,,,TR-0165
+483,2025-09-14,2025-09-01,3,12,Supermercado Bairro,-104.59,Cartão de Crédito,Realizado,,,,
+484,2025-09-15,2025-08-01,1,7,Conta de energia,-82.86,Boleto,Realizado,,,,
+485,2025-09-15,2025-09-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+486,2025-09-15,2025-09-01,5,13,Feira livre,-28.08,Dinheiro,Realizado,,,,
+487,2025-09-15,2025-09-01,3,17,CORRIDA APP TRANSP,-23.53,Cartão de Crédito,Realizado,,,,
+488,2025-09-15,2025-09-01,1,16,Recarga cartão de transporte,-82.85,Débito,Realizado,,,,
+489,2025-09-16,2025-09-01,1,16,Recarga cartão de transporte,-86.50,Débito,Realizado,,,,
+490,2025-09-18,2025-08-01,1,8,Conta de água,-51.27,Boleto,Realizado,,,,
+491,2025-09-18,2025-09-01,3,12,SUPERMERC BAIRRO,-60.19,Cartão de Crédito,Realizado,,,,
+492,2025-09-18,2025-09-01,1,28,Doação,-31.20,PIX,Realizado,,,,
+493,2025-09-20,2025-09-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+494,2025-09-20,2025-09-01,3,25,Livro,-45.20,Cartão de Crédito,Realizado,,,,
+495,2025-09-20,2025-09-01,1,26,Salão de beleza,-21.08,PIX,Realizado,,,,
+496,2025-09-20,2025-09-01,3,27,Tênis esportivo (4/5),-60.00,Cartão de Crédito,Realizado,4,5,PC-002,
+497,2025-09-21,2025-09-01,5,13,Feira livre,-29.63,Dinheiro,Realizado,,,,
+498,2025-09-21,2025-09-01,5,13,Hortifruti,-22.30,Dinheiro,Realizado,,,,
+499,2025-09-22,2025-09-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+500,2025-09-23,2025-09-01,3,14,Delivery de comida,-53.51,Cartão de Crédito,Realizado,,,,
+501,2025-09-23,2025-09-01,1,15,Lanchonete,-60.96,Débito,Realizado,,,,
+502,2025-09-23,2025-09-01,1,24,Ingresso de evento,-37.29,PIX,Realizado,,,,
+503,2025-09-24,2025-09-01,3,27,Roupas,-98.81,Cartão de Crédito,Realizado,,,,
+504,2025-09-26,2025-09-01,3,12,Hipermercado Centro,-169.49,Cartão de Crédito,Realizado,,,,
+505,2025-09-29,2025-09-01,5,13,Hortifruti,-21.13,Dinheiro,Realizado,,,,
+506,2025-10-01,2025-10-01,1,34,Saque em espécie,-120.00,Transferência,Realizado,,,,TR-0121
+507,2025-10-01,2025-10-01,5,34,Saque em espécie,120.00,Transferência,Realizado,,,,TR-0121
+508,2025-10-03,2025-10-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+509,2025-10-04,2025-10-01,5,13,Feira livre,-28.70,Dinheiro,Realizado,,,,
+510,2025-10-04,2025-10-01,1,16,Recarga cartão de transporte,-108.36,Débito,Realizado,,,,
+511,2025-10-04,2025-10-01,3,25,Material de hobby,-50.43,Cartão de Crédito,Realizado,,,,
+512,2025-10-05,2025-10-01,5,13,Hortifruti,-13.89,Dinheiro,Realizado,,,,
+513,2025-10-06,2025-10-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+514,2025-10-06,2025-10-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0037
+515,2025-10-06,2025-10-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0037
+516,2025-10-06,2025-10-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0038
+517,2025-10-06,2025-10-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0038
+518,2025-10-06,2025-10-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0039
+519,2025-10-06,2025-10-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0039
+520,2025-10-06,2025-10-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0040
+521,2025-10-06,2025-10-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0040
+522,2025-10-06,2025-10-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0041
+523,2025-10-06,2025-10-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0041
+524,2025-10-07,2025-10-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+525,2025-10-08,2025-10-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+526,2025-10-08,2025-10-01,3,17,CORRIDA APP TRANSP,-18.19,Cartão de Crédito,Realizado,,,,
+527,2025-10-09,2025-10-01,5,13,Padaria,-16.04,Dinheiro,Realizado,,,,
+528,2025-10-10,2025-10-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+529,2025-10-10,2025-10-01,1,12,Supermercado Bairro,-103.53,Débito,Realizado,,,,
+530,2025-10-10,2025-10-01,3,18,Farmácia,-43.79,Cartão de Crédito,Realizado,,,,
+531,2025-10-10,2025-10-01,4,30,Liquidificador (2/6),-60.00,Cartão de Crédito,Realizado,2,6,PC-003,
+532,2025-10-10,2025-10-01,1,31,Pagamento de fatura Cartão A (09/2025),-1237.91,Boleto,Realizado,,,,TR-0143
+533,2025-10-10,2025-10-01,3,31,Pagamento de fatura Cartão A (09/2025),1237.91,Boleto,Realizado,,,,TR-0143
+534,2025-10-12,2025-10-01,3,15,Lanchonete,-93.15,Cartão de Crédito,Realizado,,,,
+535,2025-10-13,2025-10-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+536,2025-10-13,2025-10-01,5,13,Feira livre,-14.12,Dinheiro,Realizado,,,,
+537,2025-10-13,2025-10-01,1,14,DELIVERY APP*PEDIDO,-91.76,PIX,Realizado,,,,
+538,2025-10-13,2025-10-01,1,31,Pagamento de fatura Cartão B (09/2025),-201.90,Boleto,Realizado,,,,TR-0166
+539,2025-10-13,2025-10-01,4,31,Pagamento de fatura Cartão B (09/2025),201.90,Boleto,Realizado,,,,TR-0166
+540,2025-10-14,2025-10-01,1,12,SUPERMERC BAIRRO,-198.63,Débito,Realizado,,,,
+541,2025-10-15,2025-09-01,1,7,Conta de energia,-92.18,Boleto,Realizado,,,,
+542,2025-10-15,2025-10-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+543,2025-10-15,2025-10-01,1,12,SUPERMERC BAIRRO,-109.86,Débito,Realizado,,,,
+544,2025-10-16,2025-10-01,3,14,DELIVERY APP*PEDIDO,-43.89,Cartão de Crédito,Realizado,,,,
+545,2025-10-18,2025-10-01,3,14,DELIVERY APP*PEDIDO,-59.43,Cartão de Crédito,Realizado,,,,
+546,2025-10-18,2025-10-01,3,17,CORRIDA APP TRANSP,-26.44,Cartão de Crédito,Realizado,,,,
+547,2025-10-18,2025-10-01,1,26,Salão de beleza,-33.73,PIX,Realizado,,,,
+548,2025-10-20,2025-09-01,1,8,Conta de água,-67.74,Boleto,Realizado,,,,
+549,2025-10-20,2025-10-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+550,2025-10-20,2025-10-01,3,27,Tênis esportivo (5/5),-60.00,Cartão de Crédito,Realizado,5,5,PC-002,
+551,2025-10-22,2025-10-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+552,2025-10-22,2025-10-01,3,17,Estorno - corrida cobrada em duplicidade,14.50,Cartão de Crédito,Realizado,,,,
+553,2025-10-23,2025-10-01,1,12,Supermercado Bairro,-92.44,Débito,Realizado,,,,
+554,2025-10-23,2025-10-01,5,13,Padaria,-26.87,Dinheiro,Realizado,,,,
+555,2025-10-24,2025-10-01,3,12,Hipermercado Centro,-142.08,Cartão de Crédito,Realizado,,,,
+556,2025-10-27,2025-10-01,3,18,Farmácia,-23.13,Cartão de Crédito,Realizado,,,,
+557,2025-10-27,2025-10-01,1,26,Barbearia,-30.43,PIX,Realizado,,,,
+558,2025-10-29,2025-10-01,5,13,Padaria,-13.13,Dinheiro,Realizado,,,,
+559,2025-10-30,2025-10-01,3,17,App de transporte - corrida,-35.25,Cartão de Crédito,Realizado,,,,
+560,2025-10-30,2025-10-01,3,24,Show / teatro,-86.84,Cartão de Crédito,Realizado,,,,
+561,2025-10-31,2025-10-01,3,12,Hipermercado Centro,-72.49,Cartão de Crédito,Realizado,,,,
+562,2025-10-31,2025-10-01,1,16,Recarga cartão de transporte,-72.30,Débito,Realizado,,,,
+563,2025-11-01,2025-11-01,3,18,Farmácia,-28.55,Cartão de Crédito,Realizado,,,,
+564,2025-11-01,2025-11-01,1,34,Saque em espécie,-210.00,Transferência,Realizado,,,,TR-0122
+565,2025-11-01,2025-11-01,5,34,Saque em espécie,210.00,Transferência,Realizado,,,,TR-0122
+566,2025-11-02,2025-11-01,1,12,Supermercado Bairro,-162.51,Débito,Realizado,,,,
+567,2025-11-02,2025-11-01,1,24,Show / teatro,-94.00,PIX,Realizado,,,,
+568,2025-11-03,2025-11-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+569,2025-11-03,2025-11-01,5,26,Barbearia,-67.99,Dinheiro,Realizado,,,,
+570,2025-11-04,2025-11-01,4,25,Material de hobby,-22.23,Cartão de Crédito,Realizado,,,,
+571,2025-11-05,2025-11-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+572,2025-11-05,2025-11-01,1,16,Recarga cartão de transporte,-75.03,Débito,Realizado,,,,
+573,2025-11-06,2025-11-01,3,14,Delivery App - Pedido,-41.07,Cartão de Crédito,Realizado,,,,
+574,2025-11-06,2025-11-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0042
+575,2025-11-06,2025-11-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0042
+576,2025-11-06,2025-11-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0043
+577,2025-11-06,2025-11-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0043
+578,2025-11-06,2025-11-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0044
+579,2025-11-06,2025-11-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0044
+580,2025-11-06,2025-11-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0045
+581,2025-11-06,2025-11-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0045
+582,2025-11-06,2025-11-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0046
+583,2025-11-06,2025-11-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0046
+584,2025-11-07,2025-11-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+585,2025-11-07,2025-11-01,5,13,Feira livre,-21.44,Dinheiro,Realizado,,,,
+586,2025-11-07,2025-11-01,3,25,Livro,-28.82,Cartão de Crédito,Realizado,,,,
+587,2025-11-08,2025-11-01,3,12,SUPERMERC BAIRRO,-174.13,Cartão de Crédito,Realizado,,,,
+588,2025-11-08,2025-11-01,5,13,Hortifruti,-17.21,Dinheiro,Realizado,,,,
+589,2025-11-08,2025-11-01,1,14,DELIVERY APP*PEDIDO,-43.69,PIX,Realizado,,,,
+590,2025-11-09,2025-11-01,1,12,Supermercado Bairro,-141.60,Débito,Realizado,,,,
+591,2025-11-09,2025-11-01,3,14,Delivery App - Pedido,-40.47,Cartão de Crédito,Realizado,,,,
+592,2025-11-09,2025-11-01,3,14,Delivery de comida,-27.19,Cartão de Crédito,Realizado,,,,
+593,2025-11-09,2025-11-01,3,17,App de transporte - corrida,-16.62,Cartão de Crédito,Realizado,,,,
+594,2025-11-09,2025-11-01,3,17,CORRIDA APP TRANSP,-15.18,Cartão de Crédito,Realizado,,,,
+595,2025-11-10,2025-11-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+596,2025-11-10,2025-11-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+597,2025-11-10,2025-11-01,1,14,Delivery de comida,-18.83,PIX,Realizado,,,,
+598,2025-11-10,2025-11-01,3,17,App de transporte - corrida,-10.80,Cartão de Crédito,Realizado,,,,
+599,2025-11-10,2025-11-01,4,30,Liquidificador (3/6),-60.00,Cartão de Crédito,Realizado,3,6,PC-003,
+600,2025-11-10,2025-11-01,1,31,Pagamento de fatura Cartão A (10/2025),-885.61,Boleto,Realizado,,,,TR-0144
+601,2025-11-10,2025-11-01,3,31,Pagamento de fatura Cartão A (10/2025),885.61,Boleto,Realizado,,,,TR-0144
+602,2025-11-11,2025-11-01,5,13,Feira livre,-10.83,Dinheiro,Realizado,,,,
+603,2025-11-11,2025-11-01,3,17,CORRIDA APP TRANSP,-17.49,Cartão de Crédito,Realizado,,,,
+604,2025-11-12,2025-11-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+605,2025-11-12,2025-11-01,1,31,Pagamento de fatura Cartão B (10/2025),-201.90,Boleto,Realizado,,,,TR-0167
+606,2025-11-12,2025-11-01,4,31,Pagamento de fatura Cartão B (10/2025),201.90,Boleto,Realizado,,,,TR-0167
+607,2025-11-14,2025-11-01,1,12,Hipermercado Centro,-127.10,Débito,Realizado,,,,
+608,2025-11-14,2025-11-01,5,13,Feira livre,-18.47,Dinheiro,Realizado,,,,
+609,2025-11-15,2025-11-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+610,2025-11-15,2025-11-01,1,14,DELIVERY APP*PEDIDO,-45.28,PIX,Realizado,,,,
+611,2025-11-17,2025-10-01,1,7,Conta de energia,-103.61,Boleto,Realizado,,,,
+612,2025-11-17,2025-11-01,3,17,App de transporte - corrida,-19.34,Cartão de Crédito,Realizado,,,,
+613,2025-11-17,2025-11-01,3,27,Compra Black Friday - roupas,-162.07,Cartão de Crédito,Realizado,,,,
+614,2025-11-18,2025-10-01,1,8,Conta de água,-57.88,Boleto,Realizado,,,,
+615,2025-11-18,2025-11-01,1,18,Farmácia,-37.72,Débito,Realizado,,,,
+616,2025-11-19,2025-11-01,5,13,Feira livre,-22.47,Dinheiro,Realizado,,,,
+617,2025-11-20,2025-11-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+618,2025-11-22,2025-11-01,1,9,Botijão de gás,-109.28,PIX,Realizado,,,,
+619,2025-11-22,2025-11-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+620,2025-11-23,2025-11-01,3,12,Mercado Central,-158.04,Cartão de Crédito,Realizado,,,,
+621,2025-11-24,2025-11-01,4,30,Monitor (Black Friday) (1/10),-60.00,Cartão de Crédito,Realizado,1,10,PC-004,
+622,2025-11-25,2025-11-01,1,16,Recarga cartão de transporte,-125.96,Débito,Realizado,,,,
+623,2025-11-27,2025-11-01,5,13,Hortifruti,-27.10,Dinheiro,Realizado,,,,
+624,2025-11-28,2025-11-01,3,12,Hipermercado Centro,-128.73,Cartão de Crédito,Realizado,,,,
+625,2025-11-28,2025-11-01,1,2,13º salário - parcela,2000.00,Transferência,Realizado,,,,
+626,2025-11-29,2025-11-01,5,13,Padaria,-15.19,Dinheiro,Realizado,,,,
+627,2025-11-29,2025-11-01,3,15,Lanchonete,-115.39,Cartão de Crédito,Realizado,,,,
+628,2025-12-01,2025-12-01,1,12,SUPERMERC BAIRRO,-191.71,Débito,Realizado,,,,
+629,2025-12-01,2025-12-01,3,12,Mercado Central,-181.57,Cartão de Crédito,Realizado,,,,
+630,2025-12-01,2025-12-01,1,34,Saque em espécie,-160.00,Transferência,Realizado,,,,TR-0123
+631,2025-12-01,2025-12-01,5,34,Saque em espécie,160.00,Transferência,Realizado,,,,TR-0123
+632,2025-12-02,2025-12-01,3,12,Supermercado Bairro,-125.45,Cartão de Crédito,Realizado,,,,
+633,2025-12-02,2025-12-01,3,25,Material de hobby,-60.10,Cartão de Crédito,Realizado,,,,
+634,2025-12-03,2025-12-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+635,2025-12-04,2025-12-01,5,13,Padaria,-38.14,Dinheiro,Realizado,,,,
+636,2025-12-04,2025-12-01,3,14,DELIVERY APP*PEDIDO,-72.09,Cartão de Crédito,Realizado,,,,
+637,2025-12-04,2025-12-01,3,14,Delivery App - Pedido,-81.54,Cartão de Crédito,Realizado,,,,
+638,2025-12-04,2025-12-01,1,19,Exames laboratoriais,-234.70,PIX,Realizado,,,,
+639,2025-12-05,2025-12-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+640,2025-12-05,2025-12-01,1,24,Ingresso de evento,-48.10,PIX,Realizado,,,,
+641,2025-12-06,2025-12-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0047
+642,2025-12-06,2025-12-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0047
+643,2025-12-06,2025-12-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0048
+644,2025-12-06,2025-12-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0048
+645,2025-12-06,2025-12-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0049
+646,2025-12-06,2025-12-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0049
+647,2025-12-06,2025-12-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0050
+648,2025-12-06,2025-12-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0050
+649,2025-12-06,2025-12-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0051
+650,2025-12-06,2025-12-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0051
+651,2025-12-07,2025-12-01,3,20,Mensalidade da academia,-90.00,Cartão de Crédito,Realizado,,,,
+652,2025-12-07,2025-12-01,3,12,Hipermercado Centro,-119.86,Cartão de Crédito,Realizado,,,,
+653,2025-12-07,2025-12-01,3,17,CORRIDA APP TRANSP,-28.05,Cartão de Crédito,Realizado,,,,
+654,2025-12-08,2025-12-01,1,5,Aluguel do apartamento,-1100.00,Boleto,Realizado,,,,
+655,2025-12-08,2025-12-01,1,16,Recarga cartão de transporte,-125.46,Débito,Realizado,,,,
+656,2025-12-08,2025-12-01,3,24,Ingresso de evento,-48.14,Cartão de Crédito,Realizado,,,,
+657,2025-12-10,2025-12-01,1,6,Taxa de condomínio,-250.00,Boleto,Realizado,,,,
+658,2025-12-10,2025-12-01,4,30,Liquidificador (4/6),-60.00,Cartão de Crédito,Realizado,4,6,PC-003,
+659,2025-12-10,2025-12-01,1,31,Pagamento de fatura Cartão A (11/2025),-1128.89,Boleto,Realizado,,,,TR-0145
+660,2025-12-10,2025-12-01,3,31,Pagamento de fatura Cartão A (11/2025),1128.89,Boleto,Realizado,,,,TR-0145
+661,2025-12-11,2025-12-01,3,12,Mercado Central,-156.90,Cartão de Crédito,Realizado,,,,
+662,2025-12-12,2025-12-01,1,10,Internet residencial,-100.00,Débito automático,Realizado,,,,
+663,2025-12-12,2025-12-01,1,31,Pagamento de fatura Cartão B (11/2025),-284.13,Boleto,Realizado,,,,TR-0168
+664,2025-12-12,2025-12-01,4,31,Pagamento de fatura Cartão B (11/2025),284.13,Boleto,Realizado,,,,TR-0168
+665,2025-12-15,2025-11-01,1,7,Conta de energia,-104.69,Boleto,Realizado,,,,
+666,2025-12-15,2025-12-01,4,22,Assinatura streaming de vídeo,-40.00,Cartão de Crédito,Realizado,,,,
+667,2025-12-16,2025-12-01,3,15,Restaurante,-47.50,Cartão de Crédito,Realizado,,,,
+668,2025-12-16,2025-12-01,1,15,Lanchonete,-37.89,Débito,Realizado,,,,
+669,2025-12-18,2025-11-01,1,8,Conta de água,-59.16,Boleto,Realizado,,,,
+670,2025-12-18,2025-12-01,3,15,Lanchonete,-20.27,Cartão de Crédito,Realizado,,,,
+671,2025-12-18,2025-12-01,1,26,Barbearia,-70.25,PIX,Realizado,,,,
+672,2025-12-19,2025-12-01,3,28,Presente,-188.87,Cartão de Crédito,Realizado,,,,
+673,2025-12-19,2025-12-01,1,2,13º salário - parcela,2000.00,Transferência,Realizado,,,,
+674,2025-12-20,2025-12-01,3,11,Plano de celular,-55.00,Cartão de Crédito,Realizado,,,,
+675,2025-12-20,2025-12-01,3,18,Farmácia,-45.66,Cartão de Crédito,Realizado,,,,
+676,2025-12-21,2025-12-01,5,13,Hortifruti,-40.40,Dinheiro,Realizado,,,,
+677,2025-12-21,2025-12-01,5,13,Hortifruti,-26.94,Dinheiro,Realizado,,,,
+678,2025-12-22,2025-12-01,4,23,Assinatura streaming de música,-21.90,Cartão de Crédito,Realizado,,,,
+679,2025-12-24,2025-12-01,5,13,Hortifruti,-17.82,Dinheiro,Realizado,,,,
+680,2025-12-24,2025-12-01,1,18,Farmácia,-35.06,Débito,Realizado,,,,
+681,2025-12-24,2025-12-01,3,27,Camiseta e calça,-181.28,Cartão de Crédito,Realizado,,,,
+682,2025-12-24,2025-12-01,4,30,Monitor (Black Friday) (2/10),-60.00,Cartão de Crédito,Realizado,2,10,PC-004,
+683,2025-12-27,2025-12-01,3,17,App de transporte - corrida,-22.60,Cartão de Crédito,Realizado,,,,
+684,2025-12-27,2025-12-01,3,17,CORRIDA APP TRANSP,-25.90,Cartão de Crédito,Realizado,,,,
+685,2025-12-28,2025-12-01,3,14,Delivery App - Pedido,-90.99,Cartão de Crédito,Realizado,,,,
+686,2025-12-29,2025-12-01,1,12,Hipermercado Centro,-143.52,Débito,Realizado,,,,
+687,2025-12-29,2025-12-01,5,13,Feira livre,-21.02,Dinheiro,Realizado,,,,
+688,2025-12-29,2025-12-01,5,13,Feira livre,-15.01,Dinheiro,Realizado,,,,
+689,2025-12-29,2025-12-01,1,16,Recarga cartão de transporte,-129.72,Débito,Realizado,,,,
+690,2026-01-01,2026-01-01,1,15,Restaurante,-90.18,Débito,Realizado,,,,
+691,2026-01-01,2026-01-01,3,17,App de transporte - corrida,-25.84,Cartão de Crédito,Realizado,,,,
+692,2026-01-01,2026-01-01,1,34,Saque em espécie,-250.00,Transferência,Realizado,,,,TR-0124
+693,2026-01-01,2026-01-01,5,34,Saque em espécie,250.00,Transferência,Realizado,,,,TR-0124
+694,2026-01-03,2026-01-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+695,2026-01-03,2026-01-01,5,13,Hortifruti,-13.19,Dinheiro,Realizado,,,,
+696,2026-01-04,2026-01-01,5,13,Hortifruti,-10.52,Dinheiro,Realizado,,,,
+697,2026-01-05,2026-01-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+698,2026-01-05,2026-01-01,3,12,SUPERMERC BAIRRO,-93.38,Cartão de Crédito,Realizado,,,,
+699,2026-01-05,2026-01-01,1,16,Recarga cartão de transporte,-76.24,Débito,Realizado,,,,
+700,2026-01-06,2026-01-01,1,12,Supermercado Bairro,-146.42,Débito,Realizado,,,,
+701,2026-01-06,2026-01-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0052
+702,2026-01-06,2026-01-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0052
+703,2026-01-06,2026-01-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0053
+704,2026-01-06,2026-01-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0053
+705,2026-01-06,2026-01-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0054
+706,2026-01-06,2026-01-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0054
+707,2026-01-06,2026-01-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0055
+708,2026-01-06,2026-01-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0055
+709,2026-01-06,2026-01-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0056
+710,2026-01-06,2026-01-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0056
+711,2026-01-07,2026-01-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+712,2026-01-07,2026-01-01,3,17,CORRIDA APP TRANSP,-18.10,Cartão de Crédito,Realizado,,,,
+713,2026-01-08,2026-01-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+714,2026-01-08,2026-01-01,5,13,Hortifruti,-17.81,Dinheiro,Realizado,,,,
+715,2026-01-09,2026-01-01,3,17,App de transporte - corrida,-13.49,Cartão de Crédito,Realizado,,,,
+716,2026-01-10,2026-01-01,3,25,Material de hobby,-28.58,Cartão de Crédito,Realizado,,,,
+717,2026-01-10,2026-01-01,1,29,Passagem de ônibus - ida e volta,-220.00,PIX,Realizado,,,,
+718,2026-01-10,2026-01-01,4,30,Liquidificador (5/6),-60.00,Cartão de Crédito,Realizado,5,6,PC-003,
+719,2026-01-11,2026-01-01,1,14,DELIVERY APP*PEDIDO,-36.14,PIX,Realizado,,,,
+720,2026-01-11,2026-01-01,4,25,Material de hobby,-19.93,Cartão de Crédito,Realizado,,,,
+721,2026-01-12,2026-01-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+722,2026-01-12,2026-01-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+723,2026-01-12,2026-01-01,1,31,Pagamento de fatura Cartão A (12/2025),-1641.77,Boleto,Realizado,,,,TR-0146
+724,2026-01-12,2026-01-01,3,31,Pagamento de fatura Cartão A (12/2025),1641.77,Boleto,Realizado,,,,TR-0146
+725,2026-01-12,2026-01-01,1,31,Pagamento de fatura Cartão B (12/2025),-261.90,Boleto,Realizado,,,,TR-0169
+726,2026-01-12,2026-01-01,4,31,Pagamento de fatura Cartão B (12/2025),261.90,Boleto,Realizado,,,,TR-0169
+727,2026-01-13,2026-01-01,3,14,Delivery App - Pedido,-54.40,Cartão de Crédito,Realizado,,,,
+728,2026-01-15,2025-12-01,1,7,Conta de energia,-135.59,Boleto,Realizado,,,,
+729,2026-01-15,2026-01-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+730,2026-01-15,2026-01-01,3,12,Supermercado Bairro,-174.23,Cartão de Crédito,Realizado,,,,
+731,2026-01-15,2026-01-01,5,26,Barbearia,-66.22,Dinheiro,Realizado,,,,
+732,2026-01-16,2026-01-01,3,29,Hospedagem (2 diárias),-280.00,Cartão de Crédito,Realizado,,,,
+733,2026-01-17,2026-01-01,3,29,Alimentação na viagem,-62.40,Cartão de Crédito,Realizado,,,,
+734,2026-01-18,2026-01-01,1,14,Delivery App - Pedido,-74.34,PIX,Realizado,,,,
+735,2026-01-18,2026-01-01,3,17,App de transporte - corrida,-17.81,Cartão de Crédito,Realizado,,,,
+736,2026-01-18,2026-01-01,5,29,Passeio turístico,-45.00,Dinheiro,Realizado,,,,
+737,2026-01-19,2025-12-01,1,8,Conta de água,-69.74,Boleto,Realizado,,,,
+738,2026-01-19,2026-01-01,1,12,Hipermercado Centro,-94.42,Débito,Realizado,,,,
+739,2026-01-19,2026-01-01,3,29,Alimentação na viagem,-88.10,Cartão de Crédito,Realizado,,,,
+740,2026-01-20,2026-01-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+741,2026-01-20,2026-01-01,3,14,Delivery de comida,-46.68,Cartão de Crédito,Realizado,,,,
+742,2026-01-22,2026-01-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+743,2026-01-22,2026-01-01,5,13,Padaria,-19.20,Dinheiro,Realizado,,,,
+744,2026-01-24,2026-01-01,4,30,Monitor (Black Friday) (3/10),-60.00,Cartão de Crédito,Realizado,3,10,PC-004,
+745,2026-01-26,2026-01-01,1,24,Show / teatro,-101.61,PIX,Realizado,,,,
+746,2026-01-26,2026-01-01,4,27,Roupas,-149.80,Cartão de Crédito,Realizado,,,,
+747,2026-01-27,2026-01-01,5,13,Padaria,-21.11,Dinheiro,Realizado,,,,
+748,2026-01-27,2026-01-01,1,16,Recarga cartão de transporte,-128.56,Débito,Realizado,,,,
+749,2026-01-29,2026-01-01,5,13,Feira livre,-22.58,Dinheiro,Realizado,,,,
+750,2026-01-29,2026-01-01,3,18,Farmácia,-70.48,Cartão de Crédito,Realizado,,,,
+751,2026-01-30,2026-01-01,5,13,Hortifruti,-10.26,Dinheiro,Realizado,,,,
+752,2026-01-30,2026-01-01,5,13,Feira livre,-14.71,Dinheiro,Realizado,,,,
+753,2026-01-31,2026-01-01,3,12,Mercado Central,-182.49,Cartão de Crédito,Realizado,,,,
+754,2026-02-01,2026-02-01,3,17,CORRIDA APP TRANSP,-11.73,Cartão de Crédito,Realizado,,,,
+755,2026-02-01,2026-02-01,3,17,App de transporte - corrida,-10.65,Cartão de Crédito,Realizado,,,,
+756,2026-02-01,2026-02-01,3,17,CORRIDA APP TRANSP,-8.35,Cartão de Crédito,Realizado,,,,
+757,2026-02-01,2026-02-01,1,34,Saque em espécie,-150.00,Transferência,Realizado,,,,TR-0125
+758,2026-02-01,2026-02-01,5,34,Saque em espécie,150.00,Transferência,Realizado,,,,TR-0125
+759,2026-02-02,2026-02-01,1,12,Mercado Central,-143.66,Débito,Realizado,,,,
+760,2026-02-03,2026-02-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+761,2026-02-03,2026-02-01,3,17,CORRIDA APP TRANSP,-16.27,Cartão de Crédito,Realizado,,,,
+762,2026-02-05,2026-02-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+763,2026-02-05,2026-02-01,5,13,Padaria,-14.65,Dinheiro,Realizado,,,,
+764,2026-02-06,2026-02-01,1,18,Farmácia,-30.05,Débito,Realizado,,,,
+765,2026-02-06,2026-02-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0057
+766,2026-02-06,2026-02-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0057
+767,2026-02-06,2026-02-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0058
+768,2026-02-06,2026-02-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0058
+769,2026-02-06,2026-02-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0059
+770,2026-02-06,2026-02-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0059
+771,2026-02-06,2026-02-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0060
+772,2026-02-06,2026-02-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0060
+773,2026-02-06,2026-02-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0061
+774,2026-02-06,2026-02-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0061
+775,2026-02-07,2026-02-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+776,2026-02-08,2026-02-01,1,15,Pizzaria,-81.56,Débito,Realizado,,,,
+777,2026-02-09,2026-02-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+778,2026-02-10,2026-02-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+779,2026-02-10,2026-02-01,3,14,Delivery de comida,-61.77,Cartão de Crédito,Realizado,,,,
+780,2026-02-10,2026-02-01,4,30,Liquidificador (6/6),-60.00,Cartão de Crédito,Realizado,6,6,PC-003,
+781,2026-02-10,2026-02-01,1,31,Pagamento de fatura Cartão A (01/2026),-1308.98,Boleto,Realizado,,,,TR-0147
+782,2026-02-10,2026-02-01,3,31,Pagamento de fatura Cartão A (01/2026),1308.98,Boleto,Realizado,,,,TR-0147
+783,2026-02-11,2026-02-01,5,13,Feira livre,-27.66,Dinheiro,Realizado,,,,
+784,2026-02-11,2026-02-01,5,13,Padaria,-25.11,Dinheiro,Realizado,,,,
+785,2026-02-11,2026-02-01,3,12,Estorno - item cobrado em duplicidade,22.30,Cartão de Crédito,Realizado,,,,
+786,2026-02-12,2026-02-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+787,2026-02-12,2026-02-01,3,12,Mercado Central,-195.12,Cartão de Crédito,Realizado,,,,
+788,2026-02-12,2026-02-01,1,14,Delivery App - Pedido,-46.01,PIX,Realizado,,,,
+789,2026-02-12,2026-02-01,1,26,Salão de beleza,-35.44,PIX,Realizado,,,,
+790,2026-02-12,2026-02-01,1,31,Pagamento de fatura Cartão B (01/2026),-437.63,Boleto,Realizado,,,,TR-0170
+791,2026-02-12,2026-02-01,4,31,Pagamento de fatura Cartão B (01/2026),437.63,Boleto,Realizado,,,,TR-0170
+792,2026-02-13,2026-02-01,1,16,Recarga cartão de transporte,-75.49,Débito,Realizado,,,,
+793,2026-02-14,2026-02-01,5,26,Barbearia,-25.53,Dinheiro,Realizado,,,,
+794,2026-02-14,2026-02-01,3,27,Roupas,-130.55,Cartão de Crédito,Realizado,,,,
+795,2026-02-15,2026-02-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+796,2026-02-15,2026-02-01,3,12,Supermercado Bairro,-73.02,Cartão de Crédito,Realizado,,,,
+797,2026-02-15,2026-02-01,5,13,Hortifruti,-22.26,Dinheiro,Realizado,,,,
+798,2026-02-15,2026-02-01,3,24,Ingresso de evento,-76.95,Cartão de Crédito,Realizado,,,,
+799,2026-02-16,2026-02-01,5,13,Padaria,-13.83,Dinheiro,Realizado,,,,
+800,2026-02-16,2026-02-01,3,17,App de transporte - corrida,-12.30,Cartão de Crédito,Realizado,,,,
+801,2026-02-16,2026-02-01,1,16,Recarga cartão de transporte,-111.62,Débito,Realizado,,,,
+802,2026-02-17,2026-02-01,3,14,Delivery de comida,-69.88,Cartão de Crédito,Realizado,,,,
+803,2026-02-17,2026-02-01,3,17,App de transporte - corrida,-12.22,Cartão de Crédito,Realizado,,,,
+804,2026-02-18,2026-01-01,1,7,Conta de energia,-115.89,Boleto,Realizado,,,,
+805,2026-02-18,2026-01-01,1,8,Conta de água,-63.52,Boleto,Realizado,,,,
+806,2026-02-18,2026-02-01,3,14,Delivery de comida,-25.04,Cartão de Crédito,Realizado,,,,
+807,2026-02-19,2026-02-01,3,12,Hipermercado Centro,-161.85,Cartão de Crédito,Realizado,,,,
+808,2026-02-19,2026-02-01,1,19,Consulta médica,-215.60,Débito,Realizado,,,,
+809,2026-02-20,2026-02-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+810,2026-02-21,2026-02-01,5,13,Feira livre,-20.49,Dinheiro,Realizado,,,,
+811,2026-02-22,2026-02-01,1,9,Botijão de gás,-110.59,PIX,Realizado,,,,
+812,2026-02-22,2026-02-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+813,2026-02-23,2026-02-01,3,12,SUPERMERC BAIRRO,-113.84,Cartão de Crédito,Realizado,,,,
+814,2026-02-24,2026-02-01,4,30,Monitor (Black Friday) (4/10),-60.00,Cartão de Crédito,Realizado,4,10,PC-004,
+815,2026-02-26,2026-02-01,1,18,Farmácia,-31.79,Débito,Realizado,,,,
+816,2026-02-28,2026-02-01,3,25,Material de hobby,-46.22,Cartão de Crédito,Realizado,,,,
+817,2026-03-01,2026-03-01,3,14,Delivery App - Pedido,-75.52,Cartão de Crédito,Realizado,,,,
+818,2026-03-01,2026-03-01,3,17,App de transporte - corrida,-16.49,Cartão de Crédito,Realizado,,,,
+819,2026-03-01,2026-03-01,1,34,Saque em espécie,-120.00,Transferência,Realizado,,,,TR-0126
+820,2026-03-01,2026-03-01,5,34,Saque em espécie,120.00,Transferência,Realizado,,,,TR-0126
+821,2026-03-03,2026-03-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+822,2026-03-03,2026-03-01,5,13,Hortifruti,-22.49,Dinheiro,Realizado,,,,
+823,2026-03-05,2026-03-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+824,2026-03-06,2026-03-01,3,12,Supermercado Bairro,-163.90,Cartão de Crédito,Realizado,,,,
+825,2026-03-06,2026-03-01,3,12,Mercado Central,-192.52,Cartão de Crédito,Realizado,,,,
+826,2026-03-06,2026-03-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0062
+827,2026-03-06,2026-03-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0062
+828,2026-03-06,2026-03-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0063
+829,2026-03-06,2026-03-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0063
+830,2026-03-06,2026-03-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0064
+831,2026-03-06,2026-03-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0064
+832,2026-03-06,2026-03-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0065
+833,2026-03-06,2026-03-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0065
+834,2026-03-06,2026-03-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0066
+835,2026-03-06,2026-03-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0066
+836,2026-03-07,2026-03-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+837,2026-03-08,2026-03-01,3,14,Delivery App - Pedido,-50.35,Cartão de Crédito,Realizado,,,,
+838,2026-03-08,2026-03-01,3,30,Cadeira de escritório (1/6),-60.00,Cartão de Crédito,Realizado,1,6,PC-005,
+839,2026-03-09,2026-03-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+840,2026-03-10,2026-03-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+841,2026-03-10,2026-03-01,4,25,Jogo digital,-45.24,Cartão de Crédito,Realizado,,,,
+842,2026-03-10,2026-03-01,1,31,Pagamento de fatura Cartão A (02/2026),-1156.46,Boleto,Realizado,,,,TR-0148
+843,2026-03-10,2026-03-01,3,31,Pagamento de fatura Cartão A (02/2026),1156.46,Boleto,Realizado,,,,TR-0148
+844,2026-03-11,2026-03-01,5,13,Feira livre,-15.00,Dinheiro,Realizado,,,,
+845,2026-03-12,2026-03-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+846,2026-03-12,2026-03-01,3,12,Supermercado Bairro,-103.34,Cartão de Crédito,Realizado,,,,
+847,2026-03-12,2026-03-01,5,13,Hortifruti,-9.66,Dinheiro,Realizado,,,,
+848,2026-03-12,2026-03-01,1,14,DELIVERY APP*PEDIDO,-88.00,PIX,Realizado,,,,
+849,2026-03-12,2026-03-01,1,16,Recarga cartão de transporte,-104.29,Débito,Realizado,,,,
+850,2026-03-12,2026-03-01,1,31,Pagamento de fatura Cartão B (02/2026),-267.90,Boleto,Realizado,,,,TR-0171
+851,2026-03-12,2026-03-01,4,31,Pagamento de fatura Cartão B (02/2026),267.90,Boleto,Realizado,,,,TR-0171
+852,2026-03-13,2026-03-01,5,13,Hortifruti,-14.72,Dinheiro,Realizado,,,,
+853,2026-03-13,2026-03-01,5,13,Hortifruti,-11.96,Dinheiro,Realizado,,,,
+854,2026-03-14,2026-03-01,3,17,App de transporte - corrida,-21.06,Cartão de Crédito,Realizado,,,,
+855,2026-03-15,2026-03-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+856,2026-03-16,2026-02-01,1,7,Conta de energia,-108.15,Boleto,Realizado,,,,
+857,2026-03-18,2026-02-01,1,8,Conta de água,-68.29,Boleto,Realizado,,,,
+858,2026-03-18,2026-03-01,1,15,Pizzaria,-99.13,Débito,Realizado,,,,
+859,2026-03-18,2026-03-01,1,24,Show / teatro,-80.23,PIX,Realizado,,,,
+860,2026-03-19,2026-03-01,3,17,CORRIDA APP TRANSP,-19.90,Cartão de Crédito,Realizado,,,,
+861,2026-03-20,2026-03-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+862,2026-03-21,2026-03-01,1,26,Barbearia,-67.28,PIX,Realizado,,,,
+863,2026-03-22,2026-03-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+864,2026-03-22,2026-03-01,1,12,SUPERMERC BAIRRO,-196.73,Débito,Realizado,,,,
+865,2026-03-22,2026-03-01,1,16,Recarga cartão de transporte,-70.95,Débito,Realizado,,,,
+866,2026-03-24,2026-03-01,4,30,Monitor (Black Friday) (5/10),-60.00,Cartão de Crédito,Realizado,5,10,PC-004,
+867,2026-03-25,2026-03-01,1,12,Mercado Central,-100.66,Débito,Realizado,,,,
+868,2026-03-25,2026-03-01,5,13,Feira livre,-15.14,Dinheiro,Realizado,,,,
+869,2026-03-28,2026-03-01,1,18,Farmácia,-61.61,Débito,Realizado,,,,
+870,2026-03-29,2026-03-01,5,13,Padaria,-15.22,Dinheiro,Realizado,,,,
+871,2026-03-30,2026-03-01,5,13,Hortifruti,-13.68,Dinheiro,Realizado,,,,
+872,2026-03-31,2026-03-01,3,17,CORRIDA APP TRANSP,-19.13,Cartão de Crédito,Realizado,,,,
+873,2026-04-01,2026-04-01,1,34,Saque em espécie,-140.00,Transferência,Realizado,,,,TR-0127
+874,2026-04-01,2026-04-01,5,34,Saque em espécie,140.00,Transferência,Realizado,,,,TR-0127
+875,2026-04-03,2026-04-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+876,2026-04-03,2026-04-01,1,26,Barbearia,-29.60,PIX,Realizado,,,,
+877,2026-04-04,2026-04-01,5,13,Padaria,-41.33,Dinheiro,Realizado,,,,
+878,2026-04-04,2026-04-01,3,17,CORRIDA APP TRANSP,-8.92,Cartão de Crédito,Realizado,,,,
+879,2026-04-04,2026-04-01,1,16,Recarga cartão de transporte,-102.92,Débito,Realizado,,,,
+880,2026-04-06,2026-04-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+881,2026-04-06,2026-04-01,1,12,Mercado Central,-171.97,Débito,Realizado,,,,
+882,2026-04-06,2026-04-01,1,18,Farmácia,-67.21,Débito,Realizado,,,,
+883,2026-04-06,2026-04-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0067
+884,2026-04-06,2026-04-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0067
+885,2026-04-06,2026-04-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0068
+886,2026-04-06,2026-04-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0068
+887,2026-04-06,2026-04-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0069
+888,2026-04-06,2026-04-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0069
+889,2026-04-06,2026-04-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0070
+890,2026-04-06,2026-04-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0070
+891,2026-04-06,2026-04-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0071
+892,2026-04-06,2026-04-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0071
+893,2026-04-07,2026-04-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+894,2026-04-08,2026-04-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+895,2026-04-08,2026-04-01,3,17,CORRIDA APP TRANSP,-5.72,Cartão de Crédito,Realizado,,,,
+896,2026-04-08,2026-04-01,3,30,Cadeira de escritório (2/6),-60.00,Cartão de Crédito,Realizado,2,6,PC-005,
+897,2026-04-09,2026-04-01,3,14,Delivery App - Pedido,-43.79,Cartão de Crédito,Realizado,,,,
+898,2026-04-10,2026-04-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+899,2026-04-10,2026-04-01,1,31,Pagamento de fatura Cartão A (03/2026),-875.21,Boleto,Realizado,,,,TR-0149
+900,2026-04-10,2026-04-01,3,31,Pagamento de fatura Cartão A (03/2026),875.21,Boleto,Realizado,,,,TR-0149
+901,2026-04-11,2026-04-01,3,17,CORRIDA APP TRANSP,-16.13,Cartão de Crédito,Realizado,,,,
+902,2026-04-12,2026-04-01,1,16,Recarga cartão de transporte,-83.94,Débito,Realizado,,,,
+903,2026-04-13,2026-04-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+904,2026-04-13,2026-04-01,1,31,Pagamento de fatura Cartão B (03/2026),-253.14,Boleto,Realizado,,,,TR-0172
+905,2026-04-13,2026-04-01,4,31,Pagamento de fatura Cartão B (03/2026),253.14,Boleto,Realizado,,,,TR-0172
+906,2026-04-15,2026-03-01,1,7,Conta de energia,-88.64,Boleto,Realizado,,,,
+907,2026-04-15,2026-04-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+908,2026-04-15,2026-04-01,5,13,Hortifruti,-19.08,Dinheiro,Realizado,,,,
+909,2026-04-15,2026-04-01,3,14,DELIVERY APP*PEDIDO,-87.90,Cartão de Crédito,Realizado,,,,
+910,2026-04-16,2026-04-01,1,14,DELIVERY APP*PEDIDO,-57.54,PIX,Realizado,,,,
+911,2026-04-17,2026-04-01,3,12,Mercado Central,-194.63,Cartão de Crédito,Realizado,,,,
+912,2026-04-17,2026-04-01,1,15,Pizzaria,-92.64,Débito,Realizado,,,,
+913,2026-04-17,2026-04-01,1,26,Barbearia,-30.60,PIX,Realizado,,,,
+914,2026-04-18,2026-04-01,1,24,Ingresso de evento,-83.78,PIX,Realizado,,,,
+915,2026-04-19,2026-04-01,3,17,CORRIDA APP TRANSP,-11.96,Cartão de Crédito,Realizado,,,,
+916,2026-04-20,2026-03-01,1,8,Conta de água,-62.03,Boleto,Realizado,,,,
+917,2026-04-20,2026-04-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+918,2026-04-20,2026-04-01,5,13,Hortifruti,-24.99,Dinheiro,Realizado,,,,
+919,2026-04-21,2026-04-01,5,13,Hortifruti,-13.81,Dinheiro,Realizado,,,,
+920,2026-04-22,2026-04-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+921,2026-04-22,2026-04-01,3,25,Material de hobby,-46.31,Cartão de Crédito,Realizado,,,,
+922,2026-04-24,2026-04-01,3,12,Hipermercado Centro,-119.44,Cartão de Crédito,Realizado,,,,
+923,2026-04-24,2026-04-01,1,12,SUPERMERC BAIRRO,-77.31,Débito,Realizado,,,,
+924,2026-04-24,2026-04-01,3,17,CORRIDA APP TRANSP,-15.76,Cartão de Crédito,Realizado,,,,
+925,2026-04-24,2026-04-01,4,30,Monitor (Black Friday) (6/10),-60.00,Cartão de Crédito,Realizado,6,10,PC-004,
+926,2026-04-25,2026-04-01,3,12,Hipermercado Centro,-238.70,Cartão de Crédito,Realizado,,,,
+927,2026-04-27,2026-04-01,5,13,Feira livre,-35.89,Dinheiro,Realizado,,,,
+928,2026-04-30,2026-04-01,3,17,CORRIDA APP TRANSP,-14.68,Cartão de Crédito,Realizado,,,,
+929,2026-05-01,2026-05-01,1,34,Saque em espécie,-150.00,Transferência,Realizado,,,,TR-0128
+930,2026-05-01,2026-05-01,5,34,Saque em espécie,150.00,Transferência,Realizado,,,,TR-0128
+931,2026-05-03,2026-05-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+932,2026-05-03,2026-05-01,5,13,Feira livre,-23.77,Dinheiro,Realizado,,,,
+933,2026-05-03,2026-05-01,3,14,DELIVERY APP*PEDIDO,-47.51,Cartão de Crédito,Realizado,,,,
+934,2026-05-03,2026-05-01,3,17,App de transporte - corrida,-21.11,Cartão de Crédito,Realizado,,,,
+935,2026-05-04,2026-05-01,3,24,Ingresso de evento,-50.10,Cartão de Crédito,Realizado,,,,
+936,2026-05-04,2026-05-01,3,25,Livro,-50.92,Cartão de Crédito,Realizado,,,,
+937,2026-05-05,2026-05-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+938,2026-05-05,2026-05-01,1,28,Presente de aniversário,-70.32,PIX,Realizado,,,,
+939,2026-05-06,2026-05-01,3,12,Mercado Central,-138.90,Cartão de Crédito,Realizado,,,,
+940,2026-05-06,2026-05-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0072
+941,2026-05-06,2026-05-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0072
+942,2026-05-06,2026-05-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0073
+943,2026-05-06,2026-05-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0073
+944,2026-05-06,2026-05-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0074
+945,2026-05-06,2026-05-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0074
+946,2026-05-06,2026-05-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0075
+947,2026-05-06,2026-05-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0075
+948,2026-05-06,2026-05-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0076
+949,2026-05-06,2026-05-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0076
+950,2026-05-07,2026-05-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+951,2026-05-07,2026-05-01,3,12,Supermercado Bairro,-78.28,Cartão de Crédito,Realizado,,,,
+952,2026-05-07,2026-05-01,1,14,Delivery de comida,-17.45,PIX,Realizado,,,,
+953,2026-05-07,2026-05-01,1,24,Ingresso de evento,-47.24,PIX,Realizado,,,,
+954,2026-05-08,2026-05-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+955,2026-05-08,2026-05-01,5,13,Padaria,-23.44,Dinheiro,Realizado,,,,
+956,2026-05-08,2026-05-01,5,13,Feira livre,-12.56,Dinheiro,Realizado,,,,
+957,2026-05-08,2026-05-01,1,16,Recarga cartão de transporte,-94.50,Débito,Realizado,,,,
+958,2026-05-08,2026-05-01,3,30,Cadeira de escritório (3/6),-60.00,Cartão de Crédito,Realizado,3,6,PC-005,
+959,2026-05-09,2026-05-01,1,14,DELIVERY APP*PEDIDO,-37.41,PIX,Realizado,,,,
+960,2026-05-09,2026-05-01,3,17,CORRIDA APP TRANSP,-21.38,Cartão de Crédito,Realizado,,,,
+961,2026-05-09,2026-05-01,1,18,Reembolso de compra,45.00,PIX,Realizado,,,,
+962,2026-05-10,2026-05-01,1,12,SUPERMERC BAIRRO,-134.31,Débito,Realizado,,,,
+963,2026-05-11,2026-05-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+964,2026-05-11,2026-05-01,3,15,Pizzaria,-108.80,Cartão de Crédito,Realizado,,,,
+965,2026-05-11,2026-05-01,5,26,Barbearia,-26.99,Dinheiro,Realizado,,,,
+966,2026-05-11,2026-05-01,1,31,Pagamento de fatura Cartão A (04/2026),-1016.94,Boleto,Realizado,,,,TR-0150
+967,2026-05-11,2026-05-01,3,31,Pagamento de fatura Cartão A (04/2026),1016.94,Boleto,Realizado,,,,TR-0150
+968,2026-05-12,2026-05-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+969,2026-05-12,2026-05-01,1,31,Pagamento de fatura Cartão B (04/2026),-207.90,Boleto,Realizado,,,,TR-0173
+970,2026-05-12,2026-05-01,4,31,Pagamento de fatura Cartão B (04/2026),207.90,Boleto,Realizado,,,,TR-0173
+971,2026-05-15,2026-04-01,1,7,Conta de energia,-95.70,Boleto,Realizado,,,,
+972,2026-05-15,2026-05-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+973,2026-05-15,2026-05-01,3,17,App de transporte - corrida,-14.78,Cartão de Crédito,Realizado,,,,
+974,2026-05-16,2026-05-01,3,17,App de transporte - corrida,-11.07,Cartão de Crédito,Realizado,,,,
+975,2026-05-16,2026-05-01,3,27,Roupas,-67.46,Cartão de Crédito,Realizado,,,,
+976,2026-05-17,2026-05-01,5,13,Feira livre,-11.49,Dinheiro,Realizado,,,,
+977,2026-05-17,2026-05-01,1,14,Delivery App - Pedido,-51.62,PIX,Realizado,,,,
+978,2026-05-17,2026-05-01,1,18,Farmácia,-23.57,Débito,Realizado,,,,
+979,2026-05-18,2026-04-01,1,8,Conta de água,-61.64,Boleto,Realizado,,,,
+980,2026-05-18,2026-05-01,3,12,Hipermercado Centro,-145.45,Cartão de Crédito,Realizado,,,,
+981,2026-05-19,2026-05-01,3,18,Farmácia,-39.21,Cartão de Crédito,Realizado,,,,
+982,2026-05-20,2026-05-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+983,2026-05-20,2026-05-01,5,13,Padaria,-15.99,Dinheiro,Realizado,,,,
+984,2026-05-22,2026-05-01,1,9,Botijão de gás,-111.93,PIX,Realizado,,,,
+985,2026-05-22,2026-05-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+986,2026-05-24,2026-05-01,1,12,Hipermercado Centro,-158.71,Débito,Realizado,,,,
+987,2026-05-24,2026-05-01,1,14,DELIVERY APP*PEDIDO,-37.21,PIX,Realizado,,,,
+988,2026-05-24,2026-05-01,4,30,Monitor (Black Friday) (7/10),-60.00,Cartão de Crédito,Realizado,7,10,PC-004,
+989,2026-05-26,2026-05-01,1,26,Barbearia,-33.33,PIX,Realizado,,,,
+990,2026-05-27,2026-05-01,5,13,Feira livre,-19.17,Dinheiro,Realizado,,,,
+991,2026-05-28,2026-05-01,5,13,Padaria,-16.58,Dinheiro,Realizado,,,,
+992,2026-05-29,2026-05-01,1,16,Recarga cartão de transporte,-97.48,Débito,Realizado,,,,
+993,2026-06-01,2026-06-01,1,34,Saque em espécie,-140.00,Transferência,Realizado,,,,TR-0129
+994,2026-06-01,2026-06-01,5,34,Saque em espécie,140.00,Transferência,Realizado,,,,TR-0129
+995,2026-06-03,2026-06-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+996,2026-06-03,2026-06-01,5,13,Padaria,-28.35,Dinheiro,Realizado,,,,
+997,2026-06-03,2026-06-01,1,24,Show / teatro,-21.35,PIX,Realizado,,,,
+998,2026-06-05,2026-06-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+999,2026-06-06,2026-06-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0077
+1000,2026-06-06,2026-06-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0077
+1001,2026-06-06,2026-06-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0078
+1002,2026-06-06,2026-06-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0078
+1003,2026-06-06,2026-06-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0079
+1004,2026-06-06,2026-06-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0079
+1005,2026-06-06,2026-06-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0080
+1006,2026-06-06,2026-06-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0080
+1007,2026-06-06,2026-06-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0081
+1008,2026-06-06,2026-06-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0081
+1009,2026-06-07,2026-06-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+1010,2026-06-07,2026-06-01,5,13,Hortifruti,-17.97,Dinheiro,Realizado,,,,
+1011,2026-06-08,2026-06-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+1012,2026-06-08,2026-06-01,3,30,Cadeira de escritório (4/6),-60.00,Cartão de Crédito,Realizado,4,6,PC-005,
+1013,2026-06-10,2026-06-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+1014,2026-06-10,2026-06-01,3,17,CORRIDA APP TRANSP,-25.35,Cartão de Crédito,Realizado,,,,
+1015,2026-06-10,2026-06-01,1,31,Pagamento de fatura Cartão A (05/2026),-1007.97,Boleto,Realizado,,,,TR-0151
+1016,2026-06-10,2026-06-01,3,31,Pagamento de fatura Cartão A (05/2026),1007.97,Boleto,Realizado,,,,TR-0151
+1017,2026-06-11,2026-06-01,1,12,SUPERMERC BAIRRO,-232.89,Débito,Realizado,,,,
+1018,2026-06-11,2026-06-01,5,13,Feira livre,-23.86,Dinheiro,Realizado,,,,
+1019,2026-06-12,2026-06-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+1020,2026-06-12,2026-06-01,1,31,Pagamento de fatura Cartão B (05/2026),-207.90,Boleto,Realizado,,,,TR-0174
+1021,2026-06-12,2026-06-01,4,31,Pagamento de fatura Cartão B (05/2026),207.90,Boleto,Realizado,,,,TR-0174
+1022,2026-06-13,2026-06-01,5,13,Feira livre,-20.38,Dinheiro,Realizado,,,,
+1023,2026-06-14,2026-06-01,3,25,Livro,-49.68,Cartão de Crédito,Realizado,,,,
+1024,2026-06-14,2026-06-01,1,26,Salão de beleza,-63.16,PIX,Realizado,,,,
+1025,2026-06-15,2026-05-01,1,7,Conta de energia,-89.92,Boleto,Realizado,,,,
+1026,2026-06-15,2026-06-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+1027,2026-06-17,2026-06-01,3,14,Delivery App - Pedido,-24.84,Cartão de Crédito,Realizado,,,,
+1028,2026-06-17,2026-06-01,3,14,DELIVERY APP*PEDIDO,-59.79,Cartão de Crédito,Realizado,,,,
+1029,2026-06-18,2026-05-01,1,8,Conta de água,-60.13,Boleto,Realizado,,,,
+1030,2026-06-18,2026-06-01,3,18,Farmácia,-62.16,Cartão de Crédito,Realizado,,,,
+1031,2026-06-18,2026-06-01,3,24,Ingresso de evento,-51.07,Cartão de Crédito,Realizado,,,,
+1032,2026-06-20,2026-06-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+1033,2026-06-22,2026-06-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+1034,2026-06-22,2026-06-01,5,13,Padaria,-18.64,Dinheiro,Realizado,,,,
+1035,2026-06-23,2026-06-01,3,12,Mercado Central,-254.71,Cartão de Crédito,Realizado,,,,
+1036,2026-06-23,2026-06-01,3,14,DELIVERY APP*PEDIDO,-48.95,Cartão de Crédito,Realizado,,,,
+1037,2026-06-24,2026-06-01,4,30,Monitor (Black Friday) (8/10),-60.00,Cartão de Crédito,Realizado,8,10,PC-004,
+1038,2026-06-26,2026-06-01,3,12,Supermercado Bairro,-118.87,Cartão de Crédito,Realizado,,,,
+1039,2026-06-26,2026-06-01,3,14,Delivery App - Pedido,-68.73,Cartão de Crédito,Realizado,,,,
+1040,2026-06-26,2026-06-01,1,16,Recarga cartão de transporte,-93.78,Débito,Realizado,,,,
+1041,2026-06-27,2026-06-01,3,17,App de transporte - corrida,-16.89,Cartão de Crédito,Realizado,,,,
+1042,2026-06-28,2026-06-01,5,13,Hortifruti,-22.91,Dinheiro,Realizado,,,,
+1043,2026-06-28,2026-06-01,1,15,Pizzaria,-104.93,Débito,Realizado,,,,
+1044,2026-06-28,2026-06-01,3,17,CORRIDA APP TRANSP,-30.30,Cartão de Crédito,Realizado,,,,
+1045,2026-06-29,2026-06-01,1,16,Recarga cartão de transporte,-88.90,Débito,Realizado,,,,
+1046,2026-06-30,2026-06-01,3,12,Supermercado Bairro,-218.88,Cartão de Crédito,Realizado,,,,
+1047,2026-07-01,2026-07-01,1,34,Saque em espécie,-210.00,Transferência,Realizado,,,,TR-0130
+1048,2026-07-01,2026-07-01,5,34,Saque em espécie,210.00,Transferência,Realizado,,,,TR-0130
+1049,2026-07-03,2026-07-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+1050,2026-07-03,2026-07-01,3,15,Lanchonete,-95.67,Cartão de Crédito,Realizado,,,,
+1051,2026-07-03,2026-07-01,1,3,Adicional de férias (1/3),1100.00,Transferência,Realizado,,,,
+1052,2026-07-06,2026-07-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+1053,2026-07-06,2026-07-01,5,13,Padaria,-22.21,Dinheiro,Realizado,,,,
+1054,2026-07-06,2026-07-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0082
+1055,2026-07-06,2026-07-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0082
+1056,2026-07-06,2026-07-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0083
+1057,2026-07-06,2026-07-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0083
+1058,2026-07-06,2026-07-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0084
+1059,2026-07-06,2026-07-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0084
+1060,2026-07-06,2026-07-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0085
+1061,2026-07-06,2026-07-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0085
+1062,2026-07-06,2026-07-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0086
+1063,2026-07-06,2026-07-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0086
+1064,2026-07-07,2026-07-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+1065,2026-07-07,2026-07-01,5,13,Feira livre,-20.93,Dinheiro,Realizado,,,,
+1066,2026-07-08,2026-07-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+1067,2026-07-08,2026-07-01,3,12,Hipermercado Centro,-110.12,Cartão de Crédito,Realizado,,,,
+1068,2026-07-08,2026-07-01,3,17,CORRIDA APP TRANSP,-12.52,Cartão de Crédito,Realizado,,,,
+1069,2026-07-08,2026-07-01,3,30,Cadeira de escritório (5/6),-60.00,Cartão de Crédito,Realizado,5,6,PC-005,
+1070,2026-07-09,2026-07-01,5,26,Salão de beleza,-66.36,Dinheiro,Realizado,,,,
+1071,2026-07-10,2026-07-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+1072,2026-07-10,2026-07-01,3,25,Material de hobby,-39.66,Cartão de Crédito,Realizado,,,,
+1073,2026-07-10,2026-07-01,4,27,Roupas,-117.61,Cartão de Crédito,Realizado,,,,
+1074,2026-07-10,2026-07-01,1,31,Pagamento de fatura Cartão A (06/2026),-1243.22,Boleto,Realizado,,,,TR-0152
+1075,2026-07-10,2026-07-01,3,31,Pagamento de fatura Cartão A (06/2026),1243.22,Boleto,Realizado,,,,TR-0152
+1076,2026-07-11,2026-07-01,1,18,Farmácia,-42.20,Débito,Realizado,,,,
+1077,2026-07-12,2026-07-01,5,13,Padaria,-19.34,Dinheiro,Realizado,,,,
+1078,2026-07-13,2026-07-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+1079,2026-07-13,2026-07-01,1,16,Recarga cartão de transporte,-94.33,Débito,Realizado,,,,
+1080,2026-07-13,2026-07-01,1,31,Pagamento de fatura Cartão B (06/2026),-207.90,Boleto,Realizado,,,,TR-0175
+1081,2026-07-13,2026-07-01,4,31,Pagamento de fatura Cartão B (06/2026),207.90,Boleto,Realizado,,,,TR-0175
+1082,2026-07-14,2026-07-01,3,12,Mercado Central,-110.34,Cartão de Crédito,Realizado,,,,
+1083,2026-07-15,2026-06-01,1,7,Conta de energia,-88.19,Boleto,Realizado,,,,
+1084,2026-07-15,2026-07-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+1085,2026-07-15,2026-07-01,1,12,Hipermercado Centro,-88.41,Débito,Realizado,,,,
+1086,2026-07-15,2026-07-01,1,14,DELIVERY APP*PEDIDO,-22.53,PIX,Realizado,,,,
+1087,2026-07-15,2026-07-01,3,17,CORRIDA APP TRANSP,-13.84,Cartão de Crédito,Realizado,,,,
+1088,2026-07-15,2026-07-01,3,24,Ingresso de evento,-54.47,Cartão de Crédito,Realizado,,,,
+1089,2026-07-16,2026-07-01,5,13,Hortifruti,-14.62,Dinheiro,Realizado,,,,
+1090,2026-07-17,2026-07-01,3,12,Supermercado Bairro,-139.99,Cartão de Crédito,Realizado,,,,
+1091,2026-07-18,2026-07-01,1,12,Hipermercado Centro,-192.60,Débito,Realizado,,,,
+1092,2026-07-18,2026-07-01,4,25,Jogo digital,-14.49,Cartão de Crédito,Realizado,,,,
+1093,2026-07-19,2026-07-01,3,14,Delivery App - Pedido,-19.73,Cartão de Crédito,Realizado,,,,
+1094,2026-07-19,2026-07-01,3,17,App de transporte - corrida,-12.28,Cartão de Crédito,Realizado,,,,
+1095,2026-07-19,2026-07-01,1,16,Recarga cartão de transporte,-108.99,Débito,Realizado,,,,
+1096,2026-07-20,2026-06-01,1,8,Conta de água,-67.46,Boleto,Realizado,,,,
+1097,2026-07-20,2026-07-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+1098,2026-07-20,2026-07-01,3,17,CORRIDA APP TRANSP,-7.39,Cartão de Crédito,Realizado,,,,
+1099,2026-07-22,2026-07-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+1100,2026-07-22,2026-07-01,5,13,Feira livre,-10.28,Dinheiro,Realizado,,,,
+1101,2026-07-23,2026-07-01,5,13,Hortifruti,-31.52,Dinheiro,Realizado,,,,
+1102,2026-07-24,2026-07-01,3,12,Hipermercado Centro,-143.27,Cartão de Crédito,Realizado,,,,
+1103,2026-07-24,2026-07-01,5,13,Hortifruti,-17.26,Dinheiro,Realizado,,,,
+1104,2026-07-24,2026-07-01,1,14,DELIVERY APP*PEDIDO,-58.63,PIX,Realizado,,,,
+1105,2026-07-24,2026-07-01,3,14,Delivery App - Pedido,-56.88,Cartão de Crédito,Realizado,,,,
+1106,2026-07-24,2026-07-01,1,18,Farmácia,-30.38,Débito,Realizado,,,,
+1107,2026-07-24,2026-07-01,4,30,Monitor (Black Friday) (9/10),-60.00,Cartão de Crédito,Realizado,9,10,PC-004,
+1108,2026-07-25,2026-07-01,1,24,Cinema,-37.60,PIX,Realizado,,,,
+1109,2026-07-27,2026-07-01,3,14,Delivery App - Pedido,-42.19,Cartão de Crédito,Realizado,,,,
+1110,2026-07-29,2026-07-01,3,17,CORRIDA APP TRANSP,-19.81,Cartão de Crédito,Realizado,,,,
+1111,2026-07-29,2026-07-01,1,19,Consulta médica,-134.22,Débito,Realizado,,,,
+1112,2026-08-01,2026-08-01,1,14,Delivery App - Pedido,-66.91,PIX,Realizado,,,,
+1113,2026-08-01,2026-08-01,1,34,Saque em espécie,-170.00,Transferência,Realizado,,,,TR-0131
+1114,2026-08-01,2026-08-01,5,34,Saque em espécie,170.00,Transferência,Realizado,,,,TR-0131
+1115,2026-08-03,2026-08-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+1116,2026-08-03,2026-08-01,3,12,SUPERMERC BAIRRO,-100.39,Cartão de Crédito,Realizado,,,,
+1117,2026-08-04,2026-08-01,5,13,Feira livre,-31.86,Dinheiro,Realizado,,,,
+1118,2026-08-04,2026-08-01,3,14,Delivery de comida,-45.05,Cartão de Crédito,Realizado,,,,
+1119,2026-08-04,2026-08-01,3,17,CORRIDA APP TRANSP,-15.43,Cartão de Crédito,Realizado,,,,
+1120,2026-08-04,2026-08-01,3,17,App de transporte - corrida,-19.39,Cartão de Crédito,Realizado,,,,
+1121,2026-08-05,2026-08-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+1122,2026-08-05,2026-08-01,5,13,Hortifruti,-14.34,Dinheiro,Realizado,,,,
+1123,2026-08-06,2026-08-01,3,24,Cinema,-60.71,Cartão de Crédito,Realizado,,,,
+1124,2026-08-06,2026-08-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0087
+1125,2026-08-06,2026-08-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0087
+1126,2026-08-06,2026-08-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0088
+1127,2026-08-06,2026-08-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0088
+1128,2026-08-06,2026-08-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0089
+1129,2026-08-06,2026-08-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0089
+1130,2026-08-06,2026-08-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0090
+1131,2026-08-06,2026-08-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0090
+1132,2026-08-06,2026-08-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0091
+1133,2026-08-06,2026-08-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0091
+1134,2026-08-07,2026-08-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+1135,2026-08-08,2026-08-01,3,30,Cadeira de escritório (6/6),-60.00,Cartão de Crédito,Realizado,6,6,PC-005,
+1136,2026-08-10,2026-08-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+1137,2026-08-10,2026-08-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+1138,2026-08-10,2026-08-01,5,13,Hortifruti,-25.29,Dinheiro,Realizado,,,,
+1139,2026-08-10,2026-08-01,5,13,Padaria,-19.26,Dinheiro,Realizado,,,,
+1140,2026-08-10,2026-08-01,1,31,Pagamento de fatura Cartão A (07/2026),-1091.16,Boleto,Realizado,,,,TR-0153
+1141,2026-08-10,2026-08-01,3,31,Pagamento de fatura Cartão A (07/2026),1091.16,Boleto,Realizado,,,,TR-0153
+1142,2026-08-11,2026-08-01,4,25,Livro,-24.43,Cartão de Crédito,Realizado,,,,
+1143,2026-08-12,2026-08-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+1144,2026-08-12,2026-08-01,1,12,Mercado Central,-182.81,Débito,Realizado,,,,
+1145,2026-08-12,2026-08-01,3,14,Delivery de comida,-55.87,Cartão de Crédito,Realizado,,,,
+1146,2026-08-12,2026-08-01,1,31,Pagamento de fatura Cartão B (07/2026),-340.00,Boleto,Realizado,,,,TR-0176
+1147,2026-08-12,2026-08-01,4,31,Pagamento de fatura Cartão B (07/2026),340.00,Boleto,Realizado,,,,TR-0176
+1148,2026-08-14,2026-08-01,3,17,App de transporte - corrida,-19.71,Cartão de Crédito,Realizado,,,,
+1149,2026-08-14,2026-08-01,3,17,CORRIDA APP TRANSP,-21.17,Cartão de Crédito,Realizado,,,,
+1150,2026-08-14,2026-08-01,1,16,Recarga cartão de transporte,-86.24,Débito,Realizado,,,,
+1151,2026-08-15,2026-08-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+1152,2026-08-15,2026-08-01,3,12,Mercado Central,-134.02,Cartão de Crédito,Realizado,,,,
+1153,2026-08-15,2026-08-01,1,28,Presente,-70.73,PIX,Realizado,,,,
+1154,2026-08-15,2026-08-01,3,30,Tablet (1/10),-60.00,Cartão de Crédito,Realizado,1,10,PC-006,
+1155,2026-08-16,2026-08-01,5,13,Hortifruti,-19.80,Dinheiro,Realizado,,,,
+1156,2026-08-16,2026-08-01,1,15,Pizzaria,-40.79,Débito,Realizado,,,,
+1157,2026-08-16,2026-08-01,1,16,Recarga cartão de transporte,-91.56,Débito,Realizado,,,,
+1158,2026-08-17,2026-07-01,1,7,Conta de energia,-79.00,Boleto,Realizado,,,,
+1159,2026-08-17,2026-08-01,5,13,Padaria,-13.52,Dinheiro,Realizado,,,,
+1160,2026-08-18,2026-07-01,1,8,Conta de água,-62.61,Boleto,Realizado,,,,
+1161,2026-08-20,2026-08-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+1162,2026-08-21,2026-08-01,5,13,Feira livre,-13.28,Dinheiro,Realizado,,,,
+1163,2026-08-21,2026-08-01,1,26,Barbearia,-41.42,PIX,Realizado,,,,
+1164,2026-08-22,2026-08-01,1,9,Botijão de gás,-113.27,PIX,Realizado,,,,
+1165,2026-08-22,2026-08-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+1166,2026-08-22,2026-08-01,4,25,Jogo digital,-23.31,Cartão de Crédito,Realizado,,,,
+1167,2026-08-22,2026-08-01,5,26,Barbearia,-20.99,Dinheiro,Realizado,,,,
+1168,2026-08-23,2026-08-01,1,4,Projeto avulso (renda extra),400.00,PIX,Realizado,,,,
+1169,2026-08-23,2026-08-01,1,24,Cinema,-33.92,PIX,Realizado,,,,
+1170,2026-08-24,2026-08-01,1,12,Hipermercado Centro,-139.28,Débito,Realizado,,,,
+1171,2026-08-24,2026-08-01,4,30,Monitor (Black Friday) (10/10),-60.00,Cartão de Crédito,Realizado,10,10,PC-004,
+1172,2026-08-26,2026-08-01,3,15,Pizzaria,-44.41,Cartão de Crédito,Realizado,,,,
+1173,2026-08-27,2026-08-01,1,18,Farmácia,-63.30,Débito,Realizado,,,,
+1174,2026-08-29,2026-08-01,1,14,Delivery App - Pedido,-45.15,PIX,Realizado,,,,
+1175,2026-08-30,2026-08-01,5,13,Feira livre,-11.26,Dinheiro,Realizado,,,,
+1176,2026-08-31,2026-08-01,1,12,Hipermercado Centro,-194.71,Débito,Realizado,,,,
+1177,2026-08-31,2026-08-01,3,17,App de transporte - corrida,-11.12,Cartão de Crédito,Realizado,,,,
+1178,2026-09-01,2026-09-01,1,16,Recarga cartão de transporte,-91.17,Débito,Realizado,,,,
+1179,2026-09-01,2026-09-01,1,34,Saque em espécie,-180.00,Transferência,Realizado,,,,TR-0132
+1180,2026-09-01,2026-09-01,5,34,Saque em espécie,180.00,Transferência,Realizado,,,,TR-0132
+1181,2026-09-03,2026-09-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+1182,2026-09-03,2026-09-01,1,12,Supermercado Bairro,-196.67,Débito,Realizado,,,,
+1183,2026-09-03,2026-09-01,5,13,Hortifruti,-9.75,Dinheiro,Realizado,,,,
+1184,2026-09-03,2026-09-01,3,17,App de transporte - corrida,-15.38,Cartão de Crédito,Realizado,,,,
+1185,2026-09-03,2026-09-01,4,25,Jogo digital,-50.65,Cartão de Crédito,Realizado,,,,
+1186,2026-09-04,2026-09-01,1,12,Hipermercado Centro,-186.40,Débito,Realizado,,,,
+1187,2026-09-04,2026-09-01,3,12,Supermercado Bairro,-231.47,Cartão de Crédito,Realizado,,,,
+1188,2026-09-06,2026-09-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0092
+1189,2026-09-06,2026-09-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0092
+1190,2026-09-06,2026-09-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0093
+1191,2026-09-06,2026-09-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0093
+1192,2026-09-06,2026-09-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0094
+1193,2026-09-06,2026-09-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0094
+1194,2026-09-06,2026-09-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0095
+1195,2026-09-06,2026-09-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0095
+1196,2026-09-06,2026-09-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0096
+1197,2026-09-06,2026-09-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0096
+1198,2026-09-07,2026-09-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+1199,2026-09-07,2026-09-01,3,17,CORRIDA APP TRANSP,-12.21,Cartão de Crédito,Realizado,,,,
+1200,2026-09-08,2026-09-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+1201,2026-09-08,2026-09-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+1202,2026-09-08,2026-09-01,5,13,Padaria,-26.45,Dinheiro,Realizado,,,,
+1203,2026-09-10,2026-09-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+1204,2026-09-10,2026-09-01,1,31,Pagamento de fatura Cartão A (08/2026),-800.27,Boleto,Realizado,,,,TR-0154
+1205,2026-09-10,2026-09-01,3,31,Pagamento de fatura Cartão A (08/2026),800.27,Boleto,Realizado,,,,TR-0154
+1206,2026-09-11,2026-09-01,3,12,SUPERMERC BAIRRO,-156.71,Cartão de Crédito,Realizado,,,,
+1207,2026-09-13,2026-09-01,5,13,Feira livre,-18.10,Dinheiro,Realizado,,,,
+1208,2026-09-14,2026-09-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+1209,2026-09-14,2026-09-01,3,14,Delivery App - Pedido,-44.98,Cartão de Crédito,Realizado,,,,
+1210,2026-09-14,2026-09-01,3,24,Cinema,-82.51,Cartão de Crédito,Realizado,,,,
+1211,2026-09-14,2026-09-01,1,31,Pagamento de fatura Cartão B (08/2026),-255.64,Boleto,Realizado,,,,TR-0177
+1212,2026-09-14,2026-09-01,4,31,Pagamento de fatura Cartão B (08/2026),255.64,Boleto,Realizado,,,,TR-0177
+1213,2026-09-15,2026-08-01,1,7,Conta de energia,-99.33,Boleto,Realizado,,,,
+1214,2026-09-15,2026-09-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+1215,2026-09-15,2026-09-01,3,30,Tablet (2/10),-60.00,Cartão de Crédito,Realizado,2,10,PC-006,
+1216,2026-09-18,2026-08-01,1,8,Conta de água,-68.71,Boleto,Realizado,,,,
+1217,2026-09-18,2026-09-01,5,13,Padaria,-9.97,Dinheiro,Realizado,,,,
+1218,2026-09-18,2026-09-01,1,14,Delivery de comida,-64.39,PIX,Realizado,,,,
+1219,2026-09-19,2026-09-01,1,4,Projeto avulso (renda extra),220.00,PIX,Realizado,,,,
+1220,2026-09-19,2026-09-01,5,13,Feira livre,-13.14,Dinheiro,Realizado,,,,
+1221,2026-09-19,2026-09-01,3,24,Estorno - evento cancelado,60.00,Cartão de Crédito,Realizado,,,,
+1222,2026-09-20,2026-09-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+1223,2026-09-21,2026-09-01,3,17,App de transporte - corrida,-26.12,Cartão de Crédito,Realizado,,,,
+1224,2026-09-22,2026-09-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+1225,2026-09-23,2026-09-01,3,15,Lanchonete,-50.69,Cartão de Crédito,Realizado,,,,
+1226,2026-09-24,2026-09-01,1,18,Farmácia,-59.26,Débito,Realizado,,,,
+1227,2026-09-24,2026-09-01,5,26,Barbearia,-61.86,Dinheiro,Realizado,,,,
+1228,2026-09-25,2026-09-01,5,13,Padaria,-21.34,Dinheiro,Realizado,,,,
+1229,2026-09-26,2026-09-01,3,28,Presente,-68.38,Cartão de Crédito,Realizado,,,,
+1230,2026-09-27,2026-09-01,3,15,Restaurante,-54.36,Cartão de Crédito,Realizado,,,,
+1231,2026-09-28,2026-09-01,5,13,Hortifruti,-18.67,Dinheiro,Realizado,,,,
+1232,2026-09-28,2026-09-01,3,17,App de transporte - corrida,-21.61,Cartão de Crédito,Realizado,,,,
+1233,2026-09-29,2026-09-01,3,14,Delivery App - Pedido,-67.81,Cartão de Crédito,Realizado,,,,
+1234,2026-09-30,2026-09-01,1,16,Recarga cartão de transporte,-96.04,Débito,Realizado,,,,
+1235,2026-10-01,2026-10-01,3,17,App de transporte - corrida,-15.70,Cartão de Crédito,Realizado,,,,
+1236,2026-10-01,2026-10-01,1,34,Saque em espécie,-170.00,Transferência,Realizado,,,,TR-0133
+1237,2026-10-01,2026-10-01,5,34,Saque em espécie,170.00,Transferência,Realizado,,,,TR-0133
+1238,2026-10-02,2026-10-01,3,14,Delivery App - Pedido,-25.69,Cartão de Crédito,Realizado,,,,
+1239,2026-10-02,2026-10-01,1,24,Cinema,-52.04,PIX,Realizado,,,,
+1240,2026-10-02,2026-10-01,5,26,Barbearia,-27.11,Dinheiro,Realizado,,,,
+1241,2026-10-03,2026-10-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+1242,2026-10-03,2026-10-01,5,13,Hortifruti,-12.87,Dinheiro,Realizado,,,,
+1243,2026-10-03,2026-10-01,3,17,App de transporte - corrida,-7.60,Cartão de Crédito,Realizado,,,,
+1244,2026-10-04,2026-10-01,3,12,Supermercado Bairro,-220.02,Cartão de Crédito,Realizado,,,,
+1245,2026-10-04,2026-10-01,3,12,Mercado Central,-182.63,Cartão de Crédito,Realizado,,,,
+1246,2026-10-04,2026-10-01,3,14,DELIVERY APP*PEDIDO,-26.20,Cartão de Crédito,Realizado,,,,
+1247,2026-10-04,2026-10-01,1,14,Delivery App - Pedido,-44.56,PIX,Realizado,,,,
+1248,2026-10-04,2026-10-01,3,28,Presente de aniversário,-57.66,Cartão de Crédito,Realizado,,,,
+1249,2026-10-05,2026-10-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+1250,2026-10-05,2026-10-01,4,25,Jogo digital,-23.90,Cartão de Crédito,Realizado,,,,
+1251,2026-10-06,2026-10-01,1,12,Mercado Central,-226.14,Débito,Realizado,,,,
+1252,2026-10-06,2026-10-01,1,12,Mercado Central,-116.30,Débito,Realizado,,,,
+1253,2026-10-06,2026-10-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0097
+1254,2026-10-06,2026-10-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0097
+1255,2026-10-06,2026-10-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0098
+1256,2026-10-06,2026-10-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0098
+1257,2026-10-06,2026-10-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0099
+1258,2026-10-06,2026-10-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0099
+1259,2026-10-06,2026-10-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0100
+1260,2026-10-06,2026-10-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0100
+1261,2026-10-06,2026-10-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0101
+1262,2026-10-06,2026-10-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0101
+1263,2026-10-07,2026-10-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+1264,2026-10-08,2026-10-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+1265,2026-10-10,2026-10-01,3,25,Jogo digital,-25.53,Cartão de Crédito,Realizado,,,,
+1266,2026-10-13,2026-10-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+1267,2026-10-13,2026-10-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+1268,2026-10-13,2026-10-01,1,19,Consulta médica,-243.75,PIX,Realizado,,,,
+1269,2026-10-13,2026-10-01,1,31,Pagamento de fatura Cartão A (09/2026),-985.23,Boleto,Realizado,,,,TR-0155
+1270,2026-10-13,2026-10-01,3,31,Pagamento de fatura Cartão A (09/2026),985.23,Boleto,Realizado,,,,TR-0155
+1271,2026-10-13,2026-10-01,1,31,Pagamento de fatura Cartão B (09/2026),-198.55,Boleto,Realizado,,,,TR-0178
+1272,2026-10-13,2026-10-01,4,31,Pagamento de fatura Cartão B (09/2026),198.55,Boleto,Realizado,,,,TR-0178
+1273,2026-10-15,2026-09-01,1,7,Conta de energia,-111.14,Boleto,Realizado,,,,
+1274,2026-10-15,2026-10-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+1275,2026-10-15,2026-10-01,3,30,Tablet (3/10),-60.00,Cartão de Crédito,Realizado,3,10,PC-006,
+1276,2026-10-16,2026-10-01,3,17,App de transporte - corrida,-11.43,Cartão de Crédito,Realizado,,,,
+1277,2026-10-17,2026-10-01,1,18,Farmácia,-66.95,Débito,Realizado,,,,
+1278,2026-10-18,2026-10-01,1,14,Delivery de comida,-61.49,PIX,Realizado,,,,
+1279,2026-10-19,2026-09-01,1,8,Conta de água,-58.23,Boleto,Realizado,,,,
+1280,2026-10-19,2026-10-01,3,17,CORRIDA APP TRANSP,-16.71,Cartão de Crédito,Realizado,,,,
+1281,2026-10-19,2026-10-01,3,17,CORRIDA APP TRANSP,-10.31,Cartão de Crédito,Realizado,,,,
+1282,2026-10-19,2026-10-01,1,26,Barbearia,-40.93,PIX,Realizado,,,,
+1283,2026-10-20,2026-10-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+1284,2026-10-20,2026-10-01,5,13,Feira livre,-32.41,Dinheiro,Realizado,,,,
+1285,2026-10-21,2026-10-01,5,13,Hortifruti,-16.62,Dinheiro,Realizado,,,,
+1286,2026-10-22,2026-10-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+1287,2026-10-24,2026-10-01,1,15,Restaurante,-122.00,Débito,Realizado,,,,
+1288,2026-10-25,2026-10-01,3,17,App de transporte - corrida,-11.67,Cartão de Crédito,Realizado,,,,
+1289,2026-10-26,2026-10-01,5,13,Hortifruti,-38.17,Dinheiro,Realizado,,,,
+1290,2026-10-26,2026-10-01,1,16,Recarga cartão de transporte,-113.21,Débito,Realizado,,,,
+1291,2026-10-27,2026-10-01,5,13,Feira livre,-18.71,Dinheiro,Realizado,,,,
+1292,2026-10-27,2026-10-01,3,24,Show / teatro,-31.65,Cartão de Crédito,Realizado,,,,
+1293,2026-10-28,2026-10-01,5,13,Padaria,-15.74,Dinheiro,Realizado,,,,
+1294,2026-10-28,2026-10-01,1,16,Recarga cartão de transporte,-82.89,Débito,Realizado,,,,
+1295,2026-10-29,2026-10-01,1,14,DELIVERY APP*PEDIDO,-24.80,PIX,Realizado,,,,
+1296,2026-11-01,2026-11-01,1,34,Saque em espécie,-190.00,Transferência,Realizado,,,,TR-0134
+1297,2026-11-01,2026-11-01,5,34,Saque em espécie,190.00,Transferência,Realizado,,,,TR-0134
+1298,2026-11-02,2026-11-01,3,17,App de transporte - corrida,-24.83,Cartão de Crédito,Realizado,,,,
+1299,2026-11-03,2026-11-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Realizado,,,,
+1300,2026-11-04,2026-11-01,1,12,Supermercado Bairro,-254.05,Débito,Realizado,,,,
+1301,2026-11-05,2026-11-01,1,1,Salário - Empregador,4000.00,Transferência,Realizado,,,,
+1302,2026-11-05,2026-11-01,3,12,Hipermercado Centro,-238.46,Cartão de Crédito,Realizado,,,,
+1303,2026-11-06,2026-11-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Realizado,,,,TR-0102
+1304,2026-11-06,2026-11-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Realizado,,,,TR-0102
+1305,2026-11-06,2026-11-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Realizado,,,,TR-0103
+1306,2026-11-06,2026-11-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Realizado,,,,TR-0103
+1307,2026-11-06,2026-11-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Realizado,,,,TR-0104
+1308,2026-11-06,2026-11-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Realizado,,,,TR-0104
+1309,2026-11-06,2026-11-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Realizado,,,,TR-0105
+1310,2026-11-06,2026-11-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Realizado,,,,TR-0105
+1311,2026-11-06,2026-11-01,1,33,Aporte - Renda variável,-50.00,Transferência,Realizado,,,,TR-0106
+1312,2026-11-06,2026-11-01,7,33,Aporte - Renda variável,50.00,Transferência,Realizado,,,,TR-0106
+1313,2026-11-07,2026-11-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Realizado,,,,
+1314,2026-11-07,2026-11-01,3,17,CORRIDA APP TRANSP,-22.47,Cartão de Crédito,Realizado,,,,
+1315,2026-11-08,2026-11-01,5,13,Feira livre,-18.45,Dinheiro,Realizado,,,,
+1316,2026-11-09,2026-11-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Realizado,,,,
+1317,2026-11-10,2026-11-01,1,6,Taxa de condomínio,-265.00,Boleto,Realizado,,,,
+1318,2026-11-10,2026-11-01,5,13,Hortifruti,-12.20,Dinheiro,Realizado,,,,
+1319,2026-11-10,2026-11-01,3,15,Restaurante,-120.15,Cartão de Crédito,Realizado,,,,
+1320,2026-11-10,2026-11-01,1,18,Farmácia,-70.80,Débito,Realizado,,,,
+1321,2026-11-10,2026-11-01,1,31,Pagamento de fatura Cartão A (10/2026),-855.80,Boleto,Realizado,,,,TR-0156
+1322,2026-11-10,2026-11-01,3,31,Pagamento de fatura Cartão A (10/2026),855.80,Boleto,Realizado,,,,TR-0156
+1323,2026-11-11,2026-11-01,3,17,CORRIDA APP TRANSP,-22.20,Cartão de Crédito,Realizado,,,,
+1324,2026-11-11,2026-11-01,4,25,Jogo digital,-56.02,Cartão de Crédito,Realizado,,,,
+1325,2026-11-12,2026-11-01,1,10,Internet residencial,-105.00,Débito automático,Realizado,,,,
+1326,2026-11-12,2026-11-01,3,14,Delivery de comida,-55.64,Cartão de Crédito,Realizado,,,,
+1327,2026-11-12,2026-11-01,1,31,Pagamento de fatura Cartão B (10/2026),-171.80,Boleto,Realizado,,,,TR-0179
+1328,2026-11-12,2026-11-01,4,31,Pagamento de fatura Cartão B (10/2026),171.80,Boleto,Realizado,,,,TR-0179
+1329,2026-11-14,2026-11-01,5,13,Feira livre,-20.71,Dinheiro,Realizado,,,,
+1330,2026-11-15,2026-11-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Realizado,,,,
+1331,2026-11-15,2026-11-01,3,12,SUPERMERC BAIRRO,-173.25,Cartão de Crédito,Realizado,,,,
+1332,2026-11-15,2026-11-01,5,13,Hortifruti,-19.47,Dinheiro,Realizado,,,,
+1333,2026-11-15,2026-11-01,1,16,Recarga cartão de transporte,-106.12,Débito,Realizado,,,,
+1334,2026-11-15,2026-11-01,1,16,Recarga cartão de transporte,-98.25,Débito,Realizado,,,,
+1335,2026-11-15,2026-11-01,3,30,Tablet (4/10),-60.00,Cartão de Crédito,Realizado,4,10,PC-006,
+1336,2026-11-16,2026-10-01,1,7,Conta de energia,-129.82,Boleto,Realizado,,,,
+1337,2026-11-18,2026-10-01,1,8,Conta de água,-54.65,Boleto,Realizado,,,,
+1338,2026-11-20,2026-11-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Realizado,,,,
+1339,2026-11-20,2026-11-01,5,13,Padaria,-16.97,Dinheiro,Realizado,,,,
+1340,2026-11-21,2026-11-01,4,27,Compra Black Friday - roupas,-196.44,Cartão de Crédito,Realizado,,,,
+1341,2026-11-22,2026-11-01,1,9,Botijão de gás,-114.64,PIX,Realizado,,,,
+1342,2026-11-22,2026-11-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Realizado,,,,
+1343,2026-11-22,2026-11-01,5,13,Hortifruti,-20.24,Dinheiro,Realizado,,,,
+1344,2026-11-22,2026-11-01,5,13,Hortifruti,-9.93,Dinheiro,Realizado,,,,
+1345,2026-11-22,2026-11-01,5,26,Salão de beleza,-68.93,Dinheiro,Realizado,,,,
+1346,2026-11-23,2026-11-01,3,14,DELIVERY APP*PEDIDO,-70.52,Cartão de Crédito,Realizado,,,,
+1347,2026-11-23,2026-11-01,1,14,DELIVERY APP*PEDIDO,-93.13,PIX,Realizado,,,,
+1348,2026-11-23,2026-11-01,3,24,Show / teatro,-88.06,Cartão de Crédito,Realizado,,,,
+1349,2026-11-24,2026-11-01,3,12,Mercado Central,-145.31,Cartão de Crédito,Realizado,,,,
+1350,2026-11-25,2026-11-01,3,17,App de transporte - corrida,-10.17,Cartão de Crédito,Realizado,,,,
+1351,2026-11-27,2026-11-01,1,2,13º salário - parcela,2000.00,Transferência,Realizado,,,,
+1352,2026-12-03,2026-12-01,4,21,Assinatura de curso online,-80.00,Cartão de Crédito,Previsto,,,,
+1353,2026-12-06,2026-12-01,1,33,Aporte - Meta: Reserva de emergência,-200.00,Transferência,Previsto,,,,TR-0107
+1354,2026-12-06,2026-12-01,6,33,Aporte - Meta: Reserva de emergência,200.00,Transferência,Previsto,,,,TR-0107
+1355,2026-12-06,2026-12-01,1,32,Aporte - Meta: Viagem de férias,-80.00,Transferência,Previsto,,,,TR-0108
+1356,2026-12-06,2026-12-01,2,32,Aporte - Meta: Viagem de férias,80.00,Transferência,Previsto,,,,TR-0108
+1357,2026-12-06,2026-12-01,1,32,Aporte - Meta: Notebook novo,-70.00,Transferência,Previsto,,,,TR-0109
+1358,2026-12-06,2026-12-01,2,32,Aporte - Meta: Notebook novo,70.00,Transferência,Previsto,,,,TR-0109
+1359,2026-12-06,2026-12-01,1,32,Aporte - Meta: Curso de especialização,-40.00,Transferência,Previsto,,,,TR-0110
+1360,2026-12-06,2026-12-01,2,32,Aporte - Meta: Curso de especialização,40.00,Transferência,Previsto,,,,TR-0110
+1361,2026-12-06,2026-12-01,1,33,Aporte - Renda variável,-50.00,Transferência,Previsto,,,,TR-0111
+1362,2026-12-06,2026-12-01,7,33,Aporte - Renda variável,50.00,Transferência,Previsto,,,,TR-0111
+1363,2026-12-07,2026-12-01,1,1,Salário - Empregador,4000.00,Transferência,Previsto,,,,
+1364,2026-12-07,2026-12-01,3,20,Mensalidade da academia,-95.00,Cartão de Crédito,Previsto,,,,
+1365,2026-12-08,2026-12-01,1,5,Aluguel do apartamento,-1180.00,Boleto,Previsto,,,,
+1366,2026-12-10,2026-12-01,1,6,Taxa de condomínio,-265.00,Boleto,Previsto,,,,
+1367,2026-12-10,2026-12-01,1,31,Pagamento de fatura Cartão A (11/2026),-1184.06,Boleto,Previsto,,,,TR-0157
+1368,2026-12-10,2026-12-01,3,31,Pagamento de fatura Cartão A (11/2026),1184.06,Boleto,Previsto,,,,TR-0157
+1369,2026-12-14,2026-12-01,1,10,Internet residencial,-105.00,Débito automático,Previsto,,,,
+1370,2026-12-14,2026-12-01,1,31,Pagamento de fatura Cartão B (11/2026),-400.36,Boleto,Previsto,,,,TR-0180
+1371,2026-12-14,2026-12-01,4,31,Pagamento de fatura Cartão B (11/2026),400.36,Boleto,Previsto,,,,TR-0180
+1372,2026-12-15,2026-11-01,1,7,Conta de energia,-115.09,Boleto,Previsto,,,,
+1373,2026-12-15,2026-12-01,4,22,Assinatura streaming de vídeo,-44.00,Cartão de Crédito,Previsto,,,,
+1374,2026-12-15,2026-12-01,3,30,Tablet (5/10),-60.00,Cartão de Crédito,Previsto,5,10,PC-006,
+1375,2026-12-18,2026-11-01,1,8,Conta de água,-61.27,Boleto,Previsto,,,,
+1376,2026-12-18,2026-12-01,1,2,13º salário - parcela,2000.00,Transferência,Previsto,,,,
+1377,2026-12-20,2026-12-01,3,11,Plano de celular,-58.00,Cartão de Crédito,Previsto,,,,
+1378,2026-12-22,2026-12-01,4,23,Assinatura streaming de música,-23.90,Cartão de Crédito,Previsto,,,,

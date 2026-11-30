@@ -1,0 +1,13 @@
+table param_taxa_rendimento
+	lineageTag: 716b3ce0-8a08-4b52-849e-bb487d186171
+
+	column Taxa
+		formatString: 0.0%
+		lineageTag: edba6e0b-c070-447e-bd95-59a3f5327151
+		isNameInferred
+		sourceColumn: [Taxa]
+
+	partition param_taxa_rendimento = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 10, 1), "Taxa", [Value] / 1000)
+

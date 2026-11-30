@@ -1,0 +1,108 @@
+{
+  "name": "Dark Fintech Neon",
+  "dataColors": [
+    "#2DFFA8",
+    "#FF5C8D",
+    "#22D3EE",
+    "#FFC857",
+    "#5B8CFF",
+    "#B07CFF",
+    "#F472B6",
+    "#94A3B8"
+  ],
+  "background": "#1A1E66",
+  "foreground": "#F1F4FF",
+  "tableAccent": "#22D3EE",
+  "good": "#2DFFA8",
+  "bad": "#FF5C8D",
+  "neutral": "#FFC857",
+  "maximum": "#2DFFA8",
+  "center": "#FFC857",
+  "minimum": "#FF5C8D",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#A9B1E8",
+      "fontSize": 12
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "color": "#F1F4FF",
+      "fontSize": 30
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F1F4FF",
+      "fontSize": 18
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F1F4FF",
+      "fontSize": 14
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1A1E66"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2E35A3"
+              }
+            },
+            "radius": 18,
+            "width": 1
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1F4FF"
+              }
+            },
+            "fontSize": 19,
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0E1148"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0E1148"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

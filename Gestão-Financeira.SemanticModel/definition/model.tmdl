@@ -1,0 +1,27 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table dim_calendario
+ref table dim_conta
+ref table dim_categoria
+ref table dim_meta
+ref table fato_lancamentos
+ref table fato_orcamento
+ref table fato_investimentos
+ref table fato_aportes_meta
+ref table dim_status
+ref table param_taxa_rendimento
+ref table Medidas
+
+ref cultureInfo pt-BR
+

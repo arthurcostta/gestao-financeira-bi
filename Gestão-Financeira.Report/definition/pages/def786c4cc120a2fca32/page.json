@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "def786c4cc120a2fca32",
+  "displayName": "Fluxo de caixa",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#0E1148'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "1b3b3a69ac93c8cc1e4c",
+      "target": "4875a8b086b8317711ec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6b201bda9160e424a972",
+      "target": "4875a8b086b8317711ec",
+      "type": "NoFilter"
+    }
+  ]
+}

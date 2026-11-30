@@ -1,0 +1,99 @@
+table fato_lancamentos
+	lineageTag: def2dab5-13dd-43c1-82ec-13af80a664cb
+
+	column id_lancamento
+		dataType: int64
+		formatString: 0
+		lineageTag: a2b59d90-8c73-41fd-957a-5626c1b729e7
+		summarizeBy: none
+		sourceColumn: id_lancamento
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0469ced4-be16-4d04-a856-6db1a0f21364
+		summarizeBy: none
+		sourceColumn: data
+
+	column data_competencia
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 293c02b5-f267-4a1b-a4de-d4166aeb1414
+		summarizeBy: none
+		sourceColumn: data_competencia
+
+	column id_conta
+		dataType: int64
+		formatString: 0
+		lineageTag: 74d54058-b979-49af-9f55-35d4bcf22a55
+		summarizeBy: none
+		sourceColumn: id_conta
+
+	column id_categoria
+		dataType: int64
+		formatString: 0
+		lineageTag: d5b5076d-4774-4969-b4ea-c3439357c764
+		summarizeBy: none
+		sourceColumn: id_categoria
+
+	column descricao
+		dataType: string
+		lineageTag: a38145e9-41b0-442e-b9d1-c8ea29548da9
+		summarizeBy: none
+		sourceColumn: descricao
+
+	column valor
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 65345783-c297-4e1c-985c-3c59949dc2a7
+		summarizeBy: none
+		sourceColumn: valor
+
+	column forma_pagamento
+		dataType: string
+		lineageTag: fc67f8d5-63d0-4544-a734-220b750dd228
+		summarizeBy: none
+		sourceColumn: forma_pagamento
+
+	column status
+		dataType: string
+		lineageTag: 3c6e2625-8268-4d59-a3fc-83f9d0e5a90c
+		summarizeBy: none
+		sourceColumn: status
+
+	column parcela_atual
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d207578-9d93-4b5d-a642-ab3b00b409cd
+		summarizeBy: none
+		sourceColumn: parcela_atual
+
+	column parcelas_total
+		dataType: int64
+		formatString: 0
+		lineageTag: c1e8c55a-a746-45f1-ab23-edf70794229a
+		summarizeBy: none
+		sourceColumn: parcelas_total
+
+	column id_parcelamento
+		dataType: string
+		lineageTag: bec8011a-76a7-4672-a32b-43149633b848
+		summarizeBy: none
+		sourceColumn: id_parcelamento
+
+	column id_transferencia
+		dataType: string
+		lineageTag: a62a6605-dfed-4417-9ef7-d0766dfad300
+		summarizeBy: none
+		sourceColumn: id_transferencia
+
+	partition fato_lancamentos = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv("fato_lancamentos.csv"),
+				    SemVazios = Table.ReplaceValue(Fonte, "", null, Replacer.ReplaceValue, {"parcela_atual", "parcelas_total", "id_parcelamento", "id_transferencia"}),
+				    Tipado = Table.TransformColumnTypes(SemVazios, {{"id_lancamento", Int64.Type}, {"data", type date}, {"data_competencia", type date}, {"id_conta", Int64.Type}, {"id_categoria", Int64.Type}, {"descricao", type text}, {"valor", Currency.Type}, {"forma_pagamento", type text}, {"status", type text}, {"parcela_atual", Int64.Type}, {"parcelas_total", Int64.Type}, {"id_parcelamento", type text}, {"id_transferencia", type text}}, "en-US")
+				in
+				    Tipado
+

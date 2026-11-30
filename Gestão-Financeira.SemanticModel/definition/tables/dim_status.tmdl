@@ -1,0 +1,19 @@
+table dim_status
+	lineageTag: de2c954f-39ce-448f-833c-07dc5bb436c5
+
+	column status
+		lineageTag: ccb57a44-6ef3-41cb-9554-ed5b150dc778
+		isNameInferred
+		sourceColumn: [status]
+		sortByColumn: ordem
+
+	column ordem
+		isHidden
+		lineageTag: b457ddc4-aab0-4880-b82e-af7682def8d0
+		isNameInferred
+		sourceColumn: [ordem]
+
+	partition dim_status = calculated
+		mode: import
+		source = DATATABLE("status", STRING, "ordem", INTEGER, {{"Realizado", 1}, {"Previsto", 2}})
+

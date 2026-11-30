@@ -179,3 +179,7 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Power BI (cache e configurações locais) e vídeo master
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+docs/video/Gestao-Financeira-BI.mp4
