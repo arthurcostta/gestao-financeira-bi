@@ -66,7 +66,7 @@ O resultado foi conferido por **cálculo independente**, não pela confiança no
 
 ## Arquivos
 
-- Repositório: _(inserir o link do GitHub depois do push)_
+- Repositório: https://github.com/arthurcostta/gestao-financeira-bi
 - Relatório: `Gestão-Financeira.pbip` (projeto em texto, com o relatório e o modelo)
 - Vídeo: https://youtu.be/tYsQPBVIoRI (1 min 47 s, gravação de tela do Desktop)
 - Dados sintéticos e gerador: `dados/` (`gerar_base.py`, dicionário em `README-base.md`)
